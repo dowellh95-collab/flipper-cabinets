@@ -70,9 +70,9 @@
   }
  },
  "leadTimes": {
-  "_note": "DEMO placeholder lead times. Confirm real numbers before launch.",
-  "rta": "Ships in 3-5 business days (placeholder)",
-  "assembled": "Ships in about 2 weeks (placeholder)"
+  "_note": "Dealer-confirmed. Same wording for RTA and assembled.",
+  "rta": "Usually ships in 2-3 weeks, depending on order",
+  "assembled": "Usually ships in 2-3 weeks, depending on order"
  },
  "checkout": {
   "provider": "demo",
@@ -121,7 +121,7 @@
   {
    "id": "lead",
    "q": "How long does it take?",
-   "a": "RTA: {{lead.rta}}. Assembled: {{lead.assembled}}. Transit time depends on your location."
+   "a": "{{lead.rta}}. We quote freight quickly and ship direct to your job site. Transit time depends on your location."
   },
   {
    "id": "rta-vs-assembled",
@@ -522,8 +522,12 @@
   }
  },
  "whyUs": {
-  "_note": "Quality lines are taken from the framed product specification (catalog) and the manufacturer's public product page. Do not add reviews, stats, or claims that are not in those sources. Lead times are pulled from leadTimes (placeholders until confirmed).",
+  "_note": "Quality lines are from the framed catalog, the manufacturer's public product page, and dealer-confirmed facts (baked-on paint, lead times). Do not add reviews, stats, or unsourced claims. Lead times are pulled from leadTimes.",
   "qualitySpecs": [
+   {
+    "text": "Baked-on painted finish, for a higher-quality, more durable coat",
+    "from": "dealer-confirmed"
+   },
    {
     "text": "1/2\" plywood box with a natural interior birch finish",
     "from": "public framed cabinets page; catalog lists 1/2\" thick plywood framed construction on both sides"

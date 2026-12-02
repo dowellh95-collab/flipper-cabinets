@@ -330,7 +330,7 @@ FAQ = [
  {"id": "curbside", "q": "What does curbside mean?", "a": "The driver sets the pallets at the curb or end of the driveway. Drivers do not carry boxes inside, so line up a couple of helpers."},
  {"id": "inspect", "q": "Should I inspect before signing?", "a": "Yes. Check the pallet count and look over the boxes for damage before you sign. Note any damage or shortage on the delivery receipt and take photos."},
  {"id": "damage", "q": "What if something arrives damaged?", "a": "Write it on the delivery receipt, take photos, and contact us the same day. We will help with the claim and send replacement pieces. Report hidden damage quickly. (Placeholder policy.)"},
- {"id": "lead", "q": "How long does it take?", "a": "RTA: {{lead.rta}}. Assembled: {{lead.assembled}}. Transit time depends on your location."},
+ {"id": "lead", "q": "How long does it take?", "a": "{{lead.rta}}. We quote freight quickly and ship direct to your job site. Transit time depends on your location."},
  {"id": "rta-vs-assembled", "q": "RTA or assembled?", "a": "RTA ships flat, weighs less and costs less to ship, but needs assembly. Assembled arrives built for {{pricing.assembledUpcharge}} more and weighs more on the freight bill. Fillers, panels and moldings ship as-is."},
  {"id": "returns", "q": "What is the return policy?", "a": "Returns must be approved before anything is sent back. Return freight is on the buyer unless we shipped the wrong item or it arrived damaged. Assembled items may not be returnable. (Placeholder policy.)"},
  {"id": "trade", "q": "Do you offer trade accounts?", "a": "Yes. Flippers, investors, GCs and remodelers can request one on the Trade Account page. In this demo the form does not send anything."}
@@ -404,8 +404,9 @@ LAYOUT = {
 }
 
 WHY_US = {
-    "_note": "Quality lines are taken from the framed product specification (catalog) and the manufacturer's public product page. Do not add reviews, stats, or claims that are not in those sources. Lead times are pulled from leadTimes (placeholders until confirmed).",
+    "_note": "Quality lines are from the framed catalog, the manufacturer's public product page, and dealer-confirmed facts (baked-on paint, lead times). Do not add reviews, stats, or unsourced claims. Lead times are pulled from leadTimes.",
     "qualitySpecs": [
+        {"text": "Baked-on painted finish, for a higher-quality, more durable coat", "from": "dealer-confirmed"},
         {"text": "1/2\" plywood box with a natural interior birch finish", "from": "public framed cabinets page; catalog lists 1/2\" thick plywood framed construction on both sides"},
         {"text": "Unfinished sides (skins and end panels available for exposed ends)", "from": "catalog spec #9; public page: cabinets come unfinished"},
         {"text": "3/4\" solid birch painted doors, full overlay", "from": "catalog about: solid 3/4 birch doors; catalog spec #1: 3/4\" painted door panel; public: full overlay, 3/4\" solid birch"},
@@ -440,8 +441,9 @@ config = {
                   {"upToLbs": 2500, "rate": 849}],
         "quoteAboveLbs": 2500,
         "zoneSurchargeByZipFirstDigit": {str(i): 0 for i in range(10)}},
-    "leadTimes": {"_note": "DEMO placeholder lead times. Confirm real numbers before launch.",
-                  "rta": "Ships in 3-5 business days (placeholder)", "assembled": "Ships in about 2 weeks (placeholder)"},
+    "leadTimes": {"_note": "Dealer-confirmed. Same wording for RTA and assembled.",
+                  "rta": "Usually ships in 2-3 weeks, depending on order",
+                  "assembled": "Usually ships in 2-3 weeks, depending on order"},
     "checkout": {"provider": "demo", "_providerNote": "'demo' is the only provider wired in. See js/checkout-provider.js for the Stripe/Shopify swap points."},
     "forms": {"tradeSignupEndpoint": None, "_note": "Set to a form endpoint to send trade signups for real."},
     "categories": CAT_ORDER,

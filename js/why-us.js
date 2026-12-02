@@ -12,10 +12,8 @@ FC.boot('why-us.html', function (cfg) {
         return '<a class="why-door" href="' + FC.styleURL(st.id) + '">' + FC.doorImg(st, '', st.name) + '<span>' + esc(st.name) + '</span></a>';
       }).join('') + '</div>';
   }
-  var rta = document.getElementById('lead-rta');
-  var asm = document.getElementById('lead-assembled');
-  if (rta) rta.textContent = FC.leadText('rta') + '.';
-  if (asm) asm.textContent = FC.leadText('assembled') + '.';
+  var lead = document.getElementById('lead-typical');
+  if (lead) lead.textContent = FC.leadText('rta') + '.';
   if (location.hash) {
     var el = document.getElementById(location.hash.slice(1));
     if (el) el.scrollIntoView();

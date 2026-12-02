@@ -179,7 +179,7 @@ window.FC = (function () {
         '<p>Wholesale framed cabinets, RTA or assembled, shipped to your job site.</p></div>' +
         '<div><h4>Shop</h4><a href="shop.html">Pick a color</a><a href="kits.html">Flipper kits</a><a href="why-us.html">Why Us</a><a href="trade.html">Trade account</a></div>' +
         '<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="faq.html#damage">Damage claims</a><a href="faq.html#returns">Returns</a></div>' +
-        '</div><div class="container footer-note"><strong>Demo preview.</strong> Prices are starting values. Weights, freight, lead times and policies are placeholders from <code>data/config.json</code>. Photos show door styles; actual color and grain vary. No payment is taken.</div></footer>';
+        '</div><div class="container footer-note"><strong>Demo preview.</strong> Prices are starting values. Weights, freight and policies are placeholders from <code>data/config.json</code>. Photos show door styles; actual color and grain vary. No payment is taken.</div></footer>';
     }
     updateBadge();
   }

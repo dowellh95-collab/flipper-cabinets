@@ -11,6 +11,6 @@ FC.boot('index.html', function (cfg) {
   }).join('');
   var speed = document.getElementById('why-speed');
   if (speed) {
-    speed.textContent = FC.leadText('rta') + '. ' + FC.leadText('assembled') + '. Shipped direct to your job site.';
+    speed.textContent = FC.leadText('rta') + '. Quoted fast, shipped direct to your job site.';
   }
 });
