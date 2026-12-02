@@ -346,3 +346,35 @@ body.filters-mini-on .filter-mini-slot{height:var(--mini-h,52px)}
   .mini-label{font-size:.85rem}
   .filter-mini-inner{gap:8px;min-height:48px}
 }
+
+/* Why Us */
+.why-band{padding:56px 0 48px}
+.why-grid{display:grid;grid-template-columns:1fr;gap:20px}
+.why-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:22px 22px 20px;box-shadow:var(--shadow);display:flex;flex-direction:column}
+.why-card h3{margin:12px 0 6px}
+.why-card p{margin:0 0 14px;color:var(--muted);flex:1}
+.why-card .more{font-weight:700;text-decoration:none;color:var(--navy)}
+.why-card .more:hover{text-decoration:underline}
+.why-photo{border-radius:10px;overflow:hidden;aspect-ratio:4/3;background:#efece5}
+.why-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 15%;display:block}
+.why-icon{width:56px;height:56px;border-radius:14px;background:#fff3d1;color:var(--navy);display:grid;place-items:center}
+.why-page{padding-bottom:48px;max-width:980px}
+.why-page .lead{max-width:50ch}
+.why-block{padding:28px 0 12px}
+.why-block h2{margin-bottom:.35em}
+.why-block .why-copy p{max-width:62ch}
+.spec-list{margin:12px 0 16px;padding:0;list-style:none}
+.spec-list li{position:relative;padding:8px 0 8px 28px;border-bottom:1px solid var(--line)}
+.spec-list li:last-child{border-bottom:0}
+.spec-list li:before{content:"";position:absolute;left:0;top:14px;width:10px;height:10px;border-radius:50%;background:var(--amber)}
+.why-door-row{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+.why-door{display:block;text-decoration:none;color:var(--navy);background:#fff;border:1px solid var(--line);border-radius:10px;overflow:hidden;font-size:.72rem;font-weight:700;text-align:center}
+.why-door img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 8%;display:block;background:#efece5}
+.why-door span{display:block;padding:6px 4px 8px;line-height:1.2}
+.why-cta{padding:36px 0 12px}
+.why-cta .btn{margin:6px}
+@media (min-width:700px){
+  .why-grid{grid-template-columns:repeat(3,1fr);gap:22px;align-items:stretch}
+  .why-door-row{grid-template-columns:repeat(6,1fr)}
+  .why-block#quality{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
+}

@@ -148,7 +148,7 @@ window.FC = (function () {
   }
 
   /* ---------- page chrome ---------- */
-  var NAV = [['shop.html', 'Shop'], ['kits.html', 'Kits'], ['trade.html', 'Trade'], ['faq.html', 'FAQ']];
+  var NAV = [['shop.html', 'Shop'], ['kits.html', 'Kits'], ['why-us.html', 'Why Us'], ['trade.html', 'Trade'], ['faq.html', 'FAQ']];
   function logoSvg() {
     return '<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14213d"/>' +
       '<rect x="8" y="9" width="24" height="22" rx="2" fill="none" stroke="#f2a900" stroke-width="2.4"/>' +
@@ -177,7 +177,7 @@ window.FC = (function () {
         '<footer class="site-footer"><div class="container footer-grid">' +
         '<div><div class="brand footer-brand">' + logoSvg() + '<span>' + esc(brand) + '</span></div>' +
         '<p>Wholesale framed cabinets, RTA or assembled, shipped to your job site.</p></div>' +
-        '<div><h4>Shop</h4><a href="shop.html">Pick a color</a><a href="kits.html">Flipper kits</a><a href="trade.html">Trade account</a></div>' +
+        '<div><h4>Shop</h4><a href="shop.html">Pick a color</a><a href="kits.html">Flipper kits</a><a href="why-us.html">Why Us</a><a href="trade.html">Trade account</a></div>' +
         '<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="faq.html#damage">Damage claims</a><a href="faq.html#returns">Returns</a></div>' +
         '</div><div class="container footer-note"><strong>Demo preview.</strong> Prices are starting values. Weights, freight, lead times and policies are placeholders from <code>data/config.json</code>. Photos show door styles; actual color and grain vary. No payment is taken.</div></footer>';
     }
@@ -202,6 +202,10 @@ window.FC = (function () {
     style: function (i) { return STYLE[i]; }, kit: function (i) { return KIT[i]; },
     money: money, money0: money0, esc: esc, qs: qs, $: $, $$: $$, dims: dims,
     getMode: getMode, setMode: setMode, effectiveMode: effectiveMode, unitPrice: unitPrice, unitWeight: unitWeight,
+    leadText: function (key) {
+      var s = (CFG && CFG.leadTimes && CFG.leadTimes[key]) || '';
+      return String(s).replace(/\s*\(placeholder\)\s*/gi, '').replace(/\s+$/,'').replace(/\.$/, '');
+    },
     freightFor: freightFor, stylesFor: stylesFor, typeSkus: typeSkus, skinFor: skinFor, isCabinet: isCabinet, addToCart: addToCart, setQty: setQty, setLineMode: setLineMode, clearCart: clearCart,
     cartCount: cartCount, cartDetail: cartDetail, readCart: readCart, updateBadge: updateBadge
   };

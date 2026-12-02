@@ -403,6 +403,23 @@ LAYOUT = {
  }
 }
 
+WHY_US = {
+    "_note": "Quality lines are taken from the framed product specification (catalog) and the manufacturer's public product page. Do not add reviews, stats, or claims that are not in those sources. Lead times are pulled from leadTimes (placeholders until confirmed).",
+    "qualitySpecs": [
+        {"text": "1/2\" plywood box with a natural interior birch finish", "from": "public framed cabinets page; catalog lists 1/2\" thick plywood framed construction on both sides"},
+        {"text": "Unfinished sides (skins and end panels available for exposed ends)", "from": "catalog spec #9; public page: cabinets come unfinished"},
+        {"text": "3/4\" solid birch painted doors, full overlay", "from": "catalog about: solid 3/4 birch doors; catalog spec #1: 3/4\" painted door panel; public: full overlay, 3/4\" solid birch"},
+        {"text": "Adjustable self-close hinges; soft-close concealed hinges", "from": "catalog spec #2: adjustable self-close hinges; public: soft-close concealed hinges; public also: doors come with adjustable hinges"},
+        {"text": "Dovetail drawer boxes, 5-piece drawer front with a 1/4\" center panel", "from": "catalog spec #4: dovetail drawer boxes; public: dovetail construction, 5-piece drawer front, 1/4\" center panel"},
+        {"text": "Full-extension undermount soft-close glides", "from": "catalog spec #3: full extension soft close slides; public: full extension undermount soft-close glides"},
+        {"text": "3/4\" finished birch plywood adjustable shelves, finished both sides", "from": "catalog spec #7: 3/4\" thick plywood adjustable shelving; public: adjustable shelves of 3/4\" finished birch plywood on both sides"},
+        {"text": "Back panel with a plywood frame", "from": "catalog spec #6"},
+        {"text": "Wood toe kick, 1/4\" x 4.5\"", "from": "catalog spec #5; public: classic toe kick on base cabinets"},
+        {"text": "Salice hardware upgrade available", "from": "framed catalog modifications (Upgrade Hardware, Salice, +15%); also on the public framed page"}
+    ]
+}
+
+
 config = {
     "_README": "EDIT THIS FILE to change anything on the site. Each SKU has: description, w/h/d (inches), rtaPrice, assembledPrice (null = rtaPrice x (1 + pricing.assembledUpcharge)), weightRta / weightAssembled (lb, used for freight). Door styles are in 'styles'. Freight tiers are in 'freight'. Starting RTA prices come from the supplier's framed price list (one price list for all framed styles). Weights are ESTIMATES and freight rates are DEMO placeholders.",
     "priceStatus": "STARTING_PRICES_FROM_PRICE_LIST__FREIGHT_AND_WEIGHTS_ARE_PLACEHOLDERS",
@@ -428,7 +445,7 @@ config = {
     "checkout": {"provider": "demo", "_providerNote": "'demo' is the only provider wired in. See js/checkout-provider.js for the Stripe/Shopify swap points."},
     "forms": {"tradeSignupEndpoint": None, "_note": "Set to a form endpoint to send trade signups for real."},
     "categories": CAT_ORDER,
-    "faq": FAQ, "layout": LAYOUT, "styles": sty, "skus": skus, "kits": kits,
+    "faq": FAQ, "layout": LAYOUT, "whyUs": WHY_US, "styles": sty, "skus": skus, "kits": kits,
 }
 (ROOT / "data" / "config.json").write_text(json.dumps(config, indent=1) + "\n")
 print("SKUs:", len(skus), "styles:", len(sty), "kits:", len(kits))

@@ -9,4 +9,8 @@ FC.boot('index.html', function (cfg) {
       '<span class="muted">' + esc(k.size.replace(' sample layout', '').replace(' layout', '')) + ' &middot; ' + pieces + ' pieces</span>' +
       '<span class="kit-price">From ' + FC.money0(total) + '</span></a>';
   }).join('');
+  var speed = document.getElementById('why-speed');
+  if (speed) {
+    speed.textContent = FC.leadText('rta') + '. ' + FC.leadText('assembled') + '. Shipped direct to your job site.';
+  }
 });
