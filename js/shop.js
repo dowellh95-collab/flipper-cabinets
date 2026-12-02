@@ -27,6 +27,7 @@ FC.boot('shop.html', function (cfg) {
     $('#tab-note').innerHTML = (st.tab === 'skins' || st.tab === 'fridge') ? esc(cfg.layout.skins.explain) + ' ' + esc(cfg.layout.skins.noteShort) : '';
     $('#tab-note').style.display = $('#tab-note').innerHTML ? '' : 'none';
     $('#mode-slot').innerHTML = FC.modeToggle(st.mode, { mini: true });
+    updateMini();
   }
 
   function skusFor(styleObj) {
@@ -95,5 +96,49 @@ FC.boot('shop.html', function (cfg) {
       FC.toast('Added ' + esc(s.sku) + ' (' + (m === 'assembled' ? 'assembled' : 'RTA') + ') <a href="cart.html">View cart</a>');
     }
   });
+
+  function updateMini() {
+    var sw = $('#mini-swatch'), lab = $('#mini-label');
+    if (!sw) return;
+    var sty = st.style && FC.style(st.style), td = tabDef();
+    sw.innerHTML = sty ? FC.doorImg(sty, '', '') : 'All';
+    var parts = [sty ? sty.name : 'All colors', td.label];
+    var subSel = $('#f-sub');
+    if (subSel && subSel.value !== '' && subSel.selectedIndex >= 0) parts.push(subSel.options[subSel.selectedIndex].text);
+    if (st.q.trim()) parts.push('\u201c' + st.q.trim() + '\u201d');
+    lab.textContent = parts.join(' \u00b7 ');
+  }
+
+  function headerH() {
+    var h = document.querySelector('.site-header');
+    if (!h) return 64;
+    var r = h.getBoundingClientRect();
+    return r.bottom > 0 ? Math.round(r.bottom) : 0;
+  }
+  function syncMiniBar() {
+    var f = $('#filters'), mini = $('#filter-mini');
+    if (!f || !mini) return;
+    var hh = headerH();
+    document.documentElement.style.setProperty('--header-h', hh + 'px');
+    var fr = f.getBoundingClientRect();
+    var on = fr.bottom <= hh + 1;
+    document.body.classList.toggle('filters-mini-on', on);
+    mini.hidden = !on;
+    $('#filter-mini-slot').setAttribute('aria-hidden', on ? 'false' : 'true');
+    if (on) {
+      var mh = mini.getBoundingClientRect().height || 52;
+      document.documentElement.style.setProperty('--mini-h', Math.round(mh) + 'px');
+    }
+  }
+  window.addEventListener('scroll', syncMiniBar, { passive: true });
+  window.addEventListener('resize', syncMiniBar);
+  $('#mini-filters').addEventListener('click', function () {
+    var f = $('#filters');
+    var top = window.scrollY + f.getBoundingClientRect().top - 8;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  });
+
   refresh();
+  updateMini();
+  syncMiniBar();
 });
