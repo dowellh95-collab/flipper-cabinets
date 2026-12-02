@@ -1,0 +1,12 @@
+# Dealer costs and any private pricing files must never be committed or deployed.
+# The real cost files live outside this repo (../flipper-cabinets-src/).
+dealer-costs.json
+**/dealer-costs.json
+*dealer-cost*
+*dealer-prices*
+flipper-dealer-costs.xlsx
+flipper-dealer-costs.csv
+pricing-admin.html
+tools/pricing-admin.html
+.env
+.env.*

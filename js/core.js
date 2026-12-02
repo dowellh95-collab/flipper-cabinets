@@ -1,5 +1,5 @@
 /* Flipper Cabinets demo store: shared core (config, pricing, cart, freight, page chrome).
-   Everything price-related is read from data/config.json (DEMO placeholder numbers). */
+   Everything price-related is read from data/config.json. Freight rates are still demo placeholders. */
 window.FC = (function () {
   'use strict';
   var CART_KEY = 'fc_cart_v1';
@@ -160,7 +160,7 @@ window.FC = (function () {
     var brand = CFG ? CFG.brand.name : 'Flipper Cabinets';
     if (top) {
       top.innerHTML =
-        '<div class="demo-banner" role="note"><strong>DEMO SITE</strong> &middot; Starting prices, placeholder freight &middot; No real orders or payments</div>' +
+        '<div class="demo-banner" role="note"><strong>DEMO SITE</strong> &middot; Placeholder freight &middot; No real orders or payments</div>' +
         '<header class="site-header"><div class="container header-row">' +
         '<a class="brand" href="index.html" aria-label="' + esc(brand) + ' home">' + logoSvg() + '<span>' + esc(brand) + '</span></a>' +
         '<button class="nav-toggle" aria-label="Menu" aria-expanded="false" id="nav-toggle"><span></span><span></span><span></span></button>' +
