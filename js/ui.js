@@ -1,4 +1,4 @@
-/* Shared UI pieces: mode toggle, product card, toast. */
+/* Shared UI pieces: toast, RTA/Assembled toggle, real-photo cabinet fronts, door tiles. */
 (function (FC) {
   'use strict';
   var $ = FC.$, esc = FC.esc;
@@ -7,56 +7,51 @@
     var t = $('#toast');
     if (!t) { t = document.createElement('div'); t.id = 'toast'; t.className = 'toast'; t.setAttribute('role', 'status'); document.body.appendChild(t); }
     t.innerHTML = html; t.classList.add('show');
-    clearTimeout(FC._tt); FC._tt = setTimeout(function () { t.classList.remove('show'); }, 2800);
+    clearTimeout(FC._tt); FC._tt = setTimeout(function () { t.classList.remove('show'); }, 3200);
   };
 
   /* Segmented RTA / Assembled control. Returns html. */
   FC.modeToggle = function (mode, opts) {
     opts = opts || {};
-    var dis = opts.disabledAssembled ? ' disabled title="Ships flat only"' : '';
+    var dis = opts.disabledAssembled ? ' disabled title="Ships as-is"' : '';
     return '<div class="seg' + (opts.mini ? ' mini' : '') + '" role="group" aria-label="Assembly">' +
       '<button type="button" data-mode="rta" class="' + (mode === 'rta' ? 'on' : '') + '" aria-pressed="' + (mode === 'rta') + '">RTA</button>' +
       '<button type="button" data-mode="assembled" class="' + (mode === 'assembled' ? 'on' : '') + '" aria-pressed="' + (mode === 'assembled') + '"' + dis + '>Assembled</button></div>';
   };
 
-  FC.productURL = function (sku, style, mode) {
-    return 'product.html?sku=' + encodeURIComponent(sku) + '&style=' + encodeURIComponent(style) + (mode ? '&mode=' + mode : '');
+  FC.styleURL = function (style) { return 'shop.html?style=' + encodeURIComponent(style); };
+  FC.productURL = function (sku, style) { return 'product.html?sku=' + encodeURIComponent(sku) + '&style=' + encodeURIComponent(style); };
+
+  /* Real door photo for a style. */
+  FC.doorImg = function (style, cls, alt) {
+    return '<img class="' + (cls || '') + '" src="' + esc(style.image) + '" alt="' + esc(alt === undefined ? style.name + ' door' : alt) + '" loading="lazy" decoding="async">';
   };
 
-  /* Card html for one SKU x style. */
-  FC.productCard = function (sku, styleId, mode) {
-    var s = FC.sku(sku), st = FC.style(styleId), m = FC.effectiveMode(s, mode);
-    var url = FC.productURL(sku, styleId, m);
-    return '<article class="pcard" data-sku="' + esc(sku) + '" data-style="' + esc(styleId) + '" data-mode="' + m + '">' +
-      '<a class="art" href="' + url + '">' + FC.art.cabinetSVG(s, st) + '</a>' +
-      '<div class="body"><div class="sku">' + esc(sku) + '</div>' +
-      '<a class="name" href="' + url + '">' + esc(s.description) + '</a>' +
-      '<div class="meta">' + esc(FC.dims(s)) + '</div>' +
-      '<div class="price-row"><span class="price">' + FC.money0(FC.unitPrice(sku, styleId, m)) + '</span><span class="meta pm">' + (m === 'assembled' ? 'assembled' : 'RTA') + '</span></div>' +
-      '<div class="actions">' + FC.modeToggle(m, { mini: true, disabledAssembled: !s.assembledAvailable }) +
-      '<button type="button" class="btn small add">Add</button></div></div></article>';
+  /* Cabinet "front" built from the real door photo: one photo per door, cropped to the cabinet's proportions.
+     scale = px per inch of width; kind decides which part of the door photo shows (wall = door panel, others = drawer + door). */
+  var SCALE = { wall: 7, base: 8, tall: 3.3, other: 8 };
+  FC.cabPhoto = function (sku, style, opts) {
+    opts = opts || {};
+    if (!FC.isCabinet(sku)) {
+      /* flat pieces: a strip of the real door photo, sized to the piece */
+      var maxH = 300 * (opts.zoom || 1), hp = Math.round(Math.min(maxH, Math.max(40, sku.h * 6 * (opts.zoom || 1)))), wp = Math.round(Math.min(maxH * 0.9, Math.max(22, sku.w * hp / sku.h)));
+      if (sku.kind === 'molding') { hp = Math.round(40 * (opts.zoom || 1)); wp = Math.round(Math.min(maxH, 220 * (opts.zoom || 1))); }
+      return '<div class="cabphoto kind-panel" role="img" aria-label="' + esc(style.name + ' ' + sku.description) + '" style="width:' + wp + 'px;height:' + hp + 'px"><img src="' + esc(style.image) + '" alt="" loading="lazy" decoding="async" style="object-position:50% 70%"></div>';
+    }
+    var kind = sku.kind === 'wall' ? 'wall' : sku.kind === 'tall' ? 'tall' : 'base';
+    var k = opts.scale ? opts.scale : (SCALE[kind] || 8) * (opts.zoom || 1);
+    var w = Math.max(70, Math.round(sku.w * k)), h = Math.round(sku.h * k);
+    var n = Math.max(1, Math.min(4, sku.doors || (sku.w >= 24 ? 2 : 1)));
+    var pos = kind === 'wall' ? '50% 92%' : kind === 'tall' ? '50% 50%' : '50% 0%';
+    var imgs = '';
+    for (var i = 0; i < n; i++) imgs += '<img src="' + esc(style.image) + '" alt="" loading="lazy" decoding="async" style="object-position:' + pos + '">';
+    return '<div class="cabphoto kind-' + kind + '" role="img" aria-label="' + esc(style.name + ' ' + sku.description) + '" style="width:' + w + 'px;aspect-ratio:' + sku.w + '/' + sku.h + '">' + imgs + '</div>';
   };
 
-  /* Wire up mini toggles + add buttons inside a container (event delegation). */
-  FC.wireCards = function (root) {
-    if (root._wired) return; root._wired = true;
-    root.addEventListener('click', function (e) {
-      var card = e.target.closest('.pcard'); if (!card) return;
-      var sku = card.dataset.sku, style = card.dataset.style;
-      var modeBtn = e.target.closest('.seg button');
-      if (modeBtn && !modeBtn.disabled) {
-        var m = modeBtn.dataset.mode; card.dataset.mode = m;
-        card.querySelectorAll('.seg button').forEach(function (b) { var on = b.dataset.mode === m; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on); });
-        card.querySelector('.price').textContent = FC.money0(FC.unitPrice(sku, style, m));
-        card.querySelector('.pm').textContent = m === 'assembled' ? 'assembled' : 'RTA';
-        var base = FC.productURL(sku, style, m);
-        card.querySelectorAll('a').forEach(function (a) { a.setAttribute('href', base); });
-        return;
-      }
-      if (e.target.closest('.add')) {
-        FC.addToCart({ sku: sku, style: style, mode: card.dataset.mode, qty: 1 });
-        FC.toast('Added ' + esc(sku) + ' (' + (card.dataset.mode === 'assembled' ? 'assembled' : 'RTA') + ') to cart <a href="cart.html">View cart</a>');
-      }
-    });
+  /* Big door tile linking to the shop filtered to that color. */
+  FC.doorTile = function (st) {
+    return '<a class="door-tile" href="' + FC.styleURL(st.id) + '" data-style="' + esc(st.id) + '">' +
+      '<span class="door-photo">' + FC.doorImg(st, '', st.name + ' door front') + '</span>' +
+      '<span class="door-name">' + esc(st.name) + '</span></a>';
   };
 })(window.FC);

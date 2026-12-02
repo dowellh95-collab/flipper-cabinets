@@ -66,16 +66,44 @@ window.FC = (function () {
     return { rate: tier.rate + sur, tier: tier, quote: false, weight: totalLbs, surcharge: sur, zipOk: /^\d{5}$/.test(z) };
   }
 
+
+  /* ---------- shop layout helpers ---------- */
+  /* SKUs in one layout type (matched by catalog subcategory and/or explicit SKU list). */
+  function typeSkus(ty) {
+    return CFG.skus.filter(function (s) { return (ty.subs && ty.subs.indexOf(s.subcategory) >= 0) || (ty.skus && ty.skus.indexOf(s.sku) >= 0); });
+  }
+
+  /* Matching skin for a cabinet. Cabinet sides are unfinished. Returns null for none, else
+     { skin, exact, trim }. Rules live in config layout.skins.rules (edit there). */
+  var CAB_CATS = ['Wall Cabinets', 'Base Cabinets', 'Sink Bases', 'Drawer Bases', 'Vanity Cabinets', 'Tall Cabinets'];
+  function isCabinet(s) { return CAB_CATS.indexOf(s.category) >= 0; }
+  function skinKey(s) {
+    if (s.category === 'Wall Cabinets') return 'wall';
+    if (s.category === 'Tall Cabinets') return 'tall';
+    if (s.category === 'Vanity Cabinets') return 'vanity';
+    if (s.category === 'Base Cabinets' || s.category === 'Sink Bases' || s.category === 'Drawer Bases') return 'base';
+    return null;
+  }
+  function skinFor(code) {
+    var s = SKU[code], key = s && skinKey(s);
+    if (!key) return null;
+    var cands = (CFG.layout.skins.rules[key] || []).map(function (c) { return SKU[c]; }).filter(Boolean)
+      .filter(function (k) { return k.h >= s.h && k.w >= s.d - 1; }).sort(function (a, b) { return a.h - b.h; });
+    if (!cands.length) return null;
+    var k = cands[0];
+    return { skin: k, exact: k.h === s.h && k.w <= s.d + 1, trim: !(k.h === s.h && k.w <= s.d + 1), kind: key };
+  }
+
   /* ---------- cart ---------- */
   function readCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
   function writeCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); updateBadge(); }
-  function lineKey(l) { return [l.sku, l.style, l.mode, l.kit || ''].join('|'); }
+  function lineKey(l) { return [l.sku, l.style, l.mode, l.kit || '', l.note || ''].join('|'); }
   function addToCart(item) {
     var cart = readCart();
     item.mode = effectiveMode(SKU[item.sku], item.mode);
     item.qty = Math.max(1, parseInt(item.qty, 10) || 1);
     var k = lineKey(item), hit = cart.filter(function (l) { return lineKey(l) === k; })[0];
-    if (hit) hit.qty += item.qty; else cart.push({ sku: item.sku, style: item.style, mode: item.mode, qty: item.qty, kit: item.kit || null });
+    if (hit) hit.qty += item.qty; else cart.push({ sku: item.sku, style: item.style, mode: item.mode, qty: item.qty, kit: item.kit || null, note: item.note || '' });
     writeCart(cart);
   }
   function setQty(key, qty) {
@@ -101,14 +129,16 @@ window.FC = (function () {
   function cartDetail(zip) {
     var lines = readCart().filter(function (l) { return SKU[l.sku] && STYLE[l.style]; }).map(function (l) {
       var up = unitPrice(l.sku, l.style, l.mode, l.kit), uw = unitWeight(l.sku, l.mode);
-      return { key: lineKey(l), sku: SKU[l.sku], style: STYLE[l.style], mode: l.mode, qty: l.qty, kit: l.kit,
+      return { key: lineKey(l), sku: SKU[l.sku], style: STYLE[l.style], mode: l.mode, qty: l.qty, kit: l.kit, note: l.note || '',
         unit: up, weightEach: uw, lineTotal: Math.round(up * l.qty * 100) / 100, lineWeight: uw * l.qty };
     });
     var subtotal = lines.reduce(function (n, l) { return n + l.lineTotal; }, 0);
     var weight = lines.reduce(function (n, l) { return n + l.lineWeight; }, 0);
     var freight = freightFor(weight, zip);
-    var total = subtotal + (freight.rate || 0);
-    return { lines: lines, subtotal: Math.round(subtotal * 100) / 100, weight: weight, freight: freight,
+    var hwOn = localStorage.getItem('fc_hw') === '1', hwBase = lines.reduce(function (n, l) { return isCabinet(l.sku) ? n + l.lineTotal : n; }, 0);
+    var hwFee = hwOn ? Math.round(hwBase * (CFG.pricing.hardwareUpgradePct || 0) * 100) / 100 : 0;
+    var total = subtotal + hwFee + (freight.rate || 0);
+    return { lines: lines, subtotal: Math.round(subtotal * 100) / 100, hwOn: hwOn, hwFee: hwFee, hwBase: hwBase, weight: weight, freight: freight,
       total: Math.round(total * 100) / 100, units: lines.reduce(function (n, l) { return n + l.qty; }, 0) };
   }
 
@@ -118,7 +148,7 @@ window.FC = (function () {
   }
 
   /* ---------- page chrome ---------- */
-  var NAV = [['index.html', 'Home'], ['shop.html', 'Shop'], ['kits.html', 'Flipper Kits'], ['trade.html', 'Trade Account'], ['faq.html', 'FAQ']];
+  var NAV = [['shop.html', 'Shop'], ['kits.html', 'Kits'], ['trade.html', 'Trade'], ['faq.html', 'FAQ']];
   function logoSvg() {
     return '<svg class="logo-mark" viewBox="0 0 40 40" aria-hidden="true"><rect width="40" height="40" rx="9" fill="#14213d"/>' +
       '<rect x="8" y="9" width="24" height="22" rx="2" fill="none" stroke="#f2a900" stroke-width="2.4"/>' +
@@ -146,11 +176,10 @@ window.FC = (function () {
       bot.innerHTML =
         '<footer class="site-footer"><div class="container footer-grid">' +
         '<div><div class="brand footer-brand">' + logoSvg() + '<span>' + esc(brand) + '</span></div>' +
-        '<p>Wholesale RTA and assembled cabinets, shipped direct to flippers, investors and contractors.</p></div>' +
-        '<div><h4>Shop</h4><a href="shop.html">All cabinets</a><a href="kits.html">Flipper kits</a><a href="trade.html">Trade account</a></div>' +
-        '<div><h4>Help</h4><a href="faq.html">Freight &amp; delivery FAQ</a><a href="faq.html#damage">Damage claims</a><a href="faq.html#returns">Returns</a></div>' +
-        '</div><div class="container footer-note"><strong>Demo preview.</strong> Prices are starting values, and weights, freight rates, lead times and policies are placeholders, all from <code>data/config.json</code>. ' +
-        'Cabinet drawings are illustrations filled with door-style samples; actual color and grain vary. No payment is taken in this demo.</div></footer>';
+        '<p>Wholesale framed cabinets, RTA or assembled, shipped to your job site.</p></div>' +
+        '<div><h4>Shop</h4><a href="shop.html">Pick a color</a><a href="kits.html">Flipper kits</a><a href="trade.html">Trade account</a></div>' +
+        '<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="faq.html#damage">Damage claims</a><a href="faq.html#returns">Returns</a></div>' +
+        '</div><div class="container footer-note"><strong>Demo preview.</strong> Prices are starting values. Weights, freight, lead times and policies are placeholders from <code>data/config.json</code>. Photos show door styles; actual color and grain vary. No payment is taken.</div></footer>';
     }
     updateBadge();
   }
@@ -173,7 +202,7 @@ window.FC = (function () {
     style: function (i) { return STYLE[i]; }, kit: function (i) { return KIT[i]; },
     money: money, money0: money0, esc: esc, qs: qs, $: $, $$: $$, dims: dims,
     getMode: getMode, setMode: setMode, effectiveMode: effectiveMode, unitPrice: unitPrice, unitWeight: unitWeight,
-    freightFor: freightFor, stylesFor: stylesFor, addToCart: addToCart, setQty: setQty, setLineMode: setLineMode, clearCart: clearCart,
+    freightFor: freightFor, stylesFor: stylesFor, typeSkus: typeSkus, skinFor: skinFor, isCabinet: isCabinet, addToCart: addToCart, setQty: setQty, setLineMode: setLineMode, clearCart: clearCart,
     cartCount: cartCount, cartDetail: cartDetail, readCart: readCart, updateBadge: updateBadge
   };
 })();

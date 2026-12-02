@@ -25,12 +25,15 @@ FC.boot('cart.html', function (cfg) {
     '<fieldset><legend>Payment</legend><div id="pay"></div></fieldset>' +
     '<button class="btn block" id="place" type="submit">Place demo order</button></form>' +
     '<aside class="card summary"><h3>Order summary</h3>' +
-      c.lines.map(function (l) { return '<div class="sum-row small" style="align-items:flex-start"><span>' + l.qty + ' x ' + esc(l.sku.sku) + ' <span class="muted">' + esc(l.style.name) + ', ' + (l.mode === 'assembled' ? 'assembled' : 'RTA') + '</span></span><span>' + FC.money(l.lineTotal) + '</span></div>'; }).join('') +
+      c.lines.map(function (l) { return '<div class="sum-row small" style="align-items:flex-start"><span>' + l.qty + ' x ' + esc(l.sku.sku) + ' <span class="muted">' + esc(l.style.name) + (l.note ? ', ' + esc(l.note) : '') + ', ' + (l.mode === 'assembled' ? 'assembled' : 'RTA') + '</span></span><span>' + FC.money(l.lineTotal) + '</span></div>'; }).join('') +
       '<div class="sum-row" style="border-top:1px solid var(--line);margin-top:8px"><span>Subtotal</span><strong id="s-sub">' + FC.money(c.subtotal) + '</strong></div>' +
+      (c.hwOn ? '<div class="sum-row"><span>Hardware upgrade</span><strong>' + FC.money(c.hwFee) + '</strong></div>' : '') +
       '<div class="sum-row"><span>Freight (' + c.weight.toLocaleString() + ' lb)</span><strong id="s-fr">' + (f.quote ? 'Quote' : FC.money(f.rate)) + '</strong></div>' +
       '<div class="sum-row"><span class="muted">Sales tax</span><span class="muted">Not calculated in demo</span></div>' +
       '<div class="sum-row total"><span>Total</span><span id="s-tot">' + FC.money(c.total) + (f.quote ? '+' : '') + '</span></div>' +
       (f.quote ? '<p class="small muted">Over ' + cfg.freight.quoteAboveLbs.toLocaleString() + ' lb: a freight quote would be sent before charging. Nothing is charged in the demo.</p>' : '') +
+      (c.lines.some(function (l) { return FC.isCabinet(l.sku); }) && !c.lines.some(function (l) { return l.sku.subcategory === 'Skins'; }) ?
+        '<p class="remind">' + esc(cfg.layout.skins.noteShort) + ' <a href="cart.html#panels">Add skins</a></p>' : '') +
       '<p class="small"><a href="cart.html">&larr; Edit cart</a></p></aside></div>';
 
   var provider = FC.checkout.provider();
@@ -58,7 +61,8 @@ FC.boot('cart.html', function (cfg) {
     return {
       customer: { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim(), company: form.elements.company.value.trim() },
       shipTo: { street: form.elements.street.value.trim(), city: form.elements.city.value.trim(), state: form.elements.state.value.trim().toUpperCase(), zip: z, notes: form.elements.notes.value.trim() },
-      lines: cd.lines.map(function (l) { return { sku: l.sku.sku, description: l.sku.description, style: l.style.name, mode: l.mode, qty: l.qty, unit: l.unit, lineTotal: l.lineTotal, weightEach: l.weightEach, kit: l.kit || null }; }),
+      lines: cd.lines.map(function (l) { return { sku: l.sku.sku, description: l.sku.description, style: l.style.name, mode: l.mode, qty: l.qty, unit: l.unit, lineTotal: l.lineTotal, weightEach: l.weightEach, kit: l.kit || null, note: l.note || '' }; }),
+      hardwareUpgrade: cd.hwOn ? cd.hwFee : 0,
       subtotal: cd.subtotal, weight: cd.weight, freight: cd.freight.quote ? null : cd.freight.rate, freightQuote: cd.freight.quote, total: cd.total, currency: cfg.pricing.currency
     };
   }

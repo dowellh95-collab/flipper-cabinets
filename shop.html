@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Shop cabinets | Flipper Cabinets</title>
-<meta name="description" content="Browse framed cabinets by door style, category and size. RTA or assembled.">
+<meta name="description" content="Browse framed cabinets by door color and type. RTA or assembled.">
 <meta name="robots" content="noindex">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 40 40'%3E%3Crect width='40' height='40' rx='9' fill='%2314213d'/%3E%3Crect x='8' y='9' width='24' height='22' rx='2' fill='none' stroke='%23f2a900' stroke-width='2.4'/%3E%3Cline x1='20' y1='9' x2='20' y2='31' stroke='%23f2a900' stroke-width='2.4'/%3E%3C/svg%3E">
 <link rel="stylesheet" href="css/styles.css">
@@ -12,26 +12,31 @@
 <body>
 <div id="site-top"></div>
 <main id="app">
-
 <div class="container">
-  <div class="page-head"><div class="eyebrow">Catalog</div><h1>Shop cabinets</h1><p class="muted" id="shop-sub">Framed cabinets, RTA or assembled.</p></div>
-  <div class="toolbar" id="toolbar">
-    <div class="field"><label for="f-style">Door style</label><select id="f-style"></select></div>
-    <div class="field"><label for="f-cat">Category</label><select id="f-cat"></select></div>
-    <div class="field"><label for="f-q">Search SKU or size</label><input type="search" id="f-q" placeholder="e.g. B24, 36 sink, pantry"></div>
-    <div class="field narrow"><label for="f-sort">Sort</label><select id="f-sort"><option value="">Catalog order</option><option value="asc">Price: low to high</option><option value="desc">Price: high to low</option></select></div>
-    <div class="field narrow"><span class="lbl">Show prices as</span><div id="mode-slot"></div></div>
+  <div class="page-head"><h1>Shop cabinets</h1></div>
+  <div class="filters" id="filters">
+    <div class="f-row">
+      <span class="lbl">Door color</span>
+      <div class="color-strip" id="color-strip" role="group" aria-label="Door color"></div>
+    </div>
+    <div class="f-row split">
+      <div class="f-col"><span class="lbl">Type</span>
+        <div class="tabs" id="type-tabs" role="tablist"></div>
+        <div class="tabs sub" id="more-tabs" style="display:none"></div>
+      </div>
+      <div class="f-col narrow"><label for="f-sub">Kind</label><select id="f-sub"></select></div>
+      <div class="f-col narrow"><label for="f-q">Search</label><input type="search" id="f-q" placeholder="Size or SKU"></div>
+      <div class="f-col narrow"><label for="f-sort">Sort</label><select id="f-sort"><option value="">Size</option><option value="asc">Price: low</option><option value="desc">Price: high</option></select></div>
+      <div class="f-col narrow"><span class="lbl">Price as</span><div id="mode-slot"></div></div>
+    </div>
   </div>
+  <p class="tab-note" id="tab-note" style="display:none"></p>
   <div id="results"></div>
-  <div class="more-row" id="more-row" style="display:none"><button class="btn secondary" id="more-btn" type="button">Show more</button></div>
 </div>
-
 </main>
 <div id="site-bottom"></div>
 <script src="js/core.js"></script>
-<script src="js/art.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/shop.js"></script>
-
 </body>
 </html>

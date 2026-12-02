@@ -30,6 +30,9 @@ for l in framed:
 manual = {
     "OC338424(2D)": 2132, "OC339024(2D)": 2228, "OC339624(2D)": 2324,
     "CM-31/2": 208, "CM-5": 296, "LBMF": 168, "SC": 28, "OCL": 60, "QR": 60, "BAM": 28,
+    "SAMPLE-LSW": 60, "SAMPLE-LSG": 60, "SAMPLE-LSLG": 60, "SAMPLE-LBW": 60, "SAMPLE-LBLG": 60,
+    "CUT-BASE": 280, "CUT-DBASE": 400, "CUT-WALL": 200, "CUT-TALL": 400,
+    "REP1.596": 352, "REP396": 420, "REP9624-3/4": 400, "REP9630-3/4": 516, "REP9648-1/2": 544, "FP4896.75": 544, "BP3696.25": 216,
     "ST-31/2": 212, "ST-5": 300, "ICM": 56, "WAM": 140, "CORT": 384, "TUK": 116, "Spray": 120, "Putty": 120,
 }
 prices.update(manual)
@@ -143,6 +146,15 @@ def rule(code):
     if m := re.fullmatch(r'OC(\d{2})(\d{2})24\(2D\)', code):
         w, h = int(m[1]), int(m[2])
         return done(name=f'Oven Cabinet {w}"W x {h}"H (single or double oven)', cat="Tall Cabinets", sub="Oven Cabinet", w=w, h=h, d=24, kind="oven", doors=2)
+    # ---- samples and modifications (priced on page 2 of the framed price list) ----
+    SAMPLES = {"LSW": "Liberty Shaker White", "LSG": "Liberty Shaker Gray", "LSLG": "Liberty Shaker Light Gray",
+               "LBW": "Liberty Beveled White", "LBLG": "Liberty Beveled Light Gray"}
+    if m := re.fullmatch(r'SAMPLE-(\w+)', code):
+        return done(name=f'Sample Door: {SAMPLES[m[1]]}', cat="Options & Samples", sub="Sample Doors", w=12, h=16, d=0.75, kind="option", approx=True, assembled=False)
+    MODS = {"CUT-BASE": "Cut Depth: Base Cabinet (per cabinet)", "CUT-DBASE": "Cut Depth: Drawer Base Cabinet (per cabinet)",
+            "CUT-WALL": "Cut Depth: Wall Cabinet (per cabinet)", "CUT-TALL": "Cut Depth: Tall Cabinet (per cabinet)"}
+    if code in MODS:
+        return done(name=MODS[code], cat="Options & Samples", sub="Modifications", w=12, h=12, d=0.75, kind="option", approx=True, assembled=False)
     # ---- accessories ----
     A = dict(cat="Accessories", assembled=False)
     if code == "BEP3":
@@ -211,9 +223,10 @@ def rule(code):
 
 STYLE_CODE = {"LSW": "liberty-shaker-white", "LBW": "liberty-beveled-white", "LSLG": "liberty-shaker-light-gray",
               "LBLG": "liberty-beveled-light-gray", "LSG": "liberty-shaker-gray"}
-ONLY = {"WMO301812": ["liberty-shaker-white", "liberty-shaker-gray"], "WPR3618": ["liberty-shaker-gray"]}
+SAMPLE_STYLE = {"SAMPLE-LSW": "liberty-shaker-white", "SAMPLE-LSG": "liberty-shaker-gray", "SAMPLE-LSLG": "liberty-shaker-light-gray", "SAMPLE-LBW": "liberty-beveled-white", "SAMPLE-LBLG": "liberty-beveled-light-gray"}
+ONLY = {"WMO301812": ["liberty-shaker-white", "liberty-shaker-gray"], "WPR3618": ["liberty-shaker-gray"], **{k: [v] for k, v in SAMPLE_STYLE.items()}}
 
-CAT_ORDER = ["Wall Cabinets", "Base Cabinets", "Drawer Bases", "Sink Bases", "Vanity Cabinets", "Tall Cabinets", "Accessories"]
+CAT_ORDER = ["Wall Cabinets", "Base Cabinets", "Drawer Bases", "Sink Bases", "Vanity Cabinets", "Tall Cabinets", "Accessories", "Options & Samples"]
 SUB_ORDER = {}
 skus, unparsed = [], []
 for code, price in prices.items():
@@ -222,7 +235,9 @@ for code, price in prices.items():
         unparsed.append((code, price)); continue
     w, h, d = r["w"], r["h"], r["d"]
     cu = (w * h * d) / 1728.0
-    if r["cat"] == "Accessories":
+    if r["cat"] == "Options & Samples":
+        wt = 1 if r["sub"] == "Sample Doors" else 0
+    elif r["cat"] == "Accessories":
         wt = max(1, round(cu * 40 + (2 if r["kind"] not in ("kit",) else 0)))
     else:
         wt = max(8, round(cu * 4.5))
@@ -248,7 +263,7 @@ SUB_ORDER = ["Wall Cabinets", "Refrigerator Wall", "Wall Microwave", "Wall Blind
              "2-Drawer Base", "3-Drawer Base", "Sink Base", "Farm Sink Base", "Diagonal Sink Base",
              "Vanity Base", "Vanity Drawer Base", "Vanity Sink Base", "Vanity Sink Drawer",
              "Tall Pantry", "Oven Cabinet",
-             "End Panels", "Skins", "Fillers", "Valances", "Moldings", "Decorative Doors", "Decor", "Roll-Out Trays", "Specialty", "Touch-Up"]
+             "End Panels", "Skins", "Fillers", "Valances", "Moldings", "Decorative Doors", "Decor", "Roll-Out Trays", "Specialty", "Touch-Up", "Sample Doors", "Modifications"]
 sub_i = {n: i for i, n in enumerate(SUB_ORDER)}
 skus.sort(key=lambda s: (cat_i[s["category"]], sub_i[s["subcategory"]], s["h"], s["w"], s["sku"]))
 
@@ -280,7 +295,7 @@ for sid, name, alias, door in styles:
     im.crop((0, 0, 206, 206)).resize((120, 120)).save(ROOT / "assets" / "doors" / "swatch" / (sid + ".jpg"), quality=88)
     avg = patch.resize((1, 1)).getpixel((0, 0))
     sty.append({"id": sid, "name": name, "catalogName": alias, "construction": "Framed", "door": door,
-                "image": "assets/doors/" + os.path.basename(f), "texture": f"assets/doors/tex/{sid}.jpg",
+                "image": "assets/doors/" + os.path.basename(f),
                 "swatchImage": f"assets/doors/swatch/{sid}.jpg", "swatch": "#%02x%02x%02x" % avg,
                 "priceMultiplier": 1.0})
 
@@ -310,16 +325,83 @@ for k in kits:
 
 
 FAQ = [
- {"id": "freight", "q": "How does freight work?", "a": "Cabinets ship by LTL freight on pallets, direct to your job site. In the cart, enter your ZIP code to see a flat freight rate based on the total weight of your order. The flat rate already includes liftgate service, residential delivery and curbside drop-off, so there are no surprise accessorial fees on standard deliveries. Orders over {{freight.quoteAboveLbs}} lb need a freight quote. (Draft wording, rates are placeholders.)"},
- {"id": "liftgate", "q": "What is a liftgate, and do I need one?", "a": "A liftgate is a hydraulic platform on the back of the freight truck that lowers pallets to the ground. Most job sites have no loading dock, so liftgate service is included in every flat freight rate. If your site is a commercial dock, you can skip it by asking for a quote."},
- {"id": "curbside", "q": "What does curbside delivery mean?", "a": "The driver places the pallets at the curb or the end of the driveway, within reach of the truck. Drivers do not carry cabinets into the house or garage. Plan to have 2-3 people ready to move boxes, and tell us ahead of time about narrow streets, gates, steep driveways or low trees that could stop a large truck."},
- {"id": "inspect", "q": "Should I inspect the shipment before signing?", "a": "Yes. Before you sign the delivery receipt, check the pallet count against the paperwork and look over the boxes for crushed corners, punctures or wet cardboard. Note any damage on the delivery receipt, take photos, and only then sign. Signing a clean receipt can make a damage claim much harder."},
- {"id": "damage", "q": "What if something arrives damaged or missing?", "a": "Write the damage or shortage on the delivery receipt, take photos of the boxes and the product, and contact us the same day. We will walk you through the claim and arrange replacement pieces. Open the remaining boxes soon after delivery and report concealed damage promptly. (Placeholder policy, claim time limits to be set.)"},
- {"id": "lead", "q": "What are the lead times?", "a": "RTA cabinets: {{lead.rta}}. Assembled cabinets: {{lead.assembled}}. Transit time depends on your location and is quoted at order confirmation. Lead times are placeholders until finalized."},
- {"id": "rta-vs-assembled", "q": "RTA or assembled: which should I order?", "a": "RTA cabinets ship flat, weigh less and keep your freight cost down, but someone has to put them together. Assembled cabinets arrive built, cost more ({{pricing.assembledUpcharge}} more in this demo) and weigh more on the freight bill. Fillers, panels and moldings ship as-is."},
- {"id": "returns", "q": "What is the return policy?", "a": "Cabinets are ordered by the piece or kit, so returns need to be approved before anything is sent back, and return freight is the buyer's responsibility unless the item was shipped wrong or damaged. Assembled and modified items may not be returnable. (Placeholder policy, to be finalized.)"},
- {"id": "trade", "q": "Do you offer trade accounts?", "a": "Yes. Flippers, investors, GCs and remodelers can request a trade account from the Trade Account page for help with larger orders. In this demo the form does not send anything."},
+ {"id": "freight", "q": "How does freight work?", "a": "Cabinets ship by LTL freight on pallets. In the cart, enter your ZIP for a flat rate based on total weight. The rate includes liftgate, residential delivery and curbside drop-off. Over {{freight.quoteAboveLbs}} lb we quote it. (Placeholder rates.)"},
+ {"id": "liftgate", "q": "What is a liftgate?", "a": "A hydraulic platform on the truck that lowers pallets to the ground. Most job sites need one. It is included in the flat rate."},
+ {"id": "curbside", "q": "What does curbside mean?", "a": "The driver sets the pallets at the curb or end of the driveway. Drivers do not carry boxes inside, so line up a couple of helpers."},
+ {"id": "inspect", "q": "Should I inspect before signing?", "a": "Yes. Check the pallet count and look over the boxes for damage before you sign. Note any damage or shortage on the delivery receipt and take photos."},
+ {"id": "damage", "q": "What if something arrives damaged?", "a": "Write it on the delivery receipt, take photos, and contact us the same day. We will help with the claim and send replacement pieces. Report hidden damage quickly. (Placeholder policy.)"},
+ {"id": "lead", "q": "How long does it take?", "a": "RTA: {{lead.rta}}. Assembled: {{lead.assembled}}. Transit time depends on your location."},
+ {"id": "rta-vs-assembled", "q": "RTA or assembled?", "a": "RTA ships flat, weighs less and costs less to ship, but needs assembly. Assembled arrives built for {{pricing.assembledUpcharge}} more and weighs more on the freight bill. Fillers, panels and moldings ship as-is."},
+ {"id": "returns", "q": "What is the return policy?", "a": "Returns must be approved before anything is sent back. Return freight is on the buyer unless we shipped the wrong item or it arrived damaged. Assembled items may not be returnable. (Placeholder policy.)"},
+ {"id": "trade", "q": "Do you offer trade accounts?", "a": "Yes. Flippers, investors, GCs and remodelers can request one on the Trade Account page. In this demo the form does not send anything."}
 ]
+
+# Shop layout: how the color page groups cabinets. Edit freely. 'subs' are catalog subcategories.
+LAYOUT = {
+ "tabs": [
+  {"id": "base", "label": "Base", "types": [
+    {"label": "Standard", "subs": ["Base Cabinets"]},
+    {"label": "Drawer", "subs": ["2-Drawer Base", "3-Drawer Base"]},
+    {"label": "Sink", "subs": ["Sink Base", "Farm Sink Base", "Diagonal Sink Base"]},
+    {"label": "Corner & specialty", "subs": ["Corner Base", "Specialty Base", "Full Height Base"]}]},
+  {"id": "wall", "label": "Wall", "types": [
+    {"label": "Standard", "subs": ["Wall Cabinets"]},
+    {"label": "Glass door", "subs": ["Glass Door Wall"]},
+    {"label": "Over fridge", "subs": ["Refrigerator Wall"]},
+    {"label": "Corner", "subs": ["Wall Diagonal Corner", "Wall Blind Corner", "Wall Pie Corner", "Wall Angle End"]},
+    {"label": "Specialty", "subs": ["Wine & Display", "Wall Microwave", "Wall Open End"]}]},
+  {"id": "fridge", "label": "Fridge & Appliance", "types": [
+    {"label": "Over-fridge cabinets", "subs": ["Refrigerator Wall"]},
+    {"label": "Fridge end panels", "skus": ["REP1.596", "REP396", "REP9624-3/4", "REP9630-3/4"]},
+    {"label": "Oven cabinets", "subs": ["Oven Cabinet"]},
+    {"label": "Pantry", "subs": ["Tall Pantry"]},
+    {"label": "Microwave", "subs": ["Wall Microwave"], "skus": ["BMD30"]},
+    {"label": "Dishwasher panel", "skus": ["BEP3"]}]},
+  {"id": "skins", "label": "Panels, Skins & Fillers", "types": [
+    {"label": "Skins", "subs": ["Skins"]},
+    {"label": "End panels", "skus": ["BEP3", "REP1.596", "REP396", "REP9624-3/4", "REP9630-3/4"]},
+    {"label": "Full & back panels", "skus": ["REP9648-1/2", "FP4896.75", "BP3696.25"]},
+    {"label": "Fillers", "subs": ["Fillers"]}]},
+  {"id": "moldings", "label": "Moldings & Trim", "types": [
+    {"label": "Crown, cove & light rail", "skus": ["CM-31/2", "CM-5", "ST-31/2", "ST-5", "LBMF"]},
+    {"label": "Base & toe kick", "skus": ["TK96", "FBM8", "OBM8", "QR"]},
+    {"label": "Corners & trim", "skus": ["SC", "OCL", "ICM", "BAM", "WAM"]}]},
+  {"id": "tall", "label": "Tall", "more": True, "types": [
+    {"label": "Pantry", "subs": ["Tall Pantry"]},
+    {"label": "Oven", "subs": ["Oven Cabinet"]}]},
+  {"id": "vanity", "label": "Vanity", "more": True, "types": [
+    {"label": "Vanity base", "subs": ["Vanity Base"]},
+    {"label": "Vanity drawers", "subs": ["Vanity Drawer Base"]},
+    {"label": "Vanity sink", "subs": ["Vanity Sink Base"]},
+    {"label": "Sink + drawers", "subs": ["Vanity Sink Drawer"]}]},
+  {"id": "extras", "label": "Valances & Extras", "more": True, "types": [
+    {"label": "Valances", "subs": ["Valances"]},
+    {"label": "Roll-out trays", "subs": ["Roll-Out Trays"]},
+    {"label": "Decor & structural", "subs": ["Decor"]},
+    {"label": "Decorative doors", "subs": ["Decorative Doors"]},
+    {"label": "Knee drawer", "subs": ["Specialty"]},
+    {"label": "Touch-up", "subs": ["Touch-Up"]}]},
+  {"id": "options", "label": "Options & Samples", "more": True, "types": [
+    {"label": "Sample doors", "subs": ["Sample Doors"]},
+    {"label": "Cut depth", "subs": ["Modifications"]}]}
+ ],
+ # Cart add-ons ("Finish your kitchen"). 'popular' SKUs show as quick-add chips.
+ "skins": {
+  "_note": "Cabinet sides are unfinished. For each cabinet type the matching skin SKU(s) from the price list. The smallest skin at least as tall as the cabinet is used; if heights differ or the skin is narrower/wider than the cabinet depth by more than 1 inch, the add-on is flagged 'trim to fit' (confirm with the supplier). Edit these lists to change the mapping.",
+  "rules": {"wall": ["WS1230", "WS1236", "WS1242"], "base": ["BS24"], "vanity": ["BS24"], "tall": ["TS2496"]},
+  "noteShort": "Cabinet sides are unfinished. Add skins to any exposed end.",
+  "explain": "Skins cover a cabinet side. End panels are thicker standalone panels, for example at a fridge or dishwasher.",
+  "panelPicks": ["BEP3", "REP1.596", "REP396", "REP9624-3/4", "REP9630-3/4"],
+  "fillerPicks": ["BF3", "BF6", "WF330", "WF630", "TF396"]},
+ "addons": {
+  "popular": ["TK96", "CM-31/2", "SC", "QR", "LBMF", "ROT24"],
+  "groups": [
+    {"label": "Moldings & toe kick", "subs": ["Moldings"]},
+    {"label": "Valances", "subs": ["Valances"]},
+    {"label": "Roll-out trays", "subs": ["Roll-Out Trays"]},
+    {"label": "Touch-up", "subs": ["Touch-Up"]}]
+ }
+}
 
 config = {
     "_README": "EDIT THIS FILE to change anything on the site. Each SKU has: description, w/h/d (inches), rtaPrice, assembledPrice (null = rtaPrice x (1 + pricing.assembledUpcharge)), weightRta / weightAssembled (lb, used for freight). Door styles are in 'styles'. Freight tiers are in 'freight'. Starting RTA prices come from the supplier's framed price list (one price list for all framed styles). Weights are ESTIMATES and freight rates are DEMO placeholders.",
@@ -331,6 +413,7 @@ config = {
     "pricing": {
         "currency": "USD", "assembledUpcharge": 0.10,
         "_assembledUpchargeNote": "Price list says assembled cabinets = +10% on the total. Set a per-SKU assembledPrice to override. 0.10 = +10%.",
+        "hardwareUpgradePct": 0.15, "_hardwareUpgradeNote": "Price list: Upgrade Hardware (Salice) = +15%. Applied in the cart to cabinet lines only (assumption: the list does not say what the 15% applies to).",
         "kitDiscountPct": 0.0, "_kitDiscountNote": "Percent off each piece when bought as a kit (0 = none)."},
     "freight": {
         "_note": "DEMO flat-rate freight by total order weight (lb). Rates include liftgate + residential delivery, curbside. Replace with real quotes.",
@@ -345,7 +428,7 @@ config = {
     "checkout": {"provider": "demo", "_providerNote": "'demo' is the only provider wired in. See js/checkout-provider.js for the Stripe/Shopify swap points."},
     "forms": {"tradeSignupEndpoint": None, "_note": "Set to a form endpoint to send trade signups for real."},
     "categories": CAT_ORDER,
-    "faq": FAQ, "styles": sty, "skus": skus, "kits": kits,
+    "faq": FAQ, "layout": LAYOUT, "styles": sty, "skus": skus, "kits": kits,
 }
 (ROOT / "data" / "config.json").write_text(json.dumps(config, indent=1) + "\n")
 print("SKUs:", len(skus), "styles:", len(sty), "kits:", len(kits))

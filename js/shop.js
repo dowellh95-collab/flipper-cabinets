@@ -1,103 +1,99 @@
+/* Shop: filter by door color and cabinet type (Base / Wall, More: Tall / Vanity), real photos, details tucked away. */
 FC.boot('shop.html', function (cfg) {
-  var $ = FC.$, esc = FC.esc, PAGE = 100, PER_STYLE = 8;
-  var state = { style: FC.qs('style') || 'all', cat: FC.qs('cat') || 'all', q: FC.qs('q') || '', sort: FC.qs('sort') || '', mode: FC.getMode() };
-  if (state.style !== 'all' && !FC.style(state.style)) state.style = 'all';
-  if (state.cat !== 'all' && cfg.categories.indexOf(state.cat) < 0) state.cat = 'all';
+  var $ = FC.$, $$ = FC.$$, esc = FC.esc;
+  var tabs = cfg.layout.tabs;
+  var st = { style: FC.qs('style') && FC.style(FC.qs('style')) ? FC.qs('style') : '', tab: 'base', sub: '', q: '', sort: '', mode: FC.getMode(), more: false };
+  var qt = FC.qs('type'); if (qt && tabs.some(function (t) { return t.id === qt; })) { st.tab = qt; st.more = tabs.filter(function (t) { return t.id === qt; })[0].more === true; }
+  var open = {}, expanded = {}, GROUP_PREVIEW = 6, SINGLE_PAGE = 24, shown = SINGLE_PAGE;
+  var results = $('#results');
 
-  $('#f-style').innerHTML = '<option value="all">All door styles (' + cfg.styles.length + ')</option>' + cfg.styles.map(function (s) { return '<option value="' + s.id + '">' + esc(s.name) + '</option>'; }).join('');
-  $('#f-cat').innerHTML = '<option value="all">All categories</option>' + cfg.categories.map(function (c) { return '<option>' + esc(c) + '</option>'; }).join('');
-  $('#f-style').value = state.style; $('#f-cat').value = state.cat; $('#f-q').value = state.q; $('#f-sort').value = state.sort;
-  $('#mode-slot').innerHTML = FC.modeToggle(state.mode);
-  FC.wireCards($('#results'));
+  function tabDef() { return tabs.filter(function (t) { return t.id === st.tab; })[0]; }
 
-  var queue = [], shown = 0, grid = null;
-
-  function matchSku(s) {
-    if (state.cat !== 'all' && s.category !== state.cat) return false;
-    var q = state.q.toLowerCase().replace(/["']/g, '').trim();
-    if (!q) return true;
-    var hay = (s.sku + ' ' + s.description + ' ' + s.subcategory + ' ' + s.category).toLowerCase().replace(/["']/g, '');
-    return q.split(/\s+/).every(function (t) { return hay.indexOf(t) >= 0; });
-  }
-  function sync() {
-    var p = new URLSearchParams();
-    if (state.style !== 'all') p.set('style', state.style);
-    if (state.cat !== 'all') p.set('cat', state.cat);
-    if (state.q) p.set('q', state.q);
-    if (state.sort) p.set('sort', state.sort);
-    history.replaceState(null, '', 'shop.html' + (p.toString() ? '?' + p : ''));
-  }
-
-  function build() {
-    queue = []; shown = 0; grid = null;
-    var skus = cfg.skus.filter(matchSku), total = 0;
-    var res = $('#results'); res.innerHTML = '';
-    if (state.style === 'all' && !state.sort) {
-      cfg.styles.forEach(function (st) {
-        var list = skus.filter(function (s) { return !s.onlyStyles || s.onlyStyles.indexOf(st.id) >= 0; });
-        if (!list.length) return;
-        total += list.length;
-        queue.push({ head: { style: st, count: list.length } });
-        list.slice(0, PER_STYLE).forEach(function (s) { queue.push({ sku: s.sku, style: st.id }); });
-      });
-    } else {
-      var items = [];
-      var styles = state.style === 'all' ? cfg.styles : [FC.style(state.style)];
-      styles.forEach(function (st) { skus.forEach(function (s) { if (!s.onlyStyles || s.onlyStyles.indexOf(st.id) >= 0) items.push({ sku: s.sku, style: st.id, cat: s.category, sub: s.subcategory }); }); });
-      total = items.length;
-      if (state.sort) {
-        items.sort(function (a, b) { var d = FC.unitPrice(a.sku, a.style, state.mode) - FC.unitPrice(b.sku, b.style, state.mode); return state.sort === 'asc' ? d : -d; });
-        queue = items;
-      } else {
-        var lastCat = null, lastSub = null;
-        items.forEach(function (it) {
-          if (it.cat !== lastCat) { queue.push({ cathead: it.cat }); lastCat = it.cat; lastSub = null; }
-          if (it.sub !== lastSub && it.sub !== it.cat) { queue.push({ subhead: it.sub }); lastSub = it.sub; }
-          queue.push(it);
-        });
-      }
-    }
-    $('#shop-sub').textContent = total ? total.toLocaleString() + ' item' + (total === 1 ? '' : 's') + (state.style === 'all' && !state.sort ? ' across ' + cfg.styles.length + ' door styles. Showing the first ' + PER_STYLE + ' in each; pick a style to see everything.' : '') : 'No matches';
-    if (!total) res.innerHTML = '<div class="empty card">No cabinets match. Try clearing the search or picking another category.</div>';
-    render();
+  function drawFilters() {
+    $('#color-strip').innerHTML =
+      '<button type="button" class="color-chip all' + (!st.style ? ' on' : '') + '" data-color="">All</button>' +
+      cfg.styles.map(function (s) {
+        return '<button type="button" class="color-chip' + (st.style === s.id ? ' on' : '') + '" data-color="' + s.id + '" aria-pressed="' + (st.style === s.id) + '" title="' + esc(s.name) + '">' + FC.doorImg(s, '', '') + '<span>' + esc(s.name) + '</span></button>';
+      }).join('');
+    var main = tabs.filter(function (t) { return !t.more; }), more = tabs.filter(function (t) { return t.more; });
+    $('#type-tabs').innerHTML = main.map(function (t) {
+      return '<button type="button" class="tab' + (t.id === st.tab ? ' on' : '') + '" data-tab="' + t.id + '">' + esc(t.label) + '</button>';
+    }).join('') + '<button type="button" class="tab more-link' + (tabDef().more ? ' on' : '') + '" data-more="1" aria-expanded="' + st.more + '">More</button>';
+    var mt = $('#more-tabs'); mt.style.display = st.more ? '' : 'none';
+    mt.innerHTML = more.map(function (t) { return '<button type="button" class="tab small' + (t.id === st.tab ? ' on' : '') + '" data-tab="' + t.id + '">' + esc(t.label) + ' cabinets</button>'; }).join('');
+    var td = tabDef();
+    $('#f-sub').innerHTML = '<option value="">All</option>' + td.types.map(function (ty, i) { return '<option value="' + i + '"' + (String(i) === st.sub ? ' selected' : '') + '>' + esc(ty.label) + '</option>'; }).join('');
+    $('#f-sub').parentNode.style.display = td.types.length > 1 ? '' : 'none';
+    $('#tab-note').innerHTML = (st.tab === 'skins' || st.tab === 'fridge') ? esc(cfg.layout.skins.explain) + ' ' + esc(cfg.layout.skins.noteShort) : '';
+    $('#tab-note').style.display = $('#tab-note').innerHTML ? '' : 'none';
+    $('#mode-slot').innerHTML = FC.modeToggle(st.mode, { mini: true });
   }
 
-  function newGrid() { var g = document.createElement('div'); g.className = 'product-grid'; $('#results').appendChild(g); return g; }
+  function skusFor(styleObj) {
+    var td = tabDef(), codes = {};
+    td.types.forEach(function (ty, i) { if (st.sub === '' || String(i) === st.sub) FC.typeSkus(ty).forEach(function (s) { codes[s.sku] = 1; }); });
+    var q = st.q.trim().toLowerCase();
+    var list = cfg.skus.filter(function (s) {
+      if (!codes[s.sku]) return false;
+      if (!FC.stylesFor(s.sku).some(function (x) { return x.id === styleObj.id; })) return false;
+      if (q && (s.sku + ' ' + s.description + ' ' + s.w + ' ' + s.h).toLowerCase().indexOf(q) < 0) return false;
+      return true;
+    });
+    if (st.sort) list.sort(function (a, b) { return (FC.unitPrice(a.sku, styleObj.id, st.mode) - FC.unitPrice(b.sku, styleObj.id, st.mode)) * (st.sort === 'desc' ? -1 : 1); });
+    else list.sort(function (a, b) { return a.subcategory === b.subcategory ? (a.h - b.h || a.w - b.w) : 0; });
+    return list;
+  }
+
+  function card(s, styleObj) {
+    var m = FC.effectiveMode(s, st.mode), url = FC.productURL(s.sku, styleObj.id), key = s.sku + '|' + styleObj.id;
+    return '<article class="pcard" data-sku="' + esc(s.sku) + '" data-style="' + esc(styleObj.id) + '">' +
+      '<a class="photo" href="' + url + '" aria-label="' + esc(s.description) + '">' + FC.cabPhoto(s, styleObj, { zoom: 0.5 }) + '</a>' +
+      '<div class="body"><a class="name" href="' + url + '">' + esc(s.description) + '</a>' +
+      '<div class="price-row"><span class="price">' + FC.money0(FC.unitPrice(s.sku, styleObj.id, m)) + '</span><span class="muted small">' + (m === 'assembled' ? 'assembled' : 'RTA') + '</span></div>' +
+      '<div class="card-actions"><button type="button" class="btn small add">Add</button>' +
+      '<button type="button" class="link-more" data-details="' + esc(key) + '" aria-expanded="' + !!open[key] + '">Details</button></div>' +
+      (open[key] ? '<dl class="details"><dt>SKU</dt><dd>' + esc(s.sku) + '</dd><dt>Size</dt><dd>' + esc(FC.dims(s)) + '</dd><dt>Weight</dt><dd>' + FC.unitWeight(s.sku, m) + ' lb (est.)</dd>' +
+        '<dd class="full"><a href="' + url + '">More sizes &rarr;</a></dd></dl>' : '') +
+      '</div></article>';
+  }
 
   function render() {
-    var res = $('#results'), count = 0, wrap;
-    while (shown < queue.length && count < PAGE) {
-      var it = queue[shown++];
-      if (it.head) {
-        var sec = document.createElement('div'); sec.className = 'style-group';
-        sec.innerHTML = '<div class="group-head"><h2>' + FC.art.swatchImg(it.head.style) + esc(it.head.style.name) + '</h2>' +
-          '<button class="btn secondary small" type="button" data-style="' + it.head.style.id + '">View all ' + it.head.count + '</button></div>';
-        res.appendChild(sec); grid = document.createElement('div'); grid.className = 'product-grid'; sec.appendChild(grid);
-      } else if (it.cathead) {
-        var h = document.createElement('div'); h.className = 'group-head'; h.innerHTML = '<h2>' + esc(it.cathead) + '</h2>'; res.appendChild(h); grid = newGrid();
-      } else if (it.subhead) {
-        var sh = document.createElement('div'); sh.className = 'sub-head'; sh.textContent = it.subhead; res.appendChild(sh); grid = newGrid();
-      } else {
-        if (!grid) grid = newGrid();
-        grid.insertAdjacentHTML('beforeend', FC.productCard(it.sku, it.style, state.mode));
-        count++;
-      }
-    }
-    $('#more-row').style.display = shown < queue.length ? '' : 'none';
+    var styles = st.style ? [FC.style(st.style)] : cfg.styles, html = '', total = 0, any = false;
+    styles.forEach(function (sty) {
+      var list = skusFor(sty); if (!list.length) return; any = true; total += list.length;
+      var single = !!st.style, lim = single ? shown : (expanded[sty.id] ? 999 : GROUP_PREVIEW), vis = list.slice(0, lim);
+      html += '<section class="style-group">' +
+        (single ? '' : '<div class="group-head"><a class="gh-link" href="' + FC.styleURL(sty.id) + '">' + FC.doorImg(sty, 'gh-img', '') + '<h2>' + esc(sty.name) + '</h2></a><span class="muted small">' + list.length + ' sizes</span></div>') +
+        '<div class="product-grid">' + vis.map(function (s) { return card(s, sty); }).join('') + '</div>' +
+        (list.length > vis.length ? '<div class="more-row"><button type="button" class="btn secondary small" data-more-style="' + sty.id + '">Show all ' + list.length + ' sizes</button></div>' : '') + '</section>';
+    });
+    results.innerHTML = any ? html : '<div class="card empty"><h3>No matches</h3><p>Try another color or type.</p></div>';
   }
 
-  $('#more-btn').addEventListener('click', render);
-  $('#results').addEventListener('click', function (e) {
-    var b = e.target.closest('button[data-style]');
-    if (b) { state.style = b.dataset.style; $('#f-style').value = state.style; sync(); build(); window.scrollTo({ top: 0, behavior: 'smooth' }); }
+  function refresh() { drawFilters(); render(); var u = new URL(location.href); u.search = ''; if (st.style) u.searchParams.set('style', st.style); if (st.tab !== 'base') u.searchParams.set('type', st.tab); history.replaceState(null, '', u.pathname.split('/').pop() + u.search); }
+
+  $('#filters').addEventListener('click', function (e) {
+    var b;
+    if ((b = e.target.closest('[data-color]'))) { st.style = b.dataset.color; shown = SINGLE_PAGE; refresh(); return; }
+    if ((b = e.target.closest('[data-tab]'))) { st.tab = b.dataset.tab; st.sub = ''; st.more = tabDef().more === true; shown = SINGLE_PAGE; refresh(); return; }
+    if ((b = e.target.closest('[data-more]'))) { st.more = !st.more; if (st.more) { st.tab = tabs.filter(function (t) { return t.more; })[0].id; st.sub = ''; } else { st.tab = 'base'; st.sub = ''; } refresh(); return; }
+    if ((b = e.target.closest('.seg button')) && !b.disabled) { st.mode = b.dataset.mode; FC.setMode(st.mode); drawFilters(); render(); }
   });
-  $('#f-style').addEventListener('change', function () { state.style = this.value; sync(); build(); });
-  $('#f-cat').addEventListener('change', function () { state.cat = this.value; sync(); build(); });
-  $('#f-sort').addEventListener('change', function () { state.sort = this.value; sync(); build(); });
-  var qt; $('#f-q').addEventListener('input', function () { var v = this.value; clearTimeout(qt); qt = setTimeout(function () { state.q = v; sync(); build(); }, 200); });
-  $('#mode-slot').addEventListener('click', function (e) {
-    var b = e.target.closest('button'); if (!b || b.disabled) return;
-    state.mode = b.dataset.mode; FC.setMode(state.mode); $('#mode-slot').innerHTML = FC.modeToggle(state.mode); build();
+  $('#f-sub').addEventListener('change', function (e) { st.sub = e.target.value; shown = SINGLE_PAGE; render(); });
+  $('#f-sort').addEventListener('change', function (e) { st.sort = e.target.value; render(); });
+  $('#f-q').addEventListener('input', function (e) { st.q = e.target.value; shown = SINGLE_PAGE; render(); });
+
+  results.addEventListener('click', function (e) {
+    var b;
+    if ((b = e.target.closest('[data-details]'))) { var k = b.dataset.details; open[k] = !open[k]; var y = window.scrollY; render(); window.scrollTo(0, y); return; }
+    if ((b = e.target.closest('[data-more-style]'))) {
+      if (st.style) shown += SINGLE_PAGE; else expanded[b.dataset.moreStyle] = true; render(); return;
+    }
+    if (e.target.closest('.add')) {
+      var c = e.target.closest('.pcard'), s = FC.sku(c.dataset.sku), m = FC.effectiveMode(s, st.mode);
+      FC.addToCart({ sku: s.sku, style: c.dataset.style, mode: m, qty: 1 });
+      FC.toast('Added ' + esc(s.sku) + ' (' + (m === 'assembled' ? 'assembled' : 'RTA') + ') <a href="cart.html">View cart</a>');
+    }
   });
-  build();
+  refresh();
 });

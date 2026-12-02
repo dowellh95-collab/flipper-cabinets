@@ -1,10 +1,12 @@
 FC.boot('index.html', function (cfg) {
-  var st = FC.style('liberty-shaker-white') || cfg.styles[0], st2 = FC.style('liberty-shaker-gray') || cfg.styles[1], st3 = FC.style('inset-shaker-charcoal') || cfg.styles[2];
-  FC.$('#hero-art').innerHTML =
-    '<div class="cab-wrap">' + FC.art.cabinetSVG('B24', st) + '</div>' +
-    '<div class="cab-wrap">' + FC.art.cabinetSVG('TP248424', st3) + '</div>' +
-    '<div class="cab-wrap">' + FC.art.cabinetSVG('W3036', st2) + '</div>';
-  FC.$('#style-strip').innerHTML = cfg.styles.map(function (s) {
-    return '<a class="style-chip" href="shop.html?style=' + encodeURIComponent(s.id) + '">' + FC.art.swatchImg(s) + '<span>' + FC.esc(s.name) + '</span></a>';
+  var $ = FC.$, esc = FC.esc;
+  $('#style-grid').innerHTML = cfg.styles.map(FC.doorTile).join('');
+  var defStyle = FC.style('liberty-shaker-white') || cfg.styles[0];
+  $('#kit-cards').innerHTML = cfg.kits.map(function (k) {
+    var total = 0, pieces = 0;
+    k.items.forEach(function (it) { total += FC.unitPrice(it.sku, defStyle.id, 'rta', k.id) * it.qty; pieces += it.qty; });
+    return '<a class="kit-mini" href="kits.html#' + esc(k.id) + '"><strong>' + esc(k.name) + '</strong>' +
+      '<span class="muted">' + esc(k.size.replace(' sample layout', '').replace(' layout', '')) + ' &middot; ' + pieces + ' pieces</span>' +
+      '<span class="kit-price">From ' + FC.money0(total) + '</span></a>';
   }).join('');
 });

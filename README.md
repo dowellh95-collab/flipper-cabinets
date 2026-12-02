@@ -10,7 +10,7 @@ python3 -m http.server 8000     # then open http://localhost:8000
 (Opening the files with `file://` will not work: the pages load `data/config.json` with `fetch`.)
 
 ## Pages
-`index.html` home · `shop.html` catalog (filter by door style, category, search) · `product.html` product page ·
+`index.html` home · `shop.html` catalog (filter by door color and type: Base, Wall, Fridge & Appliance, Panels/Skins/Fillers, Moldings & Trim, More: Tall, Vanity, Valances & Extras, Options & Samples) · `product.html` product page with size toggles and the "Exposed end? add skin" option ·
 `kits.html` flipper kits (10x10, 10x12, L-shape) · `trade.html` trade-account signup (demo form) · `faq.html` ·
 `cart.html` (freight estimator) · `checkout.html` (demo) · `order-confirmation.html`
 
@@ -27,6 +27,10 @@ Everything on the site comes from this one file.
 | `freight.tiers[]` | flat freight by total order weight: `upToLbs` -> `rate` (includes liftgate + residential + curbside). `quoteAboveLbs` = switch to "quote required". `zoneSurchargeByZipFirstDigit` adds a surcharge by ZIP's first digit. |
 | `leadTimes`, `faq[]` | lead-time wording and FAQ text (FAQ answers can use `{{lead.rta}}`, `{{freight.quoteAboveLbs}}`, `{{pricing.assembledUpcharge}}`). |
 | `kits[]` | kit piece lists (SKU + qty). |
+| `layout.tabs[]` | how the shop and product page group SKUs into types (by catalog `subs` and/or explicit `skus`). |
+| `layout.skins` | which skin SKUs match which cabinet type (`rules`), plus the unfinished-sides note and skin-vs-end-panel explainer. |
+| `layout.addons` | cart add-ons ("Finish your kitchen"). |
+| `pricing.hardwareUpgradePct` | `0.15` = Salice hardware upgrade, applied in the cart to cabinet lines. |
 
 **What is real and what is placeholder**
 - `rtaPrice` values are the starting prices from the supplier price list (framed cabinets; one price list covers all framed door styles).
@@ -44,5 +48,5 @@ Shopify: create a Storefront API cart from `order.lines`, resolve with `{ redire
 Trade signup: set `forms.tradeSignupEndpoint` to a form endpoint (Formspree, Netlify, etc.) to send applications for real.
 
 ## Images
-`assets/doors/` holds the door-style sample images (used with the dealer's go-ahead) and small crops (`tex/`, `swatch/`) that tile into the cabinet drawings.
-Cabinet front-view drawings are generated in the browser (`js/art.js`). Confirm image permissions before a public launch.
+`assets/doors/` holds the door-style photos (used with the dealer's go-ahead); `assets/photos/` holds the home hero photo and an open-cabinet photo.
+Cabinet fronts are shown with the real door photos (cropped to each cabinet's proportions), not drawings. Confirm image permissions before a public launch.

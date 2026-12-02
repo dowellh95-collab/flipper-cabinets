@@ -16,7 +16,7 @@ FC.boot('kits.html', function (cfg) {
     var st = FC.style(state[k.id].style), calc = kitCalc(k), el = $('#' + k.id), open = el && el.querySelector('details') && el.querySelector('details').open;
     var thumbs = [k.items[0], k.items[Math.floor(k.items.length / 2)], k.items[Math.floor(k.items.length * 0.75)], k.items.filter(function (i) { return FC.sku(i.sku).kind === 'tall'; })[0] || k.items[1]];
     var html =
-      '<div class="kit-top"><div class="kit-thumbs">' + thumbs.map(function (t) { return '<div class="cab-wrap">' + FC.art.cabinetSVG(t.sku, st) + '</div>'; }).join('') + '</div>' +
+      '<div class="kit-top"><div class="kit-thumbs">' + thumbs.map(function (t) { return '<div class="cab-wrap">' + FC.cabPhoto(FC.sku(t.sku), st, { scale: FC.sku(t.sku).kind === 'tall' ? 1.1 : 2.6 }) + '</div>'; }).join('') + '</div>' +
       '<div><h2 style="margin-bottom:.1em">' + esc(k.name) + '</h2><div class="muted">' + esc(k.size) + ' &middot; ' + calc.pieces + ' pieces</div><p style="margin-top:8px">' + esc(k.blurb) + '</p>' +
       '<div class="kit-controls"><div class="field"><label for="ks-' + k.id + '">Door style</label><select id="ks-' + k.id + '" data-kit="' + k.id + '">' +
         cfg.styles.map(function (s) { return '<option value="' + s.id + '"' + (s.id === st.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></div>' +
@@ -25,7 +25,7 @@ FC.boot('kits.html', function (cfg) {
       '<div class="muted small" style="margin:4px 0 14px">Est. weight ' + calc.weight.toLocaleString() + ' lb &middot; ' + (calc.freight.quote ? 'freight by quote' : 'est. flat freight ' + FC.money0(calc.freight.rate) + ' (incl. liftgate + residential)') + ' &middot; placeholder weights and rates</div>' +
       '<button type="button" class="btn" data-addkit="' + k.id + '">Add whole kit to cart</button></div></div>' +
       '<details class="pieces"' + (open ? ' open' : '') + '><summary>Piece list (' + calc.rows.length + ' SKUs)</summary><div class="table-wrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>SKU</th><th>Item</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Line</th></tr></thead><tbody>' +
-      calc.rows.map(function (r) { return '<tr><td><a href="' + FC.productURL(r.sku.sku, st.id, r.mode) + '">' + esc(r.sku.sku) + '</a></td><td>' + esc(r.sku.description) + '</td><td class="num">' + r.qty + '</td><td class="num">' + FC.money(r.unit) + '</td><td class="num">' + FC.money(r.total) + '</td></tr>'; }).join('') +
+      calc.rows.map(function (r) { return '<tr><td><a href="' + FC.productURL(r.sku.sku, st.id) + '">' + esc(r.sku.sku) + '</a></td><td>' + esc(r.sku.description) + '</td><td class="num">' + r.qty + '</td><td class="num">' + FC.money(r.unit) + '</td><td class="num">' + FC.money(r.total) + '</td></tr>'; }).join('') +
       '</tbody></table></div></details>';
     if (!el) { el = document.createElement('section'); el.id = k.id; el.className = 'card kit'; root.appendChild(el); }
     el.innerHTML = html;

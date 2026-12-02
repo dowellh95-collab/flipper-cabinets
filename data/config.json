@@ -13,6 +13,8 @@
   "currency": "USD",
   "assembledUpcharge": 0.1,
   "_assembledUpchargeNote": "Price list says assembled cabinets = +10% on the total. Set a per-SKU assembledPrice to override. 0.10 = +10%.",
+  "hardwareUpgradePct": 0.15,
+  "_hardwareUpgradeNote": "Price list: Upgrade Hardware (Salice) = +15%. Applied in the cart to cabinet lines only (assumption: the list does not say what the 15% applies to).",
   "kitDiscountPct": 0.0,
   "_kitDiscountNote": "Percent off each piece when bought as a kit (0 = none)."
  },
@@ -87,55 +89,438 @@
   "Sink Bases",
   "Vanity Cabinets",
   "Tall Cabinets",
-  "Accessories"
+  "Accessories",
+  "Options & Samples"
  ],
  "faq": [
   {
    "id": "freight",
    "q": "How does freight work?",
-   "a": "Cabinets ship by LTL freight on pallets, direct to your job site. In the cart, enter your ZIP code to see a flat freight rate based on the total weight of your order. The flat rate already includes liftgate service, residential delivery and curbside drop-off, so there are no surprise accessorial fees on standard deliveries. Orders over {{freight.quoteAboveLbs}} lb need a freight quote. (Draft wording, rates are placeholders.)"
+   "a": "Cabinets ship by LTL freight on pallets. In the cart, enter your ZIP for a flat rate based on total weight. The rate includes liftgate, residential delivery and curbside drop-off. Over {{freight.quoteAboveLbs}} lb we quote it. (Placeholder rates.)"
   },
   {
    "id": "liftgate",
-   "q": "What is a liftgate, and do I need one?",
-   "a": "A liftgate is a hydraulic platform on the back of the freight truck that lowers pallets to the ground. Most job sites have no loading dock, so liftgate service is included in every flat freight rate. If your site is a commercial dock, you can skip it by asking for a quote."
+   "q": "What is a liftgate?",
+   "a": "A hydraulic platform on the truck that lowers pallets to the ground. Most job sites need one. It is included in the flat rate."
   },
   {
    "id": "curbside",
-   "q": "What does curbside delivery mean?",
-   "a": "The driver places the pallets at the curb or the end of the driveway, within reach of the truck. Drivers do not carry cabinets into the house or garage. Plan to have 2-3 people ready to move boxes, and tell us ahead of time about narrow streets, gates, steep driveways or low trees that could stop a large truck."
+   "q": "What does curbside mean?",
+   "a": "The driver sets the pallets at the curb or end of the driveway. Drivers do not carry boxes inside, so line up a couple of helpers."
   },
   {
    "id": "inspect",
-   "q": "Should I inspect the shipment before signing?",
-   "a": "Yes. Before you sign the delivery receipt, check the pallet count against the paperwork and look over the boxes for crushed corners, punctures or wet cardboard. Note any damage on the delivery receipt, take photos, and only then sign. Signing a clean receipt can make a damage claim much harder."
+   "q": "Should I inspect before signing?",
+   "a": "Yes. Check the pallet count and look over the boxes for damage before you sign. Note any damage or shortage on the delivery receipt and take photos."
   },
   {
    "id": "damage",
-   "q": "What if something arrives damaged or missing?",
-   "a": "Write the damage or shortage on the delivery receipt, take photos of the boxes and the product, and contact us the same day. We will walk you through the claim and arrange replacement pieces. Open the remaining boxes soon after delivery and report concealed damage promptly. (Placeholder policy, claim time limits to be set.)"
+   "q": "What if something arrives damaged?",
+   "a": "Write it on the delivery receipt, take photos, and contact us the same day. We will help with the claim and send replacement pieces. Report hidden damage quickly. (Placeholder policy.)"
   },
   {
    "id": "lead",
-   "q": "What are the lead times?",
-   "a": "RTA cabinets: {{lead.rta}}. Assembled cabinets: {{lead.assembled}}. Transit time depends on your location and is quoted at order confirmation. Lead times are placeholders until finalized."
+   "q": "How long does it take?",
+   "a": "RTA: {{lead.rta}}. Assembled: {{lead.assembled}}. Transit time depends on your location."
   },
   {
    "id": "rta-vs-assembled",
-   "q": "RTA or assembled: which should I order?",
-   "a": "RTA cabinets ship flat, weigh less and keep your freight cost down, but someone has to put them together. Assembled cabinets arrive built, cost more ({{pricing.assembledUpcharge}} more in this demo) and weigh more on the freight bill. Fillers, panels and moldings ship as-is."
+   "q": "RTA or assembled?",
+   "a": "RTA ships flat, weighs less and costs less to ship, but needs assembly. Assembled arrives built for {{pricing.assembledUpcharge}} more and weighs more on the freight bill. Fillers, panels and moldings ship as-is."
   },
   {
    "id": "returns",
    "q": "What is the return policy?",
-   "a": "Cabinets are ordered by the piece or kit, so returns need to be approved before anything is sent back, and return freight is the buyer's responsibility unless the item was shipped wrong or damaged. Assembled and modified items may not be returnable. (Placeholder policy, to be finalized.)"
+   "a": "Returns must be approved before anything is sent back. Return freight is on the buyer unless we shipped the wrong item or it arrived damaged. Assembled items may not be returnable. (Placeholder policy.)"
   },
   {
    "id": "trade",
    "q": "Do you offer trade accounts?",
-   "a": "Yes. Flippers, investors, GCs and remodelers can request a trade account from the Trade Account page for help with larger orders. In this demo the form does not send anything."
+   "a": "Yes. Flippers, investors, GCs and remodelers can request one on the Trade Account page. In this demo the form does not send anything."
   }
  ],
+ "layout": {
+  "tabs": [
+   {
+    "id": "base",
+    "label": "Base",
+    "types": [
+     {
+      "label": "Standard",
+      "subs": [
+       "Base Cabinets"
+      ]
+     },
+     {
+      "label": "Drawer",
+      "subs": [
+       "2-Drawer Base",
+       "3-Drawer Base"
+      ]
+     },
+     {
+      "label": "Sink",
+      "subs": [
+       "Sink Base",
+       "Farm Sink Base",
+       "Diagonal Sink Base"
+      ]
+     },
+     {
+      "label": "Corner & specialty",
+      "subs": [
+       "Corner Base",
+       "Specialty Base",
+       "Full Height Base"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "wall",
+    "label": "Wall",
+    "types": [
+     {
+      "label": "Standard",
+      "subs": [
+       "Wall Cabinets"
+      ]
+     },
+     {
+      "label": "Glass door",
+      "subs": [
+       "Glass Door Wall"
+      ]
+     },
+     {
+      "label": "Over fridge",
+      "subs": [
+       "Refrigerator Wall"
+      ]
+     },
+     {
+      "label": "Corner",
+      "subs": [
+       "Wall Diagonal Corner",
+       "Wall Blind Corner",
+       "Wall Pie Corner",
+       "Wall Angle End"
+      ]
+     },
+     {
+      "label": "Specialty",
+      "subs": [
+       "Wine & Display",
+       "Wall Microwave",
+       "Wall Open End"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "fridge",
+    "label": "Fridge & Appliance",
+    "types": [
+     {
+      "label": "Over-fridge cabinets",
+      "subs": [
+       "Refrigerator Wall"
+      ]
+     },
+     {
+      "label": "Fridge end panels",
+      "skus": [
+       "REP1.596",
+       "REP396",
+       "REP9624-3/4",
+       "REP9630-3/4"
+      ]
+     },
+     {
+      "label": "Oven cabinets",
+      "subs": [
+       "Oven Cabinet"
+      ]
+     },
+     {
+      "label": "Pantry",
+      "subs": [
+       "Tall Pantry"
+      ]
+     },
+     {
+      "label": "Microwave",
+      "subs": [
+       "Wall Microwave"
+      ],
+      "skus": [
+       "BMD30"
+      ]
+     },
+     {
+      "label": "Dishwasher panel",
+      "skus": [
+       "BEP3"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "skins",
+    "label": "Panels, Skins & Fillers",
+    "types": [
+     {
+      "label": "Skins",
+      "subs": [
+       "Skins"
+      ]
+     },
+     {
+      "label": "End panels",
+      "skus": [
+       "BEP3",
+       "REP1.596",
+       "REP396",
+       "REP9624-3/4",
+       "REP9630-3/4"
+      ]
+     },
+     {
+      "label": "Full & back panels",
+      "skus": [
+       "REP9648-1/2",
+       "FP4896.75",
+       "BP3696.25"
+      ]
+     },
+     {
+      "label": "Fillers",
+      "subs": [
+       "Fillers"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "moldings",
+    "label": "Moldings & Trim",
+    "types": [
+     {
+      "label": "Crown, cove & light rail",
+      "skus": [
+       "CM-31/2",
+       "CM-5",
+       "ST-31/2",
+       "ST-5",
+       "LBMF"
+      ]
+     },
+     {
+      "label": "Base & toe kick",
+      "skus": [
+       "TK96",
+       "FBM8",
+       "OBM8",
+       "QR"
+      ]
+     },
+     {
+      "label": "Corners & trim",
+      "skus": [
+       "SC",
+       "OCL",
+       "ICM",
+       "BAM",
+       "WAM"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "tall",
+    "label": "Tall",
+    "more": true,
+    "types": [
+     {
+      "label": "Pantry",
+      "subs": [
+       "Tall Pantry"
+      ]
+     },
+     {
+      "label": "Oven",
+      "subs": [
+       "Oven Cabinet"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "vanity",
+    "label": "Vanity",
+    "more": true,
+    "types": [
+     {
+      "label": "Vanity base",
+      "subs": [
+       "Vanity Base"
+      ]
+     },
+     {
+      "label": "Vanity drawers",
+      "subs": [
+       "Vanity Drawer Base"
+      ]
+     },
+     {
+      "label": "Vanity sink",
+      "subs": [
+       "Vanity Sink Base"
+      ]
+     },
+     {
+      "label": "Sink + drawers",
+      "subs": [
+       "Vanity Sink Drawer"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "extras",
+    "label": "Valances & Extras",
+    "more": true,
+    "types": [
+     {
+      "label": "Valances",
+      "subs": [
+       "Valances"
+      ]
+     },
+     {
+      "label": "Roll-out trays",
+      "subs": [
+       "Roll-Out Trays"
+      ]
+     },
+     {
+      "label": "Decor & structural",
+      "subs": [
+       "Decor"
+      ]
+     },
+     {
+      "label": "Decorative doors",
+      "subs": [
+       "Decorative Doors"
+      ]
+     },
+     {
+      "label": "Knee drawer",
+      "subs": [
+       "Specialty"
+      ]
+     },
+     {
+      "label": "Touch-up",
+      "subs": [
+       "Touch-Up"
+      ]
+     }
+    ]
+   },
+   {
+    "id": "options",
+    "label": "Options & Samples",
+    "more": true,
+    "types": [
+     {
+      "label": "Sample doors",
+      "subs": [
+       "Sample Doors"
+      ]
+     },
+     {
+      "label": "Cut depth",
+      "subs": [
+       "Modifications"
+      ]
+     }
+    ]
+   }
+  ],
+  "skins": {
+   "_note": "Cabinet sides are unfinished. For each cabinet type the matching skin SKU(s) from the price list. The smallest skin at least as tall as the cabinet is used; if heights differ or the skin is narrower/wider than the cabinet depth by more than 1 inch, the add-on is flagged 'trim to fit' (confirm with the supplier). Edit these lists to change the mapping.",
+   "rules": {
+    "wall": [
+     "WS1230",
+     "WS1236",
+     "WS1242"
+    ],
+    "base": [
+     "BS24"
+    ],
+    "vanity": [
+     "BS24"
+    ],
+    "tall": [
+     "TS2496"
+    ]
+   },
+   "noteShort": "Cabinet sides are unfinished. Add skins to any exposed end.",
+   "explain": "Skins cover a cabinet side. End panels are thicker standalone panels, for example at a fridge or dishwasher.",
+   "panelPicks": [
+    "BEP3",
+    "REP1.596",
+    "REP396",
+    "REP9624-3/4",
+    "REP9630-3/4"
+   ],
+   "fillerPicks": [
+    "BF3",
+    "BF6",
+    "WF330",
+    "WF630",
+    "TF396"
+   ]
+  },
+  "addons": {
+   "popular": [
+    "TK96",
+    "CM-31/2",
+    "SC",
+    "QR",
+    "LBMF",
+    "ROT24"
+   ],
+   "groups": [
+    {
+     "label": "Moldings & toe kick",
+     "subs": [
+      "Moldings"
+     ]
+    },
+    {
+     "label": "Valances",
+     "subs": [
+      "Valances"
+     ]
+    },
+    {
+     "label": "Roll-out trays",
+     "subs": [
+      "Roll-Out Trays"
+     ]
+    },
+    {
+     "label": "Touch-up",
+     "subs": [
+      "Touch-Up"
+     ]
+    }
+   ]
+  }
+ },
  "styles": [
   {
    "id": "liberty-beveled-white",
@@ -144,7 +529,6 @@
    "construction": "Framed",
    "door": "beveled",
    "image": "assets/doors/liberty-beveled-white.png",
-   "texture": "assets/doors/tex/liberty-beveled-white.jpg",
    "swatchImage": "assets/doors/swatch/liberty-beveled-white.jpg",
    "swatch": "#ededed",
    "priceMultiplier": 1.0
@@ -156,7 +540,6 @@
    "construction": "Framed",
    "door": "beveled",
    "image": "assets/doors/liberty-beveled-light-gray.png",
-   "texture": "assets/doors/tex/liberty-beveled-light-gray.jpg",
    "swatchImage": "assets/doors/swatch/liberty-beveled-light-gray.jpg",
    "swatch": "#dde2e6",
    "priceMultiplier": 1.0
@@ -168,7 +551,6 @@
    "construction": "Framed",
    "door": "shaker",
    "image": "assets/doors/legacy-shaker-ashleaf.png",
-   "texture": "assets/doors/tex/legacy-shaker-ashleaf.jpg",
    "swatchImage": "assets/doors/swatch/legacy-shaker-ashleaf.jpg",
    "swatch": "#b5794d",
    "priceMultiplier": 1.0
@@ -180,7 +562,6 @@
    "construction": "Framed",
    "door": "shaker",
    "image": "assets/doors/liberty-shaker-white.png",
-   "texture": "assets/doors/tex/liberty-shaker-white.jpg",
    "swatchImage": "assets/doors/swatch/liberty-shaker-white.jpg",
    "swatch": "#eeeeee",
    "priceMultiplier": 1.0
@@ -192,7 +573,6 @@
    "construction": "Framed",
    "door": "shaker",
    "image": "assets/doors/liberty-shaker-light-gray.png",
-   "texture": "assets/doors/tex/liberty-shaker-light-gray.jpg",
    "swatchImage": "assets/doors/swatch/liberty-shaker-light-gray.jpg",
    "swatch": "#d9e0e3",
    "priceMultiplier": 1.0
@@ -204,7 +584,6 @@
    "construction": "Framed",
    "door": "shaker",
    "image": "assets/doors/liberty-shaker-gray.png",
-   "texture": "assets/doors/tex/liberty-shaker-gray.jpg",
    "swatchImage": "assets/doors/swatch/liberty-shaker-gray.jpg",
    "swatch": "#9098a2",
    "priceMultiplier": 1.0
@@ -216,7 +595,6 @@
    "construction": "Framed",
    "door": "shaker",
    "image": "assets/doors/liberty-shaker-merino.jpg",
-   "texture": "assets/doors/tex/liberty-shaker-merino.jpg",
    "swatchImage": "assets/doors/swatch/liberty-shaker-merino.jpg",
    "swatch": "#d2cbbb",
    "priceMultiplier": 1.0
@@ -228,7 +606,6 @@
    "construction": "Framed",
    "door": "slim",
    "image": "assets/doors/legacy-slim-shaker-timberwood.jpg",
-   "texture": "assets/doors/tex/legacy-slim-shaker-timberwood.jpg",
    "swatchImage": "assets/doors/swatch/legacy-slim-shaker-timberwood.jpg",
    "swatch": "#aa8a63",
    "priceMultiplier": 1.0
@@ -240,7 +617,6 @@
    "construction": "Framed",
    "door": "inset",
    "image": "assets/doors/inset-shaker-charcoal.jpg",
-   "texture": "assets/doors/tex/inset-shaker-charcoal.jpg",
    "swatchImage": "assets/doors/swatch/inset-shaker-charcoal.jpg",
    "swatch": "#3e3d3b",
    "priceMultiplier": 1.0
@@ -252,7 +628,6 @@
    "construction": "Framed",
    "door": "shaker",
    "image": "assets/doors/liberty-shaker-espresso.png",
-   "texture": "assets/doors/tex/liberty-shaker-espresso.jpg",
    "swatchImage": "assets/doors/swatch/liberty-shaker-espresso.jpg",
    "swatch": "#2a1f1e",
    "priceMultiplier": 1.0
@@ -264,7 +639,6 @@
    "construction": "Framed",
    "door": "inset",
    "image": "assets/doors/inset-shaker-dune.png",
-   "texture": "assets/doors/tex/inset-shaker-dune.jpg",
    "swatchImage": "assets/doors/swatch/inset-shaker-dune.jpg",
    "swatch": "#c7c3bb",
    "priceMultiplier": 1.0
@@ -276,7 +650,6 @@
    "construction": "Framed",
    "door": "shaker",
    "image": "assets/doors/liberty-shaker-blue.png",
-   "texture": "assets/doors/tex/liberty-shaker-blue.jpg",
    "swatchImage": "assets/doors/swatch/liberty-shaker-blue.jpg",
    "swatch": "#171c31",
    "priceMultiplier": 1.0
@@ -4231,6 +4604,127 @@
    "dimsApprox": true
   },
   {
+   "sku": "REP1.596",
+   "description": "End Panel - Refrigerator (1.5\" thick, 96\" long)",
+   "category": "Accessories",
+   "subcategory": "End Panels",
+   "w": 1.5,
+   "h": 96,
+   "d": 24,
+   "kind": "panel",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 352,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 82,
+   "weightAssembled": 115,
+   "dimsApprox": true
+  },
+  {
+   "sku": "REP396",
+   "description": "End Panel - Refrigerator (3\" thick, 96\" long)",
+   "category": "Accessories",
+   "subcategory": "End Panels",
+   "w": 3.0,
+   "h": 96,
+   "d": 24,
+   "kind": "panel",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 420,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 162,
+   "weightAssembled": 227,
+   "dimsApprox": true
+  },
+  {
+   "sku": "REP9624-3/4",
+   "description": "End Panel - Refrigerator (24\"W x 3/4\" thick, 96\" long)",
+   "category": "Accessories",
+   "subcategory": "End Panels",
+   "w": 24,
+   "h": 96,
+   "d": 0.75,
+   "kind": "panel",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 400,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 42,
+   "weightAssembled": 59
+  },
+  {
+   "sku": "REP9630-3/4",
+   "description": "End Panel - Refrigerator (30\"W x 3/4\" thick, 96\" long)",
+   "category": "Accessories",
+   "subcategory": "End Panels",
+   "w": 30,
+   "h": 96,
+   "d": 0.75,
+   "kind": "panel",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 516,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 52,
+   "weightAssembled": 73
+  },
+  {
+   "sku": "BP3696.25",
+   "description": "Back Panel 36\"W x 1/4\" thick, 96\" long",
+   "category": "Accessories",
+   "subcategory": "End Panels",
+   "w": 36,
+   "h": 96,
+   "d": 0.25,
+   "kind": "panel",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 216,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 22,
+   "weightAssembled": 31
+  },
+  {
+   "sku": "FP4896.75",
+   "description": "Full Panel 48\"W x 3/4\" thick, 96\" long",
+   "category": "Accessories",
+   "subcategory": "End Panels",
+   "w": 48,
+   "h": 96,
+   "d": 0.75,
+   "kind": "panel",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 544,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 82,
+   "weightAssembled": 115
+  },
+  {
+   "sku": "REP9648-1/2",
+   "description": "Full Panel 48\"W x 1/2\" thick, 96\" long",
+   "category": "Accessories",
+   "subcategory": "End Panels",
+   "w": 48,
+   "h": 96,
+   "d": 0.5,
+   "kind": "panel",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 544,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 55,
+   "weightAssembled": 77
+  },
+  {
    "sku": "WS1230",
    "description": "Wall Skin 12\"W x 30\"H (packaged separately)",
    "category": "Accessories",
@@ -5751,6 +6245,183 @@
    "assembledAvailable": false,
    "weightRta": 2,
    "weightAssembled": 3,
+   "dimsApprox": true
+  },
+  {
+   "sku": "SAMPLE-LBLG",
+   "description": "Sample Door: Liberty Beveled Light Gray",
+   "category": "Options & Samples",
+   "subcategory": "Sample Doors",
+   "w": 12,
+   "h": 16,
+   "d": 0.75,
+   "kind": "option",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 60,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 1,
+   "weightAssembled": 1,
+   "dimsApprox": true,
+   "onlyStyles": [
+    "liberty-beveled-light-gray"
+   ]
+  },
+  {
+   "sku": "SAMPLE-LBW",
+   "description": "Sample Door: Liberty Beveled White",
+   "category": "Options & Samples",
+   "subcategory": "Sample Doors",
+   "w": 12,
+   "h": 16,
+   "d": 0.75,
+   "kind": "option",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 60,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 1,
+   "weightAssembled": 1,
+   "dimsApprox": true,
+   "onlyStyles": [
+    "liberty-beveled-white"
+   ]
+  },
+  {
+   "sku": "SAMPLE-LSG",
+   "description": "Sample Door: Liberty Shaker Gray",
+   "category": "Options & Samples",
+   "subcategory": "Sample Doors",
+   "w": 12,
+   "h": 16,
+   "d": 0.75,
+   "kind": "option",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 60,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 1,
+   "weightAssembled": 1,
+   "dimsApprox": true,
+   "onlyStyles": [
+    "liberty-shaker-gray"
+   ]
+  },
+  {
+   "sku": "SAMPLE-LSLG",
+   "description": "Sample Door: Liberty Shaker Light Gray",
+   "category": "Options & Samples",
+   "subcategory": "Sample Doors",
+   "w": 12,
+   "h": 16,
+   "d": 0.75,
+   "kind": "option",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 60,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 1,
+   "weightAssembled": 1,
+   "dimsApprox": true,
+   "onlyStyles": [
+    "liberty-shaker-light-gray"
+   ]
+  },
+  {
+   "sku": "SAMPLE-LSW",
+   "description": "Sample Door: Liberty Shaker White",
+   "category": "Options & Samples",
+   "subcategory": "Sample Doors",
+   "w": 12,
+   "h": 16,
+   "d": 0.75,
+   "kind": "option",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 60,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 1,
+   "weightAssembled": 1,
+   "dimsApprox": true,
+   "onlyStyles": [
+    "liberty-shaker-white"
+   ]
+  },
+  {
+   "sku": "CUT-BASE",
+   "description": "Cut Depth: Base Cabinet (per cabinet)",
+   "category": "Options & Samples",
+   "subcategory": "Modifications",
+   "w": 12,
+   "h": 12,
+   "d": 0.75,
+   "kind": "option",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 280,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 0,
+   "weightAssembled": 0,
+   "dimsApprox": true
+  },
+  {
+   "sku": "CUT-DBASE",
+   "description": "Cut Depth: Drawer Base Cabinet (per cabinet)",
+   "category": "Options & Samples",
+   "subcategory": "Modifications",
+   "w": 12,
+   "h": 12,
+   "d": 0.75,
+   "kind": "option",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 400,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 0,
+   "weightAssembled": 0,
+   "dimsApprox": true
+  },
+  {
+   "sku": "CUT-TALL",
+   "description": "Cut Depth: Tall Cabinet (per cabinet)",
+   "category": "Options & Samples",
+   "subcategory": "Modifications",
+   "w": 12,
+   "h": 12,
+   "d": 0.75,
+   "kind": "option",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 400,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 0,
+   "weightAssembled": 0,
+   "dimsApprox": true
+  },
+  {
+   "sku": "CUT-WALL",
+   "description": "Cut Depth: Wall Cabinet (per cabinet)",
+   "category": "Options & Samples",
+   "subcategory": "Modifications",
+   "w": 12,
+   "h": 12,
+   "d": 0.75,
+   "kind": "option",
+   "doors": 0,
+   "drawers": 0,
+   "rtaPrice": 200,
+   "assembledPrice": null,
+   "assembledAvailable": false,
+   "weightRta": 0,
+   "weightAssembled": 0,
    "dimsApprox": true
   }
  ],
