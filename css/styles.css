@@ -167,6 +167,10 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 .f-row.split{display:flex;flex-wrap:wrap;gap:14px;align-items:end;margin-bottom:0}
 .f-col{display:flex;flex-direction:column;gap:5px;flex:1;min-width:140px}
 .f-col.narrow{flex:0 1 150px}
+#drawer-slot{flex:0 1 auto;min-width:220px}
+#drawer-slot[hidden]{display:none}
+#drawer-slot .seg,.picker .seg.mini{white-space:nowrap}
+.picker .seg{align-self:flex-start}
 .color-strip{display:flex;gap:10px;overflow-x:auto;padding:8px 2px 6px;margin-top:6px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch}
 .color-chip{flex:none;width:74px;border:2px solid transparent;border-radius:12px;background:#fff;padding:3px;cursor:pointer;font:inherit;text-align:center;scroll-snap-align:start;box-shadow:0 0 0 1px var(--line)}
 .color-chip img{width:100%;aspect-ratio:1;object-fit:cover;object-position:50% 20%;border-radius:8px;display:block}

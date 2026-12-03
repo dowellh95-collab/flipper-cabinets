@@ -28,7 +28,7 @@ function bootProduct(cfg, gallery) {
     }).filter(function (ty) { return ty.skus.length; }) };
   }).filter(function (t) { return t.types.length; });
 
-  var sel = { side: 'none', tab: 'base', type: 0, h: null, sku: null, qty: 1, moreOpen: false };
+  var sel = { side: 'none', tab: 'base', type: 0, h: null, sku: null, qty: 1, moreOpen: false, drawers: '' };
 
   function locate(code) {
     for (var a = 0; a < tabs.length; a++) for (var b = 0; b < tabs[a].types.length; b++)
@@ -37,13 +37,32 @@ function bootProduct(cfg, gallery) {
   }
   function curTab() { return tabs.filter(function (t) { return t.id === sel.tab; })[0] || tabs[0]; }
   function isFlat(ty) { return !FC.isCabinet(ty.skus[0]); }
-  function heights(ty) { if (isFlat(ty)) return [0]; var hs = []; ty.skus.forEach(function (s) { if (hs.indexOf(s.h) < 0) hs.push(s.h); }); return hs; }
+  function drawerCounts(ty) {
+    var counts = [];
+    (ty.skus || []).forEach(function (s) {
+      var n = Number(s.drawers) || 0;
+      if (s.kind === 'drawer-base' && n >= 2 && counts.indexOf(n) < 0) counts.push(n);
+    });
+    counts.sort(function (a, b) { return a - b; });
+    return counts;
+  }
+  function drawerLabel(n) { return n + ' drawer'; }
+  function inDrawer(ty, list) {
+    if (!sel.drawers) return list;
+    var n = +sel.drawers;
+    return list.filter(function (s) { return s.drawers === n; });
+  }
+  function heights(ty) { if (isFlat(ty)) return [0]; var hs = []; inDrawer(ty, ty.skus).forEach(function (s) { if (hs.indexOf(s.h) < 0) hs.push(s.h); }); return hs; }
   function shortName(s) { return s.description.replace(/ \(packaged separately\)/, '').replace(/ \(price is per tray\)/, '').replace(/ \(96" long\)/, '').replace(/^(Wall|Base|Tall) (Skin|Filler) /, '$1 $2 ').replace('Roll-Out Tray for ', 'Tray for '); }
   function pickDefault() {
     var ty = curTab().types[sel.type], hs = heights(ty);
     var wantH = sel.tab === 'wall' ? 30 : null;
     if (hs.length > 1) sel.h = hs.indexOf(sel.h) >= 0 ? sel.h : (hs.indexOf(wantH) >= 0 ? wantH : hs[0]); else sel.h = hs[0];
-    var inH = isFlat(ty) ? ty.skus : ty.skus.filter(function (s) { return s.h === sel.h; });
+    var inH = inDrawer(ty, isFlat(ty) ? ty.skus : ty.skus.filter(function (s) { return s.h === sel.h; }));
+    if (!inH.length) {
+      /* Drawer filter left this height empty; fall back to any size in the count. */
+      inH = inDrawer(ty, ty.skus);
+    }
     if (!sel.sku || !inH.some(function (s) { return s.sku === sel.sku; })) {
       var pref = sel.tab === 'wall' ? 30 : 24;
       var m = isFlat(ty) ? inH[0] : inH.filter(function (s) { return s.w === pref; })[0];
@@ -52,7 +71,11 @@ function bootProduct(cfg, gallery) {
   }
 
   var want = FC.qs('sku') && locate(FC.qs('sku'));
-  if (want) { sel.tab = want.tab; sel.type = want.type; sel.sku = want.sku.sku; sel.h = want.sku.h; if (curTab().more) sel.moreOpen = true; }
+  if (want) {
+    sel.tab = want.tab; sel.type = want.type; sel.sku = want.sku.sku; sel.h = want.sku.h;
+    if (want.sku.kind === 'drawer-base' && want.sku.drawers >= 2) sel.drawers = String(want.sku.drawers);
+    if (curTab().more) sel.moreOpen = true;
+  }
   else if (FC.qs('tab') && tabs.some(function (t) { return t.id === FC.qs('tab'); })) { sel.tab = FC.qs('tab'); if (curTab().more) sel.moreOpen = true; }
   pickDefault();
 
@@ -77,7 +100,7 @@ function bootProduct(cfg, gallery) {
 
   function render() {
     var tab = curTab(), ty = tab.types[sel.type], hs = heights(ty);
-    var flat = isFlat(ty), inH = flat ? ty.skus : ty.skus.filter(function (s) { return s.h === sel.h; });
+    var flat = isFlat(ty), inH = inDrawer(ty, flat ? ty.skus : ty.skus.filter(function (s) { return s.h === sel.h; }));
     var s = FC.sku(sel.sku), m = FC.effectiveMode(s, mode), sk = FC.isCabinet(s) ? FC.skinFor(s.sku) : null;
     var sideN = sel.side === 'both' ? 2 : sel.side === 'none' ? 0 : 1;
     var main = tabs.filter(function (t) { return !t.more; }), more = tabs.filter(function (t) { return t.more; });
@@ -103,6 +126,16 @@ function bootProduct(cfg, gallery) {
       '<div class="picker">' +
         (tab.types.length > 1 ? '<div class="pick-row"><span class="lbl">Type</span><div class="pills">' + tab.types.map(function (t, i) {
           return '<button type="button" class="pill-btn' + (i === sel.type ? ' on' : '') + '" data-type="' + i + '">' + esc(t.label) + '</button>'; }).join('') + '</div></div>' : '') +
+        (function () {
+          var counts = drawerCounts(ty);
+          if (counts.length < 2) return '';
+          return '<div class="pick-row"><span class="lbl">Drawers</span><div class="seg mini" role="group" aria-label="Drawer count">' +
+            '<button type="button" data-drawers="" class="' + (!sel.drawers ? 'on' : '') + '" aria-pressed="' + (!sel.drawers) + '">All</button>' +
+            counts.map(function (n) {
+              var on = sel.drawers === String(n);
+              return '<button type="button" data-drawers="' + n + '" class="' + (on ? 'on' : '') + '" aria-pressed="' + on + '">' + esc(drawerLabel(n)) + '</button>';
+            }).join('') + '</div></div>';
+        })() +
         (hs.length > 1 ? '<div class="pick-row"><span class="lbl">Height</span><div class="pills">' + hs.map(function (h) {
           return '<button type="button" class="pill-btn' + (h === sel.h ? ' on' : '') + '" data-h="' + h + '">' + h + '"</button>'; }).join('') + '</div></div>' : '') +
         '<div class="pick-row"><span class="lbl">' + (flat ? 'Item' : 'Width') + '</span><div class="pills">' + inH.map(function (x) {
@@ -139,18 +172,31 @@ function bootProduct(cfg, gallery) {
   root.addEventListener('click', function (e) {
     var b;
     if ((b = e.target.closest('[data-color]'))) { location.href = 'product.html?sku=' + encodeURIComponent(sel.sku) + '&style=' + encodeURIComponent(b.dataset.color); return; }
-    if ((b = e.target.closest('[data-tab]'))) { sel.tab = b.dataset.tab; sel.type = 0; sel.sku = null; pickDefault(); render(); return; }
+    if ((b = e.target.closest('[data-tab]'))) { sel.tab = b.dataset.tab; sel.type = 0; sel.sku = null; sel.drawers = ''; pickDefault(); render(); return; }
     if ((b = e.target.closest('[data-more]'))) {
       sel.moreOpen = !sel.moreOpen;
-      if (sel.moreOpen) { var mt = tabs.filter(function (t) { return t.more; })[0]; sel.tab = mt.id; sel.type = 0; sel.sku = null; pickDefault(); }
-      else { sel.tab = 'base'; sel.type = 0; sel.sku = null; pickDefault(); }
+      if (sel.moreOpen) { var mt = tabs.filter(function (t) { return t.more; })[0]; sel.tab = mt.id; sel.type = 0; sel.sku = null; sel.drawers = ''; pickDefault(); }
+      else { sel.tab = 'base'; sel.type = 0; sel.sku = null; sel.drawers = ''; pickDefault(); }
       render(); return;
     }
-    if ((b = e.target.closest('[data-type]'))) { sel.type = +b.dataset.type; sel.sku = null; pickDefault(); render(); return; }
+    if ((b = e.target.closest('[data-type]'))) { sel.type = +b.dataset.type; sel.sku = null; sel.drawers = ''; pickDefault(); render(); return; }
+    if ((b = e.target.closest('[data-drawers]'))) {
+      var cur = FC.sku(sel.sku), next = b.dataset.drawers || '';
+      sel.drawers = next;
+      if (cur) {
+        var ty2 = curTab().types[sel.type];
+        var pool = inDrawer(ty2, isFlat(ty2) ? ty2.skus : ty2.skus.filter(function (s) { return s.h === cur.h || !sel.h; }));
+        if (!pool.some(function (s) { return s.sku === cur.sku; })) {
+          var match = pool.filter(function (s) { return s.w === cur.w; })[0] || pool[0];
+          sel.sku = match ? match.sku : null;
+        }
+      } else sel.sku = null;
+      pickDefault(); render(); return;
+    }
     if ((b = e.target.closest('[data-h]'))) { sel.h = +b.dataset.h; sel.sku = null; pickDefault(); render(); return; }
     if ((b = e.target.closest('[data-sku]'))) { sel.sku = b.dataset.sku; render(); return; }
     if ((b = e.target.closest('[data-side]'))) { sel.side = b.dataset.side; render(); return; }
-    if ((b = e.target.closest('.seg button')) && !b.disabled) { mode = b.dataset.mode; FC.setMode(mode); render(); return; }
+    if ((b = e.target.closest('[data-mode]')) && !b.disabled) { mode = b.dataset.mode; FC.setMode(mode); render(); return; }
     if (e.target.id === 'q-minus') { sel.qty = Math.max(1, sel.qty - 1); $('#qty').value = sel.qty; return; }
     if (e.target.id === 'q-plus') { sel.qty = Math.min(999, sel.qty + 1); $('#qty').value = sel.qty; return; }
     if (e.target.id === 'add') {
