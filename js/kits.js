@@ -9,7 +9,7 @@ FC.boot('kits.html', function (cfg) {
       return { sku: s, qty: it.qty, mode: m, unit: up, total: up * it.qty, weight: w * it.qty };
     });
     var total = rows.reduce(function (n, r) { return n + r.total; }, 0), wt = rows.reduce(function (n, r) { return n + r.weight; }, 0);
-    return { rows: rows, total: total, weight: wt, pieces: rows.reduce(function (n, r) { return n + r.qty; }, 0), freight: FC.freightFor(wt) };
+    return { rows: rows, total: total, weight: wt, pieces: rows.reduce(function (n, r) { return n + r.qty; }, 0), freight: FC.freightFor() };
   }
 
   function render(k) {
@@ -22,7 +22,7 @@ FC.boot('kits.html', function (cfg) {
         cfg.styles.map(function (s) { return '<option value="' + s.id + '"' + (s.id === st.id ? ' selected' : '') + '>' + esc(s.name) + '</option>'; }).join('') + '</select></div>' +
       '<div class="field narrow"><span class="lbl">Assembly</span><div data-kitmode="' + k.id + '">' + FC.modeToggle(state[k.id].mode) + '</div></div></div>' +
       '<div style="display:flex;align-items:baseline;gap:14px;flex-wrap:wrap"><span class="bigprice">' + FC.money(calc.total) + '</span><span class="muted">kit total' + (cfg.pricing.kitDiscountPct ? ' (' + Math.round(cfg.pricing.kitDiscountPct * 100) + '% kit discount applied)' : '') + '</span></div>' +
-      '<div class="muted small" style="margin:4px 0 14px">Est. weight ' + calc.weight.toLocaleString() + ' lb &middot; ' + (calc.freight.quote ? 'freight by quote' : 'est. flat freight ' + FC.money0(calc.freight.rate) + ' (incl. liftgate + residential)') + ' &middot; placeholder weights and rates</div>' +
+      '<div class="muted small" style="margin:4px 0 14px">Flat freight ' + FC.money0(calc.freight.rate) + ' per order. ' + esc(FC.shipAreaMessage()) + '.</div>' +
       '<button type="button" class="btn" data-addkit="' + k.id + '">Add whole kit to cart</button></div></div>' +
       '<details class="pieces"' + (open ? ' open' : '') + '><summary>Piece list (' + calc.rows.length + ' SKUs)</summary><div class="table-wrap" style="margin-top:10px"><table class="tbl"><thead><tr><th>SKU</th><th>Item</th><th class="num">Qty</th><th class="num">Each</th><th class="num">Line</th></tr></thead><tbody>' +
       calc.rows.map(function (r) { return '<tr><td><a href="' + FC.productURL(r.sku.sku, st.id) + '">' + esc(r.sku.sku) + '</a></td><td>' + esc(r.sku.description) + '</td><td class="num">' + r.qty + '</td><td class="num">' + FC.money(r.unit) + '</td><td class="num">' + FC.money(r.total) + '</td></tr>'; }).join('') +

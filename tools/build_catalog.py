@@ -325,13 +325,14 @@ for k in kits:
 
 
 FAQ = [
- {"id": "freight", "q": "How does freight work?", "a": "Cabinets ship by LTL freight on pallets. In the cart, enter your ZIP for a flat rate based on total weight. The rate includes liftgate, residential delivery and curbside drop-off. Over {{freight.quoteAboveLbs}} lb we quote it. (Placeholder rates.)"},
- {"id": "liftgate", "q": "What is a liftgate?", "a": "A hydraulic platform on the truck that lowers pallets to the ground. Most job sites need one. It is included in the flat rate."},
+ {"id": "freight", "q": "How does freight work?", "a": "Cabinets ship by LTL freight on pallets. Freight is a flat ${{freight.freightPrice}} per order, regardless of size, and includes liftgate, residential delivery and curbside drop-off. Optional job site delivery is +${{freight.jobSiteDeliveryPrice}}; a crew must be on site to unload the pallets. We currently ship to South Carolina, North Carolina and Georgia."},
+ {"id": "ship-area", "q": "Where do you ship?", "a": "We currently ship to South Carolina, North Carolina and Georgia."},
+ {"id": "liftgate", "q": "What is a liftgate?", "a": "A hydraulic platform on the truck that lowers pallets to the ground. It is included in the freight charge. If you choose job site delivery, a crew must be on site to unload the pallets."},
  {"id": "curbside", "q": "What does curbside mean?", "a": "The driver sets the pallets at the curb or end of the driveway. Drivers do not carry boxes inside, so line up a couple of helpers."},
  {"id": "inspect", "q": "Should I inspect before signing?", "a": "Yes. Check the pallet count and look over the boxes for damage before you sign. Note any damage or shortage on the delivery receipt and take photos."},
  {"id": "damage", "q": "What if something arrives damaged?", "a": "Write it on the delivery receipt, take photos, and contact us the same day. We will help with the claim and send replacement pieces. Report hidden damage quickly. (Placeholder policy.)"},
- {"id": "lead", "q": "How long does it take?", "a": "{{lead.rta}}. We quote freight quickly and ship direct to your job site. Transit time depends on your location."},
- {"id": "rta-vs-assembled", "q": "RTA or assembled?", "a": "RTA ships flat, weighs less and costs less to ship, but needs assembly. Assembled arrives built for {{pricing.assembledUpcharge}} more and weighs more on the freight bill. Fillers, panels and moldings ship as-is."},
+ {"id": "lead", "q": "How long does it take?", "a": "{{lead.rta}}. We ship freight direct to job sites in South Carolina, North Carolina and Georgia."},
+ {"id": "rta-vs-assembled", "q": "RTA or assembled?", "a": "RTA ships flat and costs less, but needs assembly. Assembled arrives built for {{pricing.assembledUpcharge}} more. Fillers, panels and moldings ship as-is. Freight is a flat ${{freight.freightPrice}} per order either way."},
  {"id": "returns", "q": "What is the return policy?", "a": "Returns must be approved before anything is sent back. Return freight is on the buyer unless we shipped the wrong item or it arrived damaged. Assembled items may not be returnable. (Placeholder policy.)"},
  {"id": "trade", "q": "Do you offer trade accounts?", "a": "Yes. Flippers, investors, GCs and remodelers can request one on the Trade Account page. In this demo the form does not send anything."}
 ]
@@ -422,25 +423,26 @@ WHY_US = {
 
 
 config = {
-    "_README": "EDIT THIS FILE to change anything on the site. Each SKU has: description, w/h/d (inches), rtaPrice, assembledPrice (null = rtaPrice x (1 + pricing.assembledUpcharge)), weightRta / weightAssembled (lb, used for freight). Door styles are in 'styles'. Freight tiers are in 'freight'. Starting RTA prices come from the supplier's framed price list (one price list for all framed styles). Weights are ESTIMATES and freight rates are DEMO placeholders.",
-    "priceStatus": "STARTING_PRICES_FROM_PRICE_LIST__FREIGHT_AND_WEIGHTS_ARE_PLACEHOLDERS",
+    "_README": "EDIT THIS FILE to change anything on the site. Each SKU has: description, w/h/d (inches), rtaPrice, assembledPrice (null = rtaPrice x (1 + pricing.assembledUpcharge)), weightRta / weightAssembled (lb, estimates only). Door styles are in 'styles'. Freight is a flat freightPrice per order to allowedStates (SC, NC, GA). Starting RTA prices come from the supplier's framed price list (one price list for all framed styles). Weights are ESTIMATES. Freight is a flat customer charge, not a placeholder.",
+    "priceStatus": "STARTING_PRICES_FROM_PRICE_LIST__FREIGHT_FLAT_SC_NC_GA",
     "demoMode": True,
     "brand": {"name": "Flipper Cabinets", "tagline": "Wholesale cabinets, shipped direct to your job site.",
               "contactEmail": "(add contact email)", "contactPhone": "(add phone)",
-              "serviceArea": "Ships nationwide (continental U.S.) by freight."},
+              "serviceArea": "Serving the Carolinas & Georgia"},
     "pricing": {
         "currency": "USD", "assembledUpcharge": 0.10,
         "_assembledUpchargeNote": "Price list says assembled cabinets = +10% on the total. Set a per-SKU assembledPrice to override. 0.10 = +10%.",
         "hardwareUpgradePct": 0.15, "_hardwareUpgradeNote": "Price list: Upgrade Hardware (Salice) = +15%. Applied in the cart to cabinet lines only (assumption: the list does not say what the 15% applies to).",
         "kitDiscountPct": 0.0, "_kitDiscountNote": "Percent off each piece when bought as a kit (0 = none)."},
     "freight": {
-        "_note": "DEMO flat-rate freight by total order weight (lb). Rates include liftgate + residential delivery, curbside. Replace with real quotes.",
-        "includes": ["Liftgate service", "Residential delivery", "Curbside drop-off"],
-        "tiers": [{"upToLbs": 150, "rate": 149}, {"upToLbs": 350, "rate": 249}, {"upToLbs": 600, "rate": 349},
-                  {"upToLbs": 900, "rate": 449}, {"upToLbs": 1200, "rate": 549}, {"upToLbs": 1800, "rate": 699},
-                  {"upToLbs": 2500, "rate": 849}],
-        "quoteAboveLbs": 2500,
-        "zoneSurchargeByZipFirstDigit": {str(i): 0 for i in range(10)}},
+        "_note": "Flat freight charged to the customer for SC, NC, and GA. Change freightPrice to adjust the rate. Job site delivery is an optional add-on; a crew must unload pallets. Rush is not offered on the site yet.",
+        "freightPrice": 250,
+        "jobSiteDeliveryPrice": 370,
+        "allowedStates": ["SC", "NC", "GA"],
+        "allowedStateNames": {"SC": "South Carolina", "NC": "North Carolina", "GA": "Georgia"},
+        "shipAreaMessage": "We currently ship to South Carolina, North Carolina and Georgia",
+        "shipAreaShort": "Serving the Carolinas & Georgia",
+        "includes": ["Liftgate service", "Residential delivery", "Curbside drop-off"]},
     "leadTimes": {"_note": "Dealer-confirmed. Same wording for RTA and assembled.",
                   "rta": "Usually ships in 2-3 weeks, depending on order",
                   "assembled": "Usually ships in 2-3 weeks, depending on order"},

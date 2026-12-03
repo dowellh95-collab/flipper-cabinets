@@ -55,7 +55,7 @@ def main():
         # go to checkout and place an order
         page.goto(BASE + "/checkout.html", wait_until="networkidle")
         page.fill("#c-name", "Jordan Rivera"); page.fill("#c-email", "jordan@example.com"); page.fill("#c-phone", "8645550142")
-        page.fill("#a-street", "123 Sample St"); page.fill("#a-city", "Greenville"); page.fill("#a-state", "SC"); page.fill("#a-zip", "29601")
+        page.fill("#a-street", "123 Sample St"); page.fill("#a-city", "Greenville"); page.select_option("#a-state", "SC"); page.fill("#a-zip", "29601")
         page.check("#a-ack")
         ok("hinge" in page.locator(".summary").inner_text().lower(), "checkout summary shows hinge")
         page.click("#place")

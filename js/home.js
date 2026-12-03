@@ -11,6 +11,8 @@ FC.boot('index.html', function (cfg) {
   }).join('');
   var speed = document.getElementById('why-speed');
   if (speed) {
-    speed.textContent = FC.leadText('rta') + '. Quoted fast, shipped direct to your job site.';
+    speed.textContent = FC.leadText('rta') + '. Shipped direct to your job site.';
   }
+  var area = document.getElementById('hero-area');
+  if (area) area.textContent = FC.shipAreaShort();
 });

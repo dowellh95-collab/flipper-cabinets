@@ -211,7 +211,7 @@ def build_group(order, cfg, g, dealer=None, prices=None):
             el("catalogName", X["catalogName"], 3), el("originalCatalog", X["catalogName"], 3), el("catalogCode", "", 3),
             el("options", [opt("Cabinet Line", X["cabinetLine"]), opt("Door Style", st["name"], st.get("pcCode", "")), opt("Finish", st["name"]),
                            opt("Assembled", X["assembledValue"] if assembled else X["rtaValue"]), opt("Delivery", X["delivery"]),
-                           opt("Job Site Delivery", X["jobSiteDelivery"]), opt("Upgrade to Salices Slides and Hinges", X["salice"]),
+                           opt("Job Site Delivery", "Yes" if order.get("jobSiteDelivery") else X["jobSiteDelivery"]), opt("Upgrade to Salices Slides and Hinges", X["salice"]),
                            opt("Rush Shipping", X["rush"])], 3),
             el("Items", items, 3), el("TotalPage", totals, 3)], 2)], 1),
     ], 0)

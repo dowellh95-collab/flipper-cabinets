@@ -186,7 +186,7 @@
         el('catalogName', X.catalogName, 3), el('originalCatalog', X.catalogName, 3), el('catalogCode', '', 3),
         el('options', [
           opt('Cabinet Line', X.cabinetLine), opt('Door Style', st.name, st.pcCode), opt('Finish', st.name),
-          opt('Assembled', assembled ? X.assembledValue : X.rtaValue), opt('Delivery', X.delivery), opt('Job Site Delivery', X.jobSiteDelivery),
+          opt('Assembled', assembled ? X.assembledValue : X.rtaValue), opt('Delivery', X.delivery), opt('Job Site Delivery', order.jobSiteDelivery ? 'Yes' : (X.jobSiteDelivery || 'No')),
           opt('Upgrade to Salices Slides and Hinges', X.salice), opt('Rush Shipping', X.rush)], 3),
         el('Items', items, 3), el('TotalPage', totals, 3)], 2)], 1)
     ], 0);

@@ -170,9 +170,9 @@ function bootProduct(cfg, gallery) {
           '<details class="more-info"' + (open ? ' open' : '') + '><summary>Details</summary><table class="spec">' +
             '<tr><td>Size</td><td>' + esc(FC.dims(s)) + '</td></tr>' +
             '<tr><td>Ships as</td><td>' + (m === 'assembled' ? 'Assembled' : 'RTA flat-pack') + '</td></tr>' +
-            '<tr><td>Est. weight</td><td>' + FC.unitWeight(s.sku, m) + ' lb (placeholder)</td></tr>' +
+            '<tr><td>Est. weight</td><td>' + FC.unitWeight(s.sku, m) + ' lb (est.)</td></tr>' +
             '<tr><td>Lead time</td><td>' + esc(FC.leadText(m === 'assembled' ? 'assembled' : 'rta')) + '</td></tr>' +
-            '<tr><td>Freight</td><td>Flat rate by weight, in the cart</td></tr></table></details>' +
+            '<tr><td>Freight</td><td>Flat ' + FC.money0(FC.freightPrice()) + ' per order. ' + esc(FC.shipAreaMessage()) + '</td></tr></table></details>' +
         '</div></div>' +
       '<p class="center muted small" style="margin-top:28px">More add-ons (moldings, fillers, panels) are in your cart.</p>';
     root.innerHTML = html;

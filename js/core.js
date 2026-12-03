@@ -1,5 +1,5 @@
 /* Flipper Cabinets demo store: shared core (config, pricing, cart, freight, page chrome).
-   Everything price-related is read from data/config.json. Freight rates are still demo placeholders. */
+   Everything price-related is read from data/config.json. Freight is a flat per-order charge to SC, NC, and GA. */
 window.FC = (function () {
   'use strict';
   var CART_KEY = 'fc_cart_v1';
@@ -54,16 +54,22 @@ window.FC = (function () {
   }
 
   /* ---------- freight ---------- */
-  function freightFor(totalLbs, zip) {
-    var f = CFG.freight;
-    if (!totalLbs) return { rate: 0, tier: null, quote: false, weight: 0 };
-    if (totalLbs > f.quoteAboveLbs) return { rate: null, tier: null, quote: true, weight: totalLbs };
-    var tier = null;
-    for (var i = 0; i < f.tiers.length; i++) { if (totalLbs <= f.tiers[i].upToLbs) { tier = f.tiers[i]; break; } }
-    if (!tier) return { rate: null, tier: null, quote: true, weight: totalLbs };
-    var sur = 0, z = (zip || '').trim();
-    if (/^\d{5}$/.test(z)) sur = (f.zoneSurchargeByZipFirstDigit || {})[z.charAt(0)] || 0;
-    return { rate: tier.rate + sur, tier: tier, quote: false, weight: totalLbs, surcharge: sur, zipOk: /^\d{5}$/.test(z) };
+  function freightCfg() { return (CFG && CFG.freight) || {}; }
+  function freightPrice() { return Number(freightCfg().freightPrice) || 0; }
+  function jobSiteDeliveryPrice() { return Number(freightCfg().jobSiteDeliveryPrice) || 0; }
+  function allowedStates() {
+    return (freightCfg().allowedStates || ['SC', 'NC', 'GA']).map(function (s) { return String(s).toUpperCase(); });
+  }
+  function shipsTo(state) { return allowedStates().indexOf(String(state || '').trim().toUpperCase()) >= 0; }
+  function shipAreaMessage() { return freightCfg().shipAreaMessage || 'We currently ship to South Carolina, North Carolina and Georgia'; }
+  function shipAreaShort() { return freightCfg().shipAreaShort || 'Serving the Carolinas & Georgia'; }
+  /* Flat per-order freight. Legacy freightFor(weight, zip) calls are ignored; pass { jobSite: true } to add job-site delivery. */
+  function freightFor(opts) {
+    if (typeof opts !== 'object' || opts == null) opts = {};
+    var rate = freightPrice();
+    var jobSite = !!opts.jobSite;
+    var jobSiteFee = jobSite ? jobSiteDeliveryPrice() : 0;
+    return { rate: rate, jobSite: jobSite, jobSiteFee: jobSiteFee, total: rate + jobSiteFee, quote: false };
   }
 
 
@@ -151,8 +157,9 @@ window.FC = (function () {
   function clearCart() { writeCart([]); }
   function cartCount() { return readCart().reduce(function (n, l) { return n + l.qty; }, 0); }
 
-  /* Full cart with computed prices / weights. */
-  function cartDetail(zip) {
+  /* Full cart with computed prices. opts may be { jobSite: true } or a leftover ZIP string (ignored). */
+  function cartDetail(opts) {
+    if (typeof opts !== 'object' || opts == null) opts = {};
     var lines = readCart().filter(function (l) { return SKU[l.sku] && STYLE[l.style]; }).map(function (l) {
       var up = unitPrice(l.sku, l.style, l.mode, l.kit), uw = unitWeight(l.sku, l.mode);
       return { key: lineKey(l), sku: SKU[l.sku], style: STYLE[l.style], mode: l.mode, qty: l.qty, kit: l.kit, note: l.note || '', hinge: l.hinge || '', needsHinge: needsHinge(SKU[l.sku]),
@@ -160,10 +167,10 @@ window.FC = (function () {
     });
     var subtotal = lines.reduce(function (n, l) { return n + l.lineTotal; }, 0);
     var weight = lines.reduce(function (n, l) { return n + l.lineWeight; }, 0);
-    var freight = freightFor(weight, zip);
+    var freight = lines.length ? freightFor({ jobSite: opts.jobSite }) : { rate: 0, jobSite: false, jobSiteFee: 0, total: 0, quote: false };
     var hwOn = localStorage.getItem('fc_hw') === '1', hwBase = lines.reduce(function (n, l) { return isCabinet(l.sku) ? n + l.lineTotal : n; }, 0);
     var hwFee = hwOn ? Math.round(hwBase * (CFG.pricing.hardwareUpgradePct || 0) * 100) / 100 : 0;
-    var total = subtotal + hwFee + (freight.rate || 0);
+    var total = subtotal + hwFee + (freight.rate || 0) + (freight.jobSiteFee || 0);
     return { lines: lines, subtotal: Math.round(subtotal * 100) / 100, hwOn: hwOn, hwFee: hwFee, hwBase: hwBase, weight: weight, freight: freight,
       total: Math.round(total * 100) / 100, units: lines.reduce(function (n, l) { return n + l.qty; }, 0),
       hingeMissing: lines.filter(function (l) { return l.needsHinge && !l.hinge; }).reduce(function (n, l) { return n + l.qty; }, 0) };
@@ -187,7 +194,7 @@ window.FC = (function () {
     var brand = CFG ? CFG.brand.name : 'Flipper Cabinets';
     if (top) {
       top.innerHTML =
-        '<div class="demo-banner" role="note"><strong>DEMO SITE</strong> &middot; Placeholder freight &middot; No real orders or payments</div>' +
+        '<div class="demo-banner" role="note"><strong>DEMO SITE</strong> &middot; ' + esc(shipAreaShort()) + ' &middot; No real orders or payments</div>' +
         '<header class="site-header"><div class="container header-row">' +
         '<a class="brand" href="index.html" aria-label="' + esc(brand) + ' home">' + logoSvg() + '<span>' + esc(brand) + '</span></a>' +
         '<button class="nav-toggle" aria-label="Menu" aria-expanded="false" id="nav-toggle"><span></span><span></span><span></span></button>' +
@@ -203,10 +210,10 @@ window.FC = (function () {
       bot.innerHTML =
         '<footer class="site-footer"><div class="container footer-grid">' +
         '<div><div class="brand footer-brand">' + logoSvg() + '<span>' + esc(brand) + '</span></div>' +
-        '<p>Wholesale framed cabinets, RTA or assembled, shipped to your job site.</p></div>' +
+        '<p>Wholesale framed cabinets, RTA or assembled. ' + esc(shipAreaShort()) + '.</p></div>' +
         '<div><h4>Shop</h4><a href="shop.html">Pick a color</a><a href="kits.html">Flipper kits</a><a href="why-us.html">Why Us</a><a href="trade.html">Trade account</a></div>' +
         '<div><h4>Help</h4><a href="faq.html">FAQ</a><a href="faq.html#damage">Damage claims</a><a href="faq.html#returns">Returns</a></div>' +
-        '</div><div class="container footer-note"><strong>Demo preview.</strong> Prices are starting values. Weights, freight and policies are placeholders from <code>data/config.json</code>. Photos show door styles; actual color and grain vary. No payment is taken.</div></footer>';
+        '</div><div class="container footer-note"><strong>Demo preview.</strong> ' + esc(shipAreaMessage()) + '. Some policies are placeholders from <code>data/config.json</code>. Photos show door styles; actual color and grain vary. No payment is taken.</div></footer>';
     }
     updateBadge();
   }
@@ -233,7 +240,9 @@ window.FC = (function () {
       var s = (CFG && CFG.leadTimes && CFG.leadTimes[key]) || '';
       return String(s).replace(/\s*\(placeholder\)\s*/gi, '').replace(/\s+$/,'').replace(/\.$/, '');
     },
-    freightFor: freightFor, stylesFor: stylesFor, typeSkus: typeSkus, skinFor: skinFor, isCabinet: isCabinet, needsHinge: needsHinge, setLineHinge: setLineHinge, flipOneHinge: flipOneHinge, addToCart: addToCart, setQty: setQty, setLineMode: setLineMode, clearCart: clearCart,
+    freightFor: freightFor, freightPrice: freightPrice, jobSiteDeliveryPrice: jobSiteDeliveryPrice,
+    allowedStates: allowedStates, shipsTo: shipsTo, shipAreaMessage: shipAreaMessage, shipAreaShort: shipAreaShort,
+    stylesFor: stylesFor, typeSkus: typeSkus, skinFor: skinFor, isCabinet: isCabinet, needsHinge: needsHinge, setLineHinge: setLineHinge, flipOneHinge: flipOneHinge, addToCart: addToCart, setQty: setQty, setLineMode: setLineMode, clearCart: clearCart,
     cartCount: cartCount, cartDetail: cartDetail, readCart: readCart, updateBadge: updateBadge
   };
 })();

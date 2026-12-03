@@ -1,6 +1,5 @@
 FC.boot('cart.html', function (cfg) {
   var $ = FC.$, $$ = FC.$$, esc = FC.esc, root = $('#cart-root');
-  var ZIP_KEY = 'fc_zip';
   var L = cfg.layout;
 
   var addonStyle = null;
@@ -81,16 +80,15 @@ FC.boot('cart.html', function (cfg) {
   }
 
   function render() {
-    var zip = localStorage.getItem(ZIP_KEY) || '';
-    var c = FC.cartDetail(zip);
+    var c = FC.cartDetail();
     if (!c.lines.length) {
       root.innerHTML = '<div class="card empty"><h2>Your cart is empty</h2><p>Add cabinets from the shop or start with a flipper kit.</p><a class="btn" href="shop.html">Shop cabinets</a> <a class="btn secondary" href="kits.html">Flipper kits</a></div>';
       return;
     }
-    var f = c.freight, frHtml;
-    if (f.quote) frHtml = '<strong>Freight quote required.</strong> Orders over ' + cfg.freight.quoteAboveLbs.toLocaleString() + ' lb ship by custom quote. In this demo no freight is charged.';
-    else frHtml = '<div class="sum-row" style="padding:0"><span>Flat freight (' + c.weight.toLocaleString() + ' lb, tier up to ' + f.tier.upToLbs.toLocaleString() + ' lb)</span><strong>' + FC.money(f.rate) + '</strong></div>' +
-      '<div class="small muted">Includes: ' + cfg.freight.includes.join(', ') + '.' + (f.zipOk ? '' : ' Enter a ZIP for zone surcharges (none set in the demo).') + '</div>';
+    var f = c.freight;
+    var frHtml = '<div class="sum-row" style="padding:0"><span>Freight (flat rate)</span><strong>' + FC.money(f.rate) + '</strong></div>' +
+      '<div class="small muted">Includes: ' + (cfg.freight.includes || []).join(', ') + '. ' + FC.esc(FC.shipAreaMessage()) +
+      '. Optional job site delivery (+' + FC.money0(FC.jobSiteDeliveryPrice()) + ', crew must unload pallets) can be added at checkout.</div>';
     var hasCab = c.lines.some(function (l) { return FC.isCabinet(l.sku); });
     var hasSkin = c.lines.some(function (l) { return l.sku.subcategory === 'Skins'; });
     var reminder = hasCab ? (hasSkin ? '<p class="remind ok">Skins or panels added for exposed ends. <a href="#panels">Review</a></p>' :
@@ -115,14 +113,14 @@ FC.boot('cart.html', function (cfg) {
       '<aside class="card summary"><h3>Order summary</h3>' +
         '<div class="sum-row"><span>Subtotal (' + c.units + ' item' + (c.units === 1 ? '' : 's') + ')</span><strong>' + FC.money(c.subtotal) + '</strong></div>' +
         (hasCab && hwPct ? '<label class="check hw"><input type="checkbox" id="hw"' + (c.hwOn ? ' checked' : '') + '><span>Upgrade hardware (Salice), +' + hwPct + '% on cabinets' + (c.hwOn ? ': <b>' + FC.money(c.hwFee) + '</b>' : '') + '</span></label>' : '') +
-        '<div class="freight-box"><label for="zip">Freight estimate</label><div class="row"><div class="field" style="min-width:110px"><input type="text" inputmode="numeric" maxlength="5" id="zip" placeholder="ZIP code" value="' + esc(zip) + '"></div><button type="button" class="btn secondary small" id="zip-go">Update</button></div><div style="margin-top:10px">' + frHtml + '</div></div>' +
-        '<div class="sum-row"><span>Freight</span><strong>' + (f.quote ? 'Quote' : FC.money(f.rate)) + '</strong></div>' +
+        '<div class="freight-box">' + frHtml + '</div>' +
+        '<div class="sum-row"><span>Freight</span><strong>' + FC.money(f.rate) + '</strong></div>' +
         '<div class="sum-row"><span class="muted">Sales tax</span><span class="muted">Calculated at checkout</span></div>' +
-        '<div class="sum-row total"><span>Total</span><span>' + FC.money(c.total) + (f.quote ? '+' : '') + '</span></div>' +
+        '<div class="sum-row total"><span>Total</span><span>' + FC.money(c.total) + '</span></div>' +
         reminder +
         (c.hingeMissing ? '<p class="remind err">Choose a hinge side (Left or Right) for ' + c.hingeMissing + ' single-door cabinet' + (c.hingeMissing > 1 ? 's' : '') + ' before you check out.</p>' : '') +
         '<a class="btn block" href="checkout.html" style="margin-top:14px">Go to demo checkout</a>' +
-        '<p class="small muted" style="margin:10px 0 0">Demo mode: no payment is taken. Freight rates and weights are placeholders.</p></aside></div>';
+        '<p class="small muted" style="margin:10px 0 0">Demo mode: no payment is taken. ' + esc(FC.shipAreaMessage()) + '.</p></aside></div>';
   }
 
   root.addEventListener('click', function (e) {
@@ -145,7 +143,6 @@ FC.boot('cart.html', function (cfg) {
     var ad = e.target.closest('.addon-add');
     if (ad) { keepOpen(function () { FC.addToCart({ sku: ad.dataset.sku, style: addonStyle, mode: 'rta', qty: 1 }); render(); }); FC.toast('Added ' + esc(ad.dataset.sku) + ' to your order'); return; }
     if (e.target.id === 'clear') { FC.clearCart(); render(); }
-    if (e.target.id === 'zip-go') { localStorage.setItem(ZIP_KEY, $('#zip').value.trim()); render(); }
   });
   root.addEventListener('change', function (e) {
     if (e.target.id === 'addon-style') { addonStyle = e.target.value; keepOpen(render); return; }
@@ -154,7 +151,6 @@ FC.boot('cart.html', function (cfg) {
       var key = e.target.closest('.line').dataset.key;
       FC.setQty(key, Math.max(0, Math.min(999, parseInt(e.target.value, 10) || 1))); render();
     }
-    if (e.target.id === 'zip') { localStorage.setItem(ZIP_KEY, e.target.value.trim()); render(); }
   });
   render();
 });

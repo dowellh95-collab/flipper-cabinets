@@ -86,6 +86,7 @@ table.tbl{width:100%;border-collapse:collapse;background:#fff;border:1px solid v
 .line .ctrl{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:8px}
 .link-btn{background:none;border:0;color:var(--err);cursor:pointer;font:inherit;font-size:.85rem;text-decoration:underline;padding:0}
 .freight-box{padding:16px;background:#f3f6fb;border:1px solid #d5e0f2;border-radius:10px;margin:14px 0}
+.ship-note{margin:0 0 12px}
 .freight-box .row{display:flex;gap:8px;align-items:end;flex-wrap:wrap}
 .form-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
 .form-grid .full{grid-column:1/-1}
@@ -140,7 +141,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible,a:focus-visible{out
 /* home */
 .hero{background-size:cover;background-position:center;color:#fff;padding:96px 0 88px}
 .hero h1{color:#fff;max-width:14ch;text-shadow:0 2px 18px rgba(0,0,0,.35)}
-.hero .lead{color:#e6ebf6;margin:.4em 0 1.6em}
+.hero .lead{color:#e6ebf6;margin:.4em 0 .35em}
+.hero .hero-area{color:#d5dcea;font-size:.98rem;letter-spacing:.01em;margin:0 0 1.6em;opacity:.9}
 .props{padding:48px 0}
 .prop-row{display:grid;grid-template-columns:repeat(2,1fr);gap:28px 20px}
 .prop h3{margin-bottom:.25em}

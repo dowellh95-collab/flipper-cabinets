@@ -10,3 +10,6 @@ pricing-admin.html
 tools/pricing-admin.html
 .env
 .env.*
+
+__pycache__/
+*.pyc
