@@ -1,0 +1,761 @@
+[
+  {
+    "id": "sample-door",
+    "page": 5,
+    "box": [
+      405,
+      218,
+      605,
+      338
+    ],
+    "alt": "Sample door front and side profile"
+  },
+  {
+    "id": "wall-2door-short",
+    "page": 7,
+    "box": [
+      330,
+      250,
+      600,
+      700
+    ],
+    "alt": "Two-door wall cabinet"
+  },
+  {
+    "id": "wall-1door",
+    "page": 8,
+    "box": [
+      355,
+      70,
+      600,
+      395
+    ],
+    "alt": "Single-door wall cabinet"
+  },
+  {
+    "id": "wall-2door",
+    "page": 8,
+    "box": [
+      340,
+      400,
+      600,
+      730
+    ],
+    "alt": "Two-door wall cabinet"
+  },
+  {
+    "id": "wall-fridge",
+    "page": 9,
+    "box": [
+      350,
+      80,
+      600,
+      400
+    ],
+    "alt": "Refrigerator wall cabinet"
+  },
+  {
+    "id": "wall-microwave",
+    "page": 9,
+    "box": [
+      350,
+      420,
+      600,
+      740
+    ],
+    "alt": "Wall microwave cabinet"
+  },
+  {
+    "id": "wall-blind",
+    "page": 10,
+    "box": [
+      140,
+      380,
+      560,
+      740
+    ],
+    "alt": "Wall blind corner cabinet"
+  },
+  {
+    "id": "wall-diagonal",
+    "page": 11,
+    "box": [
+      140,
+      95,
+      410,
+      335
+    ],
+    "alt": "Wall diagonal corner cabinet"
+  },
+  {
+    "id": "wall-pie",
+    "page": 11,
+    "box": [
+      140,
+      335,
+      440,
+      540
+    ],
+    "alt": "Wall pie-cut corner cabinet"
+  },
+  {
+    "id": "wall-angle-end",
+    "page": 11,
+    "box": [
+      140,
+      535,
+      450,
+      745
+    ],
+    "alt": "Wall angle end cabinet"
+  },
+  {
+    "id": "wall-open-end",
+    "page": 12,
+    "box": [
+      170,
+      270,
+      500,
+      735
+    ],
+    "alt": "Wall open end cabinet"
+  },
+  {
+    "id": "wine-x",
+    "page": 13,
+    "box": [
+      375,
+      70,
+      605,
+      255
+    ],
+    "alt": "Wine X wall cabinet"
+  },
+  {
+    "id": "wine-rack",
+    "page": 13,
+    "box": [
+      375,
+      255,
+      605,
+      435
+    ],
+    "alt": "Wall wine rack"
+  },
+  {
+    "id": "wall-cubbies",
+    "page": 13,
+    "box": [
+      395,
+      430,
+      605,
+      625
+    ],
+    "alt": "Wall cubbies"
+  },
+  {
+    "id": "stem-glass",
+    "page": 13,
+    "box": [
+      370,
+      615,
+      605,
+      755
+    ],
+    "alt": "Stem glass holder"
+  },
+  {
+    "id": "wall-glass-1door",
+    "page": 14,
+    "box": [
+      365,
+      70,
+      605,
+      385
+    ],
+    "alt": "Single-door glass wall cabinet"
+  },
+  {
+    "id": "wall-glass-2door",
+    "page": 14,
+    "box": [
+      365,
+      385,
+      605,
+      740
+    ],
+    "alt": "Two-door glass wall cabinet"
+  },
+  {
+    "id": "wall-glass-1door-short",
+    "page": 15,
+    "box": [
+      365,
+      70,
+      605,
+      285
+    ],
+    "alt": "Single-door glass wall cabinet"
+  },
+  {
+    "id": "wall-glass-2door-short",
+    "page": 15,
+    "box": [
+      365,
+      280,
+      605,
+      505
+    ],
+    "alt": "Two-door glass wall cabinet"
+  },
+  {
+    "id": "wall-glass-diagonal-short",
+    "page": 15,
+    "box": [
+      350,
+      500,
+      605,
+      745
+    ],
+    "alt": "Glass wall diagonal corner cabinet"
+  },
+  {
+    "id": "wall-glass-diagonal",
+    "page": 16,
+    "box": [
+      30,
+      390,
+      325,
+      745
+    ],
+    "alt": "Glass wall diagonal corner cabinet"
+  },
+  {
+    "id": "wall-glass-angle-end",
+    "page": 16,
+    "box": [
+      330,
+      390,
+      605,
+      745
+    ],
+    "alt": "Glass wall angle end cabinet"
+  },
+  {
+    "id": "base-1door",
+    "page": 17,
+    "box": [
+      300,
+      70,
+      417,
+      325
+    ],
+    "alt": "Single-door base cabinet"
+  },
+  {
+    "id": "base-2door",
+    "page": 17,
+    "box": [
+      450,
+      150,
+      612,
+      440
+    ],
+    "alt": "Two-door base cabinet"
+  },
+  {
+    "id": "base-full-height",
+    "page": 17,
+    "box": [
+      365,
+      430,
+      605,
+      740
+    ],
+    "alt": "Full-height door base cabinet"
+  },
+  {
+    "id": "sink-base",
+    "page": 18,
+    "box": [
+      345,
+      70,
+      605,
+      305
+    ],
+    "alt": "Sink base cabinet"
+  },
+  {
+    "id": "farm-sink",
+    "page": 18,
+    "box": [
+      345,
+      300,
+      605,
+      530
+    ],
+    "alt": "Farm sink base cabinet"
+  },
+  {
+    "id": "diagonal-sink",
+    "page": 18,
+    "box": [
+      340,
+      520,
+      605,
+      755
+    ],
+    "alt": "Diagonal sink base cabinet"
+  },
+  {
+    "id": "base-microwave",
+    "page": 19,
+    "box": [
+      345,
+      70,
+      605,
+      310
+    ],
+    "alt": "Base microwave cabinet"
+  },
+  {
+    "id": "spice-pullout",
+    "page": 19,
+    "box": [
+      390,
+      300,
+      605,
+      530
+    ],
+    "alt": "Spice pullout base"
+  },
+  {
+    "id": "spice-drawers",
+    "page": 19,
+    "box": [
+      390,
+      520,
+      605,
+      755
+    ],
+    "alt": "Spice drawers base"
+  },
+  {
+    "id": "lazy-susan",
+    "page": 20,
+    "box": [
+      345,
+      70,
+      605,
+      310
+    ],
+    "alt": "Lazy Susan corner base"
+  },
+  {
+    "id": "waste-bin",
+    "page": 20,
+    "box": [
+      345,
+      300,
+      605,
+      510
+    ],
+    "alt": "Waste bin base"
+  },
+  {
+    "id": "base-blind",
+    "page": 20,
+    "box": [
+      345,
+      500,
+      605,
+      755
+    ],
+    "alt": "Blind corner base"
+  },
+  {
+    "id": "base-angle-end",
+    "page": 21,
+    "box": [
+      345,
+      70,
+      605,
+      340
+    ],
+    "alt": "Base angle end cabinet"
+  },
+  {
+    "id": "base-open-left",
+    "page": 21,
+    "box": [
+      30,
+      390,
+      320,
+      750
+    ],
+    "alt": "Base open end, left"
+  },
+  {
+    "id": "base-open-right",
+    "page": 21,
+    "box": [
+      325,
+      390,
+      605,
+      750
+    ],
+    "alt": "Base open end, right"
+  },
+  {
+    "id": "drawer-2",
+    "page": 22,
+    "box": [
+      355,
+      70,
+      605,
+      390
+    ],
+    "alt": "Two-drawer base"
+  },
+  {
+    "id": "drawer-3",
+    "page": 22,
+    "box": [
+      355,
+      385,
+      605,
+      745
+    ],
+    "alt": "Three-drawer base"
+  },
+  {
+    "id": "vanity-base",
+    "page": 23,
+    "box": [
+      355,
+      70,
+      605,
+      305
+    ],
+    "alt": "Vanity base cabinet"
+  },
+  {
+    "id": "vanity-drawer",
+    "page": 23,
+    "box": [
+      355,
+      300,
+      605,
+      510
+    ],
+    "alt": "Vanity drawer base"
+  },
+  {
+    "id": "vanity-sink",
+    "page": 23,
+    "box": [
+      355,
+      500,
+      605,
+      755
+    ],
+    "alt": "Vanity sink base"
+  },
+  {
+    "id": "vanity-sink-drawer-30l",
+    "page": 24,
+    "box": [
+      30,
+      300,
+      325,
+      730
+    ],
+    "alt": "Vanity sink drawer base, left drawers"
+  },
+  {
+    "id": "vanity-sink-drawer-36l",
+    "page": 24,
+    "box": [
+      325,
+      300,
+      605,
+      730
+    ],
+    "alt": "Vanity sink drawer base, left drawers"
+  },
+  {
+    "id": "vanity-sink-drawer-48",
+    "page": 25,
+    "box": [
+      140,
+      175,
+      530,
+      570
+    ],
+    "alt": "Vanity sink drawer base"
+  },
+  {
+    "id": "pantry-2door",
+    "page": 26,
+    "box": [
+      25,
+      395,
+      305,
+      755
+    ],
+    "alt": "Two-door tall pantry"
+  },
+  {
+    "id": "pantry-4door",
+    "page": 26,
+    "box": [
+      325,
+      395,
+      605,
+      755
+    ],
+    "alt": "Four-door tall pantry"
+  },
+  {
+    "id": "oven-cabinet",
+    "page": 27,
+    "box": [
+      145,
+      270,
+      490,
+      740
+    ],
+    "alt": "Oven cabinet"
+  },
+  {
+    "id": "panel-dishwasher",
+    "page": 28,
+    "box": [
+      70,
+      356,
+      230,
+      515
+    ],
+    "alt": "Dishwasher end panel"
+  },
+  {
+    "id": "panel-refrigerator",
+    "page": 28,
+    "box": [
+      230,
+      356,
+      415,
+      515
+    ],
+    "alt": "Refrigerator end panel"
+  },
+  {
+    "id": "panel-full",
+    "page": 28,
+    "box": [
+      415,
+      356,
+      585,
+      515
+    ],
+    "alt": "Full or back panel"
+  },
+  {
+    "id": "skin",
+    "page": 28,
+    "box": [
+      430,
+      530,
+      605,
+      700
+    ],
+    "alt": "Cabinet skin"
+  },
+  {
+    "id": "valance-arched",
+    "page": 29,
+    "box": [
+      370,
+      75,
+      605,
+      205
+    ],
+    "alt": "Arched valance"
+  },
+  {
+    "id": "valance-raised",
+    "page": 29,
+    "box": [
+      370,
+      200,
+      605,
+      355
+    ],
+    "alt": "Raised panel valance"
+  },
+  {
+    "id": "filler-tall",
+    "page": 29,
+    "box": [
+      370,
+      345,
+      605,
+      475
+    ],
+    "alt": "Tall filler"
+  },
+  {
+    "id": "filler-base",
+    "page": 29,
+    "box": [
+      375,
+      470,
+      505,
+      740
+    ],
+    "alt": "Base filler"
+  },
+  {
+    "id": "filler-wall",
+    "page": 29,
+    "box": [
+      495,
+      470,
+      612,
+      740
+    ],
+    "alt": "Wall filler"
+  },
+  {
+    "id": "molding-crown",
+    "page": 30,
+    "box": [
+      375,
+      80,
+      605,
+      255
+    ],
+    "alt": "Crown molding profile"
+  },
+  {
+    "id": "molding-scribe",
+    "page": 30,
+    "box": [
+      375,
+      250,
+      605,
+      405
+    ],
+    "alt": "Scribe molding profile"
+  },
+  {
+    "id": "molding-outside-corner",
+    "page": 30,
+    "box": [
+      375,
+      400,
+      605,
+      565
+    ],
+    "alt": "Outside corner molding"
+  },
+  {
+    "id": "molding-quarter-round",
+    "page": 30,
+    "box": [
+      30,
+      575,
+      225,
+      728
+    ],
+    "alt": "Quarter round molding"
+  },
+  {
+    "id": "molding-toekick",
+    "page": 30,
+    "box": [
+      215,
+      575,
+      405,
+      728
+    ],
+    "alt": "Toe kick"
+  },
+  {
+    "id": "molding-batten",
+    "page": 30,
+    "box": [
+      395,
+      575,
+      605,
+      728
+    ],
+    "alt": "Batten molding"
+  },
+  {
+    "id": "plate-rack",
+    "page": 31,
+    "box": [
+      115,
+      215,
+      510,
+      510
+    ],
+    "alt": "Wall plate rack"
+  },
+  {
+    "id": "corbel-sterling",
+    "page": 31,
+    "box": [
+      30,
+      500,
+      310,
+      745
+    ],
+    "alt": "Sterling corbel"
+  },
+  {
+    "id": "sterling-post",
+    "page": 31,
+    "box": [
+      395,
+      500,
+      605,
+      745
+    ],
+    "alt": "Sterling post"
+  },
+  {
+    "id": "rollout-in-cabinet",
+    "page": 33,
+    "box": [
+      30,
+      295,
+      305,
+      565
+    ],
+    "alt": "Roll-out trays in a base cabinet"
+  },
+  {
+    "id": "rollout-tray",
+    "page": 33,
+    "box": [
+      270,
+      495,
+      605,
+      745
+    ],
+    "alt": "Roll-out tray"
+  },
+  {
+    "id": "knee-drawer",
+    "page": 34,
+    "box": [
+      70,
+      115,
+      410,
+      385
+    ],
+    "alt": "Knee drawer"
+  }
+]

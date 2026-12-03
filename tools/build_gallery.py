@@ -21,7 +21,7 @@ DEFAULT_PDF = Path(
     "/home/box/agent-data/agents/48ebffdc-ee25-4b9c-bb8f-952d922406c2"
     "/attachments/1951ca4cb1fa55e61c5e28569cd1829dd226ee83e527825e8757532805b2d072.pdf"
 )
-DPI = 200
+DPI = 300
 PAGE_W, PAGE_H = 612.0, 792.0  # letter points; top-left origin in our crop boxes
 PAD_PX = 28
 MAX_DIAG = 1200
@@ -30,8 +30,8 @@ THUMB = 200
 WEBP_Q = 86
 JPEG_Q = 86
 
-# Rough crop boxes in PDF points, origin top-left: (x0, y0, x1, y1)
-# Generous on purpose; ink-trim tightens them.
+# Seed crop boxes in PDF points, origin top-left: (x0, y0, x1, y1).
+# tools/crop_diagrams.py uses these as hints, then isolates each drawing at 300 DPI.
 DIAGRAMS = [
     # id, page, box, alt
     ("sample-door", 5, (405, 218, 605, 338), "Sample door front and side profile"),
@@ -576,26 +576,40 @@ def main():
         pages = render_pages(pdf, work, 5, 34)
         print("rendered", len(pages), "pages")
 
+        # 300 DPI connected-component crops, isolated from neighbors, on a square canvas
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import crop_diagrams as _cd
+        # Point the cropper at the just-rendered pages (pdftoppm names page-05.png)
+        # and at a copy named p-05.png if needed.
+        p300 = Path("/tmp/pc-scrape/p300")
+        p300.mkdir(parents=True, exist_ok=True)
+        for num, path in pages.items():
+            dest = p300 / f"p-{num:02d}.png"
+            if not dest.exists() or dest.stat().st_mtime < path.stat().st_mtime:
+                import shutil as _sh
+                _sh.copy2(path, dest)
+        _cd.PAGES = p300
+        _cd.REPO = REPO
+        # write diagrams + thumbs + contact sheet
+        import sys as _sys
+        _argv = _sys.argv
+        _sys.argv = ["crop_diagrams.py", "--write"]
+        _cd.main()
+        _sys.argv = _argv
+
         diagrams = {}
         for did, page, box, alt in DIAGRAMS:
-            im = Image.open(pages[page])
-            x0, y0, x1, y1 = pts_to_px(box)
-            x0, y0 = max(0, x0), max(0, y0)
-            x1, y1 = min(im.width, x1), min(im.height, y1)
-            crop = ink_trim(im.crop((x0, y0, x1, y1)))
-            crop = resize_max(crop, MAX_DIAG)
             src = out_diag / f"{did}.webp"
             thumb = out_dthumb / f"{did}.webp"
-            # line art: slightly higher quality / near-lossless
-            save_image(crop, src, quality=92, lossless=False)
-            make_thumb(crop, thumb)
+            if not src.exists():
+                sys.exit(f"missing diagram {src}")
             diagrams[did] = {
                 "src": str(src.relative_to(REPO)),
                 "thumb": str(thumb.relative_to(REPO)),
                 "alt": alt,
                 "page": page,
             }
-            print(f"  diagram {did:30} {crop.size} {src.stat().st_size//1024}KB")
+            print(f"  diagram {did:30} {src.stat().st_size//1024}KB")
 
         sku_map, notes = assign_diagrams(site, pdf)
 
