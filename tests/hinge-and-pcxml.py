@@ -71,7 +71,9 @@ def main():
         xml = path.read_bytes().decode()
         root = ET.fromstring(xml.encode())
         skus = [e.findtext("sku") for e in root.iter("ItemInfo")]
-        ok(skus == ["B12", "B12", "B30", "3DB18", "BF3"] or sorted(skus) == sorted(["B12", "B12", "B30", "3DB18", "BF3"]), f"XML items: {skus}")
+        ok(skus == ["B12", "B30", "3DB18", "BF3"], f"XML items (B12 L+R merged into one line): {skus}")
+        b12 = [e for e in root.iter("ItemInfo") if e.findtext("sku") == "B12"][0]
+        ok(b12.findtext("qty") == "3.0", "merged B12 qty is 3.0")
         ok(all((e.text or "") == "" for e in root.iter("hinge")), "XML <hinge> elements are all empty")
         ok(not re.search(r"hinge[: ]*(left|right|L\b|R\b)", xml, re.I) or "Salices" in xml, "no hinge side anywhere in XML")
         dstyle = [o for o in root.iter("option") if o.findtext("name") == "Door Style"][0]
