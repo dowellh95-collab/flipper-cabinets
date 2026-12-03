@@ -50,4 +50,4 @@ Trade signup: set `forms.tradeSignupEndpoint` to a form endpoint (Formspree, Net
 
 ## Images
 `assets/doors/` holds the door-style photos (used with the dealer's go-ahead); `assets/photos/` holds the home hero photo and an open-cabinet photo.
-Cabinet fronts are shown with the real door photos (cropped to each cabinet's proportions), not drawings. Confirm image permissions before a public launch.
+Product pages have a photo gallery: the matching catalog line drawing first, then door close-ups, kitchen photos, and construction shots from Premium Choice. Images live in `assets/gallery/` and the map is `data/gallery.json` (rebuild with `tools/build_gallery.py` if the catalog PDF is available). Confirm image permissions before a public launch.

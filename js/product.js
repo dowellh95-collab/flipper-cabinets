@@ -1,5 +1,17 @@
 /* Product page: pick a size with toggles (type, height, width) in one door style. Photo, price, RTA/Assembled, qty, add. */
 FC.boot('shop.html', function (cfg) {
+  fetch('data/gallery.json', { cache: 'no-cache' }).then(function (r) {
+    if (!r.ok) throw new Error('gallery.json failed');
+    return r.json();
+  }).then(function (gallery) {
+    bootProduct(cfg, gallery);
+  }).catch(function (e) {
+    console.warn(e);
+    bootProduct(cfg, { diagrams: {}, skuMap: {}, photos: {}, construction: [], styleLifestyle: {}, typePhotos: {} });
+  });
+});
+
+function bootProduct(cfg, gallery) {
   var $ = FC.$, $$ = FC.$$, esc = FC.esc, root = $('#style-root');
   var style = FC.style(FC.qs('style')) || FC.style('liberty-shaker-white') || cfg.styles[0];
   document.title = style.name + ' cabinets | Flipper Cabinets';
@@ -98,7 +110,10 @@ FC.boot('shop.html', function (cfg) {
       '</div>' +
 
       '<div class="selected" id="selected">' +
-        '<div class="sel-photo">' + FC.cabPhoto(s, style) + '<p class="photo-note">Door style photo. Color and grain vary.</p></div>' +
+        '<div class="sel-photo">' + (function () {
+          var slides = FC.gallerySlides(s, style, gallery);
+          return FC.galleryHTML(slides) || (FC.cabPhoto(s, style) + '<p class="photo-note">Door style photo. Color and grain vary.</p>');
+        })() + '</div>' +
         '<div class="sel-info">' +
           '<div class="sku">' + esc(s.sku) + '</div>' +
           '<h2>' + esc(s.description) + '</h2>' +
@@ -117,6 +132,7 @@ FC.boot('shop.html', function (cfg) {
         '</div></div>' +
       '<p class="center muted small" style="margin-top:28px">More add-ons (moldings, fillers, panels) are in your cart.</p>';
     root.innerHTML = html;
+    FC.bindGallery(root, FC.gallerySlides(s, style, gallery));
     var u = new URL(location.href); u.searchParams.set('sku', sel.sku); history.replaceState(null, '', u.pathname.split('/').pop() + u.search);
   }
 
@@ -147,4 +163,4 @@ FC.boot('shop.html', function (cfg) {
   });
   root.addEventListener('input', function (e) { if (e.target.id === 'qty') sel.qty = Math.max(1, parseInt(e.target.value, 10) || 1); });
   render();
-});
+}

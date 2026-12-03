@@ -1,0 +1,2015 @@
+{
+  "_README": "Product-page gallery map. Diagrams are cropped from the Premium Choice framed catalog. Photos are from premiumchoicecabinetry.com and the same catalog/brochure. Edit skuMap, styleLifestyle, or typePhotos as needed. Does not contain prices or costs.",
+  "diagrams": {
+    "sample-door": {
+      "src": "assets/gallery/diagrams/sample-door.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/sample-door.webp",
+      "alt": "Sample door front and side profile",
+      "page": 5
+    },
+    "wall-2door-short": {
+      "src": "assets/gallery/diagrams/wall-2door-short.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-2door-short.webp",
+      "alt": "Two-door wall cabinet",
+      "page": 7
+    },
+    "wall-1door": {
+      "src": "assets/gallery/diagrams/wall-1door.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-1door.webp",
+      "alt": "Single-door wall cabinet",
+      "page": 8
+    },
+    "wall-2door": {
+      "src": "assets/gallery/diagrams/wall-2door.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-2door.webp",
+      "alt": "Two-door wall cabinet",
+      "page": 8
+    },
+    "wall-fridge": {
+      "src": "assets/gallery/diagrams/wall-fridge.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-fridge.webp",
+      "alt": "Refrigerator wall cabinet",
+      "page": 9
+    },
+    "wall-microwave": {
+      "src": "assets/gallery/diagrams/wall-microwave.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-microwave.webp",
+      "alt": "Wall microwave cabinet",
+      "page": 9
+    },
+    "wall-blind": {
+      "src": "assets/gallery/diagrams/wall-blind.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-blind.webp",
+      "alt": "Wall blind corner cabinet",
+      "page": 10
+    },
+    "wall-diagonal": {
+      "src": "assets/gallery/diagrams/wall-diagonal.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-diagonal.webp",
+      "alt": "Wall diagonal corner cabinet",
+      "page": 11
+    },
+    "wall-pie": {
+      "src": "assets/gallery/diagrams/wall-pie.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-pie.webp",
+      "alt": "Wall pie-cut corner cabinet",
+      "page": 11
+    },
+    "wall-angle-end": {
+      "src": "assets/gallery/diagrams/wall-angle-end.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-angle-end.webp",
+      "alt": "Wall angle end cabinet",
+      "page": 11
+    },
+    "wall-open-end": {
+      "src": "assets/gallery/diagrams/wall-open-end.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-open-end.webp",
+      "alt": "Wall open end cabinet",
+      "page": 12
+    },
+    "wine-x": {
+      "src": "assets/gallery/diagrams/wine-x.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wine-x.webp",
+      "alt": "Wine X wall cabinet",
+      "page": 13
+    },
+    "wine-rack": {
+      "src": "assets/gallery/diagrams/wine-rack.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wine-rack.webp",
+      "alt": "Wall wine rack",
+      "page": 13
+    },
+    "wall-cubbies": {
+      "src": "assets/gallery/diagrams/wall-cubbies.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-cubbies.webp",
+      "alt": "Wall cubbies",
+      "page": 13
+    },
+    "stem-glass": {
+      "src": "assets/gallery/diagrams/stem-glass.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/stem-glass.webp",
+      "alt": "Stem glass holder",
+      "page": 13
+    },
+    "wall-glass-1door": {
+      "src": "assets/gallery/diagrams/wall-glass-1door.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-glass-1door.webp",
+      "alt": "Single-door glass wall cabinet",
+      "page": 14
+    },
+    "wall-glass-2door": {
+      "src": "assets/gallery/diagrams/wall-glass-2door.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-glass-2door.webp",
+      "alt": "Two-door glass wall cabinet",
+      "page": 14
+    },
+    "wall-glass-1door-short": {
+      "src": "assets/gallery/diagrams/wall-glass-1door-short.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-glass-1door-short.webp",
+      "alt": "Single-door glass wall cabinet",
+      "page": 15
+    },
+    "wall-glass-2door-short": {
+      "src": "assets/gallery/diagrams/wall-glass-2door-short.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-glass-2door-short.webp",
+      "alt": "Two-door glass wall cabinet",
+      "page": 15
+    },
+    "wall-glass-diagonal-short": {
+      "src": "assets/gallery/diagrams/wall-glass-diagonal-short.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-glass-diagonal-short.webp",
+      "alt": "Glass wall diagonal corner cabinet",
+      "page": 15
+    },
+    "wall-glass-diagonal": {
+      "src": "assets/gallery/diagrams/wall-glass-diagonal.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-glass-diagonal.webp",
+      "alt": "Glass wall diagonal corner cabinet",
+      "page": 16
+    },
+    "wall-glass-angle-end": {
+      "src": "assets/gallery/diagrams/wall-glass-angle-end.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/wall-glass-angle-end.webp",
+      "alt": "Glass wall angle end cabinet",
+      "page": 16
+    },
+    "base-1door": {
+      "src": "assets/gallery/diagrams/base-1door.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/base-1door.webp",
+      "alt": "Single-door base cabinet",
+      "page": 17
+    },
+    "base-2door": {
+      "src": "assets/gallery/diagrams/base-2door.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/base-2door.webp",
+      "alt": "Two-door base cabinet",
+      "page": 17
+    },
+    "base-full-height": {
+      "src": "assets/gallery/diagrams/base-full-height.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/base-full-height.webp",
+      "alt": "Full-height door base cabinet",
+      "page": 17
+    },
+    "sink-base": {
+      "src": "assets/gallery/diagrams/sink-base.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/sink-base.webp",
+      "alt": "Sink base cabinet",
+      "page": 18
+    },
+    "farm-sink": {
+      "src": "assets/gallery/diagrams/farm-sink.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/farm-sink.webp",
+      "alt": "Farm sink base cabinet",
+      "page": 18
+    },
+    "diagonal-sink": {
+      "src": "assets/gallery/diagrams/diagonal-sink.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/diagonal-sink.webp",
+      "alt": "Diagonal sink base cabinet",
+      "page": 18
+    },
+    "base-microwave": {
+      "src": "assets/gallery/diagrams/base-microwave.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/base-microwave.webp",
+      "alt": "Base microwave cabinet",
+      "page": 19
+    },
+    "spice-pullout": {
+      "src": "assets/gallery/diagrams/spice-pullout.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/spice-pullout.webp",
+      "alt": "Spice pullout base",
+      "page": 19
+    },
+    "spice-drawers": {
+      "src": "assets/gallery/diagrams/spice-drawers.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/spice-drawers.webp",
+      "alt": "Spice drawers base",
+      "page": 19
+    },
+    "lazy-susan": {
+      "src": "assets/gallery/diagrams/lazy-susan.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/lazy-susan.webp",
+      "alt": "Lazy Susan corner base",
+      "page": 20
+    },
+    "waste-bin": {
+      "src": "assets/gallery/diagrams/waste-bin.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/waste-bin.webp",
+      "alt": "Waste bin base",
+      "page": 20
+    },
+    "base-blind": {
+      "src": "assets/gallery/diagrams/base-blind.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/base-blind.webp",
+      "alt": "Blind corner base",
+      "page": 20
+    },
+    "base-angle-end": {
+      "src": "assets/gallery/diagrams/base-angle-end.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/base-angle-end.webp",
+      "alt": "Base angle end cabinet",
+      "page": 21
+    },
+    "base-open-left": {
+      "src": "assets/gallery/diagrams/base-open-left.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/base-open-left.webp",
+      "alt": "Base open end, left",
+      "page": 21
+    },
+    "base-open-right": {
+      "src": "assets/gallery/diagrams/base-open-right.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/base-open-right.webp",
+      "alt": "Base open end, right",
+      "page": 21
+    },
+    "drawer-2": {
+      "src": "assets/gallery/diagrams/drawer-2.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/drawer-2.webp",
+      "alt": "Two-drawer base",
+      "page": 22
+    },
+    "drawer-3": {
+      "src": "assets/gallery/diagrams/drawer-3.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/drawer-3.webp",
+      "alt": "Three-drawer base",
+      "page": 22
+    },
+    "vanity-base": {
+      "src": "assets/gallery/diagrams/vanity-base.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/vanity-base.webp",
+      "alt": "Vanity base cabinet",
+      "page": 23
+    },
+    "vanity-drawer": {
+      "src": "assets/gallery/diagrams/vanity-drawer.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/vanity-drawer.webp",
+      "alt": "Vanity drawer base",
+      "page": 23
+    },
+    "vanity-sink": {
+      "src": "assets/gallery/diagrams/vanity-sink.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/vanity-sink.webp",
+      "alt": "Vanity sink base",
+      "page": 23
+    },
+    "vanity-sink-drawer-30l": {
+      "src": "assets/gallery/diagrams/vanity-sink-drawer-30l.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/vanity-sink-drawer-30l.webp",
+      "alt": "Vanity sink drawer base, left drawers",
+      "page": 24
+    },
+    "vanity-sink-drawer-36l": {
+      "src": "assets/gallery/diagrams/vanity-sink-drawer-36l.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/vanity-sink-drawer-36l.webp",
+      "alt": "Vanity sink drawer base, left drawers",
+      "page": 24
+    },
+    "vanity-sink-drawer-48": {
+      "src": "assets/gallery/diagrams/vanity-sink-drawer-48.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/vanity-sink-drawer-48.webp",
+      "alt": "Vanity sink drawer base",
+      "page": 25
+    },
+    "pantry-2door": {
+      "src": "assets/gallery/diagrams/pantry-2door.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/pantry-2door.webp",
+      "alt": "Two-door tall pantry",
+      "page": 26
+    },
+    "pantry-4door": {
+      "src": "assets/gallery/diagrams/pantry-4door.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/pantry-4door.webp",
+      "alt": "Four-door tall pantry",
+      "page": 26
+    },
+    "oven-cabinet": {
+      "src": "assets/gallery/diagrams/oven-cabinet.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/oven-cabinet.webp",
+      "alt": "Oven cabinet",
+      "page": 27
+    },
+    "panel-dishwasher": {
+      "src": "assets/gallery/diagrams/panel-dishwasher.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/panel-dishwasher.webp",
+      "alt": "Dishwasher end panel",
+      "page": 28
+    },
+    "panel-refrigerator": {
+      "src": "assets/gallery/diagrams/panel-refrigerator.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/panel-refrigerator.webp",
+      "alt": "Refrigerator end panel",
+      "page": 28
+    },
+    "panel-full": {
+      "src": "assets/gallery/diagrams/panel-full.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/panel-full.webp",
+      "alt": "Full or back panel",
+      "page": 28
+    },
+    "skin": {
+      "src": "assets/gallery/diagrams/skin.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/skin.webp",
+      "alt": "Cabinet skin",
+      "page": 28
+    },
+    "valance-arched": {
+      "src": "assets/gallery/diagrams/valance-arched.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/valance-arched.webp",
+      "alt": "Arched valance",
+      "page": 29
+    },
+    "valance-raised": {
+      "src": "assets/gallery/diagrams/valance-raised.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/valance-raised.webp",
+      "alt": "Raised panel valance",
+      "page": 29
+    },
+    "filler-tall": {
+      "src": "assets/gallery/diagrams/filler-tall.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/filler-tall.webp",
+      "alt": "Tall filler",
+      "page": 29
+    },
+    "filler-base": {
+      "src": "assets/gallery/diagrams/filler-base.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/filler-base.webp",
+      "alt": "Base filler",
+      "page": 29
+    },
+    "filler-wall": {
+      "src": "assets/gallery/diagrams/filler-wall.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/filler-wall.webp",
+      "alt": "Wall filler",
+      "page": 29
+    },
+    "molding-crown": {
+      "src": "assets/gallery/diagrams/molding-crown.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/molding-crown.webp",
+      "alt": "Crown molding profile",
+      "page": 30
+    },
+    "molding-scribe": {
+      "src": "assets/gallery/diagrams/molding-scribe.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/molding-scribe.webp",
+      "alt": "Scribe molding profile",
+      "page": 30
+    },
+    "molding-outside-corner": {
+      "src": "assets/gallery/diagrams/molding-outside-corner.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/molding-outside-corner.webp",
+      "alt": "Outside corner molding",
+      "page": 30
+    },
+    "molding-quarter-round": {
+      "src": "assets/gallery/diagrams/molding-quarter-round.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/molding-quarter-round.webp",
+      "alt": "Quarter round molding",
+      "page": 30
+    },
+    "molding-toekick": {
+      "src": "assets/gallery/diagrams/molding-toekick.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/molding-toekick.webp",
+      "alt": "Toe kick",
+      "page": 30
+    },
+    "molding-batten": {
+      "src": "assets/gallery/diagrams/molding-batten.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/molding-batten.webp",
+      "alt": "Batten molding",
+      "page": 30
+    },
+    "plate-rack": {
+      "src": "assets/gallery/diagrams/plate-rack.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/plate-rack.webp",
+      "alt": "Wall plate rack",
+      "page": 31
+    },
+    "corbel-sterling": {
+      "src": "assets/gallery/diagrams/corbel-sterling.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/corbel-sterling.webp",
+      "alt": "Sterling corbel",
+      "page": 31
+    },
+    "sterling-post": {
+      "src": "assets/gallery/diagrams/sterling-post.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/sterling-post.webp",
+      "alt": "Sterling post",
+      "page": 31
+    },
+    "rollout-in-cabinet": {
+      "src": "assets/gallery/diagrams/rollout-in-cabinet.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/rollout-in-cabinet.webp",
+      "alt": "Roll-out trays in a base cabinet",
+      "page": 33
+    },
+    "rollout-tray": {
+      "src": "assets/gallery/diagrams/rollout-tray.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/rollout-tray.webp",
+      "alt": "Roll-out tray",
+      "page": 33
+    },
+    "knee-drawer": {
+      "src": "assets/gallery/diagrams/knee-drawer.webp",
+      "thumb": "assets/gallery/diagrams/thumbs/knee-drawer.webp",
+      "alt": "Knee drawer",
+      "page": 34
+    }
+  },
+  "skuMap": {
+    "W2412": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W2712": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3012": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3312": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3612": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3015": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3315": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3615": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W2418": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W2718": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3018": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3318": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3618": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3021": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3321": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3621": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W2424": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W2724": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3024": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3324": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W3624": {
+      "diagram": "wall-2door-short",
+      "match": "exact"
+    },
+    "W0930": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W1230": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W1530": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W1830": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W2130": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W0936": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W1236": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W1536": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W1836": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W2136": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W0942": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W1242": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W1542": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W1842": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W2142": {
+      "diagram": "wall-1door",
+      "match": "exact"
+    },
+    "W2430": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W2730": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W3030": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W3330": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W3630": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W2436": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W2736": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W3036": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W3336": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W3636": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W2442": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W2742": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W3042": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W3342": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W3642": {
+      "diagram": "wall-2door",
+      "match": "exact"
+    },
+    "W331224": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "W361224": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "W331524": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "W361524": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "W331824": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "W361824": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "W332124": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "W362124": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "W332424": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "W362424": {
+      "diagram": "wall-fridge",
+      "match": "exact"
+    },
+    "WMO241812": {
+      "diagram": "wall-microwave",
+      "match": "exact"
+    },
+    "WMO271812": {
+      "diagram": "wall-microwave",
+      "match": "exact"
+    },
+    "WMO301812": {
+      "diagram": "wall-microwave",
+      "match": "exact"
+    },
+    "WBC2730": {
+      "diagram": "wall-blind",
+      "match": "exact"
+    },
+    "WBC3030": {
+      "diagram": "wall-blind",
+      "match": "exact"
+    },
+    "WBC2736": {
+      "diagram": "wall-blind",
+      "match": "exact"
+    },
+    "WBC3036": {
+      "diagram": "wall-blind",
+      "match": "exact"
+    },
+    "WBC2742": {
+      "diagram": "wall-blind",
+      "match": "exact"
+    },
+    "WBC3042": {
+      "diagram": "wall-blind",
+      "match": "exact"
+    },
+    "WDC273615": {
+      "diagram": "wall-diagonal",
+      "match": "exact"
+    },
+    "WDC274215": {
+      "diagram": "wall-diagonal",
+      "match": "exact"
+    },
+    "WDC2418": {
+      "diagram": "wall-diagonal",
+      "match": "exact"
+    },
+    "WDC2430": {
+      "diagram": "wall-diagonal",
+      "match": "exact"
+    },
+    "WDC2436": {
+      "diagram": "wall-diagonal",
+      "match": "exact"
+    },
+    "WDC2442": {
+      "diagram": "wall-diagonal",
+      "match": "exact"
+    },
+    "SCW2430": {
+      "diagram": "wall-pie",
+      "match": "exact"
+    },
+    "SCW2436": {
+      "diagram": "wall-pie",
+      "match": "exact"
+    },
+    "SCW2442": {
+      "diagram": "wall-pie",
+      "match": "exact"
+    },
+    "WAE30": {
+      "diagram": "wall-angle-end",
+      "match": "exact"
+    },
+    "WAE36": {
+      "diagram": "wall-angle-end",
+      "match": "exact"
+    },
+    "WAE42": {
+      "diagram": "wall-angle-end",
+      "match": "exact"
+    },
+    "WOES0930": {
+      "diagram": "wall-open-end",
+      "match": "exact"
+    },
+    "WOES0936": {
+      "diagram": "wall-open-end",
+      "match": "exact"
+    },
+    "WOES0942": {
+      "diagram": "wall-open-end",
+      "match": "exact"
+    },
+    "WCX1818": {
+      "diagram": "wine-x",
+      "match": "exact"
+    },
+    "WCX3030": {
+      "diagram": "wine-x",
+      "match": "exact"
+    },
+    "WR3015": {
+      "diagram": "wine-rack",
+      "match": "exact"
+    },
+    "WR3615": {
+      "diagram": "wine-rack",
+      "match": "exact"
+    },
+    "WCW0630": {
+      "diagram": "wall-cubbies",
+      "match": "exact"
+    },
+    "SGH30": {
+      "diagram": "stem-glass",
+      "match": "exact"
+    },
+    "SGH36": {
+      "diagram": "stem-glass",
+      "match": "exact"
+    },
+    "W0930GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W1230GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W1530GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W1830GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W0936GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W1236GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W1536GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W1836GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W0942GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W1242GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W1542GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W1842GD": {
+      "diagram": "wall-glass-1door",
+      "match": "exact"
+    },
+    "W2430GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W2730GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W3030GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W3330GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W3630GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W2436GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W2736GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W3036GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W3336GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W3636GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W2442GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W2742GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W3042GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W3342GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W3642GD": {
+      "diagram": "wall-glass-2door",
+      "match": "exact"
+    },
+    "W1212GD": {
+      "diagram": "wall-glass-1door-short",
+      "match": "exact"
+    },
+    "W1512GD": {
+      "diagram": "wall-glass-1door-short",
+      "match": "exact"
+    },
+    "W1812GD": {
+      "diagram": "wall-glass-1door-short",
+      "match": "exact"
+    },
+    "W2112GD": {
+      "diagram": "wall-glass-1door-short",
+      "match": "exact"
+    },
+    "W1215GD": {
+      "diagram": "wall-glass-1door-short",
+      "match": "exact"
+    },
+    "W1515GD": {
+      "diagram": "wall-glass-1door-short",
+      "match": "exact"
+    },
+    "W1815GD": {
+      "diagram": "wall-glass-1door-short",
+      "match": "exact"
+    },
+    "W2115GD": {
+      "diagram": "wall-glass-1door-short",
+      "match": "exact"
+    },
+    "W2412GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "W2712GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "W3012GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "W3312GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "W3612GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "W2415GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "W2715GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "W3015GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "W3315GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "W3615GD": {
+      "diagram": "wall-glass-2door-short",
+      "match": "exact"
+    },
+    "WDC2412GD": {
+      "diagram": "wall-glass-diagonal-short",
+      "match": "exact"
+    },
+    "WDC2415GD": {
+      "diagram": "wall-glass-diagonal-short",
+      "match": "exact"
+    },
+    "SCW2412GD": {
+      "diagram": "wall-pie",
+      "match": "representative"
+    },
+    "SCW2415GD": {
+      "diagram": "wall-pie",
+      "match": "representative"
+    },
+    "WDC273015GD": {
+      "diagram": "wall-glass-diagonal",
+      "match": "exact"
+    },
+    "WDC273615GD": {
+      "diagram": "wall-glass-diagonal",
+      "match": "exact"
+    },
+    "WDC274215GD": {
+      "diagram": "wall-glass-diagonal",
+      "match": "exact"
+    },
+    "WDC2430GD": {
+      "diagram": "wall-glass-diagonal",
+      "match": "exact"
+    },
+    "WDC2436GD": {
+      "diagram": "wall-glass-diagonal",
+      "match": "exact"
+    },
+    "WDC2442GD": {
+      "diagram": "wall-glass-diagonal",
+      "match": "exact"
+    },
+    "WAE30GD": {
+      "diagram": "wall-glass-angle-end",
+      "match": "exact"
+    },
+    "WAE36GD": {
+      "diagram": "wall-glass-angle-end",
+      "match": "exact"
+    },
+    "WAE42GD": {
+      "diagram": "wall-glass-angle-end",
+      "match": "exact"
+    },
+    "B09FH": {
+      "diagram": "base-full-height",
+      "match": "exact"
+    },
+    "B12FH": {
+      "diagram": "base-full-height",
+      "match": "exact"
+    },
+    "B15FH": {
+      "diagram": "base-full-height",
+      "match": "exact"
+    },
+    "B18FH": {
+      "diagram": "base-full-height",
+      "match": "exact"
+    },
+    "B21FH": {
+      "diagram": "base-full-height",
+      "match": "exact"
+    },
+    "B24FH": {
+      "diagram": "base-full-height",
+      "match": "representative"
+    },
+    "B27FH": {
+      "diagram": "base-full-height",
+      "match": "representative"
+    },
+    "B30FH": {
+      "diagram": "base-full-height",
+      "match": "representative"
+    },
+    "B33FH": {
+      "diagram": "base-full-height",
+      "match": "representative"
+    },
+    "B36FH": {
+      "diagram": "base-full-height",
+      "match": "representative"
+    },
+    "B12": {
+      "diagram": "base-1door",
+      "match": "exact"
+    },
+    "B15": {
+      "diagram": "base-1door",
+      "match": "exact"
+    },
+    "B18": {
+      "diagram": "base-1door",
+      "match": "exact"
+    },
+    "B21": {
+      "diagram": "base-1door",
+      "match": "exact"
+    },
+    "B24": {
+      "diagram": "base-2door",
+      "match": "exact"
+    },
+    "B27": {
+      "diagram": "base-2door",
+      "match": "exact"
+    },
+    "B30": {
+      "diagram": "base-2door",
+      "match": "exact"
+    },
+    "B33": {
+      "diagram": "base-2door",
+      "match": "exact"
+    },
+    "B36": {
+      "diagram": "base-2door",
+      "match": "exact"
+    },
+    "SB24": {
+      "diagram": "sink-base",
+      "match": "exact"
+    },
+    "SB27": {
+      "diagram": "sink-base",
+      "match": "exact"
+    },
+    "SB30": {
+      "diagram": "sink-base",
+      "match": "exact"
+    },
+    "SB33": {
+      "diagram": "sink-base",
+      "match": "exact"
+    },
+    "SB36": {
+      "diagram": "sink-base",
+      "match": "exact"
+    },
+    "FS30": {
+      "diagram": "farm-sink",
+      "match": "exact"
+    },
+    "FS36": {
+      "diagram": "farm-sink",
+      "match": "exact"
+    },
+    "FS39": {
+      "diagram": "farm-sink",
+      "match": "exact"
+    },
+    "DSB36": {
+      "diagram": "diagonal-sink",
+      "match": "exact"
+    },
+    "BMD30": {
+      "diagram": "base-microwave",
+      "match": "exact"
+    },
+    "B09SP": {
+      "diagram": "spice-pullout",
+      "match": "exact"
+    },
+    "BWRC6": {
+      "diagram": "spice-drawers",
+      "match": "exact"
+    },
+    "LSB33": {
+      "diagram": "lazy-susan",
+      "match": "exact"
+    },
+    "LSB36": {
+      "diagram": "lazy-susan",
+      "match": "exact"
+    },
+    "BWB18": {
+      "diagram": "waste-bin",
+      "match": "exact"
+    },
+    "BLB39/42": {
+      "diagram": "base-blind",
+      "match": "exact"
+    },
+    "BLB42/45": {
+      "diagram": "base-blind",
+      "match": "exact"
+    },
+    "BAE24": {
+      "diagram": "base-angle-end",
+      "match": "exact"
+    },
+    "BOES09L": {
+      "diagram": "base-open-left",
+      "match": "exact"
+    },
+    "BOES09R": {
+      "diagram": "base-open-right",
+      "match": "exact"
+    },
+    "2DB27": {
+      "diagram": "drawer-2",
+      "match": "exact"
+    },
+    "2DB30": {
+      "diagram": "drawer-2",
+      "match": "exact"
+    },
+    "2DB36": {
+      "diagram": "drawer-2",
+      "match": "exact"
+    },
+    "3DB12": {
+      "diagram": "drawer-3",
+      "match": "exact"
+    },
+    "3DB15": {
+      "diagram": "drawer-3",
+      "match": "exact"
+    },
+    "3DB18": {
+      "diagram": "drawer-3",
+      "match": "exact"
+    },
+    "3DB21": {
+      "diagram": "drawer-3",
+      "match": "exact"
+    },
+    "3DB24": {
+      "diagram": "drawer-3",
+      "match": "exact"
+    },
+    "3DB27": {
+      "diagram": "drawer-3",
+      "match": "exact"
+    },
+    "3DB30": {
+      "diagram": "drawer-3",
+      "match": "exact"
+    },
+    "3DB36": {
+      "diagram": "drawer-3",
+      "match": "exact"
+    },
+    "VB12": {
+      "diagram": "vanity-base",
+      "match": "exact"
+    },
+    "VB15": {
+      "diagram": "vanity-base",
+      "match": "exact"
+    },
+    "VB18": {
+      "diagram": "vanity-base",
+      "match": "exact"
+    },
+    "VDB12": {
+      "diagram": "vanity-drawer",
+      "match": "exact"
+    },
+    "VDB15": {
+      "diagram": "vanity-drawer",
+      "match": "exact"
+    },
+    "VDB18": {
+      "diagram": "vanity-drawer",
+      "match": "exact"
+    },
+    "VSB24": {
+      "diagram": "vanity-sink",
+      "match": "exact"
+    },
+    "VSB27": {
+      "diagram": "vanity-sink",
+      "match": "exact"
+    },
+    "VSB30": {
+      "diagram": "vanity-sink",
+      "match": "exact"
+    },
+    "VSB33": {
+      "diagram": "vanity-sink",
+      "match": "exact"
+    },
+    "VSB36": {
+      "diagram": "vanity-sink",
+      "match": "exact"
+    },
+    "VSBD30L": {
+      "diagram": "vanity-sink-drawer-30l",
+      "match": "exact"
+    },
+    "VSBD36L": {
+      "diagram": "vanity-sink-drawer-36l",
+      "match": "exact"
+    },
+    "VSBD30R": {
+      "diagram": "vanity-sink-drawer-30l",
+      "match": "representative"
+    },
+    "VSBD36R": {
+      "diagram": "vanity-sink-drawer-36l",
+      "match": "representative"
+    },
+    "VSD48": {
+      "diagram": "vanity-sink-drawer-48",
+      "match": "exact"
+    },
+    "VSD42": {
+      "diagram": "vanity-sink-drawer-48",
+      "match": "representative"
+    },
+    "TP188424": {
+      "diagram": "pantry-2door",
+      "match": "exact"
+    },
+    "TP189024": {
+      "diagram": "pantry-2door",
+      "match": "exact"
+    },
+    "TP189624": {
+      "diagram": "pantry-2door",
+      "match": "exact"
+    },
+    "TP248424": {
+      "diagram": "pantry-4door",
+      "match": "exact"
+    },
+    "TP308424": {
+      "diagram": "pantry-4door",
+      "match": "exact"
+    },
+    "TP249024": {
+      "diagram": "pantry-4door",
+      "match": "exact"
+    },
+    "TP309024": {
+      "diagram": "pantry-4door",
+      "match": "exact"
+    },
+    "TP249624": {
+      "diagram": "pantry-4door",
+      "match": "exact"
+    },
+    "TP309624": {
+      "diagram": "pantry-4door",
+      "match": "exact"
+    },
+    "OC338424(2D)": {
+      "diagram": "oven-cabinet",
+      "match": "exact"
+    },
+    "OC339024(2D)": {
+      "diagram": "oven-cabinet",
+      "match": "exact"
+    },
+    "OC339624(2D)": {
+      "diagram": "oven-cabinet",
+      "match": "exact"
+    },
+    "BEP3": {
+      "diagram": "panel-dishwasher",
+      "match": "exact"
+    },
+    "REP9624-3/4": {
+      "diagram": "panel-refrigerator",
+      "match": "exact"
+    },
+    "REP9630-3/4": {
+      "diagram": "panel-refrigerator",
+      "match": "exact"
+    },
+    "REP9648-1/2": {
+      "diagram": "panel-refrigerator",
+      "match": "exact"
+    },
+    "REP1.596": {
+      "diagram": "panel-refrigerator",
+      "match": "exact"
+    },
+    "REP396": {
+      "diagram": "panel-refrigerator",
+      "match": "exact"
+    },
+    "BP3696.25": {
+      "diagram": "panel-full",
+      "match": "exact"
+    },
+    "FP4896.75": {
+      "diagram": "panel-full",
+      "match": "exact"
+    },
+    "WS1230": {
+      "diagram": "skin",
+      "match": "exact"
+    },
+    "WS1236": {
+      "diagram": "skin",
+      "match": "exact"
+    },
+    "WS1242": {
+      "diagram": "skin",
+      "match": "exact"
+    },
+    "TS2496": {
+      "diagram": "skin",
+      "match": "exact"
+    },
+    "BS24": {
+      "diagram": "skin",
+      "match": "exact"
+    },
+    "V30B": {
+      "diagram": "valance-arched",
+      "match": "exact"
+    },
+    "V33B": {
+      "diagram": "valance-arched",
+      "match": "exact"
+    },
+    "V36B": {
+      "diagram": "valance-arched",
+      "match": "exact"
+    },
+    "V42B": {
+      "diagram": "valance-arched",
+      "match": "exact"
+    },
+    "V48B": {
+      "diagram": "valance-arched",
+      "match": "exact"
+    },
+    "V54B": {
+      "diagram": "valance-arched",
+      "match": "exact"
+    },
+    "V60B": {
+      "diagram": "valance-arched",
+      "match": "exact"
+    },
+    "RPV36A": {
+      "diagram": "valance-raised",
+      "match": "exact"
+    },
+    "RPV42A": {
+      "diagram": "valance-raised",
+      "match": "exact"
+    },
+    "RPV48A": {
+      "diagram": "valance-raised",
+      "match": "exact"
+    },
+    "RPV54A": {
+      "diagram": "valance-raised",
+      "match": "exact"
+    },
+    "RPV60A": {
+      "diagram": "valance-raised",
+      "match": "exact"
+    },
+    "RPV72A": {
+      "diagram": "valance-raised",
+      "match": "exact"
+    },
+    "TF1.596": {
+      "diagram": "filler-tall",
+      "match": "exact"
+    },
+    "TF396": {
+      "diagram": "filler-tall",
+      "match": "exact"
+    },
+    "TF696": {
+      "diagram": "filler-tall",
+      "match": "exact"
+    },
+    "BF3": {
+      "diagram": "filler-base",
+      "match": "exact"
+    },
+    "BF6": {
+      "diagram": "filler-base",
+      "match": "exact"
+    },
+    "WF330": {
+      "diagram": "filler-wall",
+      "match": "exact"
+    },
+    "WF630": {
+      "diagram": "filler-wall",
+      "match": "exact"
+    },
+    "WF336": {
+      "diagram": "filler-wall",
+      "match": "exact"
+    },
+    "WF636": {
+      "diagram": "filler-wall",
+      "match": "exact"
+    },
+    "WF342": {
+      "diagram": "filler-wall",
+      "match": "exact"
+    },
+    "WF642": {
+      "diagram": "filler-wall",
+      "match": "exact"
+    },
+    "CM-31/2": {
+      "diagram": "molding-crown",
+      "match": "exact"
+    },
+    "CM-5": {
+      "diagram": "molding-crown",
+      "match": "exact"
+    },
+    "SC": {
+      "diagram": "molding-scribe",
+      "match": "exact"
+    },
+    "OCL": {
+      "diagram": "molding-outside-corner",
+      "match": "exact"
+    },
+    "QR": {
+      "diagram": "molding-quarter-round",
+      "match": "exact"
+    },
+    "TK96": {
+      "diagram": "molding-toekick",
+      "match": "exact"
+    },
+    "BAM": {
+      "diagram": "molding-batten",
+      "match": "exact"
+    },
+    "LBMF": {
+      "diagram": "molding-crown",
+      "match": "representative"
+    },
+    "ST-31/2": {
+      "diagram": "molding-crown",
+      "match": "representative"
+    },
+    "ST-5": {
+      "diagram": "molding-crown",
+      "match": "representative"
+    },
+    "FBM8": {
+      "diagram": "molding-toekick",
+      "match": "representative"
+    },
+    "OBM8": {
+      "diagram": "molding-toekick",
+      "match": "representative"
+    },
+    "ICM": {
+      "diagram": "molding-outside-corner",
+      "match": "representative"
+    },
+    "WAM": {
+      "diagram": "molding-crown",
+      "match": "representative"
+    },
+    "WPR3618": {
+      "diagram": "plate-rack",
+      "match": "exact"
+    },
+    "CS12": {
+      "diagram": "corbel-sterling",
+      "match": "exact"
+    },
+    "SP34.5": {
+      "diagram": "sterling-post",
+      "match": "exact"
+    },
+    "CORT": {
+      "diagram": "corbel-sterling",
+      "match": "representative"
+    },
+    "WDD1230": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LBLG-W2130": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LBW-W2130": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSG-W2130": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSLG-W2130": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSW-W2130": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "BDD2430": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "WDD1236": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "WDD1242": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LBLG-TP2484": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LBW-TP2484": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSG-TP2484": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSLG-TP2484": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSW-TP2484": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LBLG-TP2490": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LBW-TP2490": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSG-TP2490": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSLG-TP2490": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSW-TP2490": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LBLG-TP2496": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LBW-TP2496": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSG-TP2496": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSLG-TP2496": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "LSW-TP2496": {
+      "diagram": "sample-door",
+      "match": "representative"
+    },
+    "SAMPLE-LBLG": {
+      "diagram": "sample-door",
+      "match": "exact"
+    },
+    "SAMPLE-LBW": {
+      "diagram": "sample-door",
+      "match": "exact"
+    },
+    "SAMPLE-LSG": {
+      "diagram": "sample-door",
+      "match": "exact"
+    },
+    "SAMPLE-LSLG": {
+      "diagram": "sample-door",
+      "match": "exact"
+    },
+    "SAMPLE-LSW": {
+      "diagram": "sample-door",
+      "match": "exact"
+    },
+    "ROT15": {
+      "diagram": "rollout-tray",
+      "match": "exact"
+    },
+    "ROT18": {
+      "diagram": "rollout-tray",
+      "match": "exact"
+    },
+    "ROT21": {
+      "diagram": "rollout-tray",
+      "match": "exact"
+    },
+    "ROT24": {
+      "diagram": "rollout-tray",
+      "match": "exact"
+    },
+    "ROT27": {
+      "diagram": "rollout-tray",
+      "match": "exact"
+    },
+    "ROT30": {
+      "diagram": "rollout-tray",
+      "match": "exact"
+    },
+    "ROT33": {
+      "diagram": "rollout-tray",
+      "match": "exact"
+    },
+    "ROT36": {
+      "diagram": "rollout-tray",
+      "match": "exact"
+    },
+    "KD24/30": {
+      "diagram": "knee-drawer",
+      "match": "exact"
+    },
+    "CUT-BASE": {
+      "diagram": "base-1door",
+      "match": "representative"
+    },
+    "CUT-DBASE": {
+      "diagram": "drawer-3",
+      "match": "representative"
+    },
+    "CUT-WALL": {
+      "diagram": "wall-2door",
+      "match": "representative"
+    },
+    "CUT-TALL": {
+      "diagram": "pantry-2door",
+      "match": "representative"
+    }
+  },
+  "photos": {
+    "kitchen-white-island": {
+      "src": "assets/gallery/photos/kitchen-white-island.webp",
+      "thumb": "assets/gallery/photos/thumbs/kitchen-white-island.webp",
+      "alt": "White shaker kitchen with island",
+      "caption": "Kitchen in white shaker",
+      "tags": [
+        "lifestyle",
+        "white",
+        "wall",
+        "base",
+        "island"
+      ]
+    },
+    "kitchen-white-range": {
+      "src": "assets/gallery/photos/kitchen-white-range.webp",
+      "thumb": "assets/gallery/photos/thumbs/kitchen-white-range.webp",
+      "alt": "White shaker kitchen around a range",
+      "caption": "Kitchen in white shaker",
+      "tags": [
+        "lifestyle",
+        "white",
+        "wall",
+        "base"
+      ]
+    },
+    "base-open-white": {
+      "src": "assets/gallery/photos/base-open-white.webp",
+      "thumb": "assets/gallery/photos/thumbs/base-open-white.webp",
+      "alt": "White base cabinet open, showing plywood box and dovetail drawer",
+      "caption": "Plywood box, dovetail drawer, and soft-close hinges",
+      "tags": [
+        "construction",
+        "base",
+        "white",
+        "dovetail",
+        "hinge",
+        "plywood"
+      ]
+    },
+    "base-closed-white": {
+      "src": "assets/gallery/photos/base-closed-white.webp",
+      "thumb": "assets/gallery/photos/thumbs/base-closed-white.webp",
+      "alt": "White shaker base cabinet, closed",
+      "caption": "Single-door base cabinet in white",
+      "tags": [
+        "type",
+        "base",
+        "white"
+      ]
+    },
+    "drawer-dovetail": {
+      "src": "assets/gallery/photos/drawer-dovetail.webp",
+      "thumb": "assets/gallery/photos/thumbs/drawer-dovetail.webp",
+      "alt": "Dovetail drawer box with full-extension soft-close slides",
+      "caption": "Dovetail drawer box and soft-close slides",
+      "tags": [
+        "construction",
+        "dovetail"
+      ]
+    },
+    "hinge-softclose": {
+      "src": "assets/gallery/photos/hinge-softclose.webp",
+      "thumb": "assets/gallery/photos/thumbs/hinge-softclose.webp",
+      "alt": "Soft-close concealed hinge on a plywood cabinet box",
+      "caption": "Soft-close concealed hinges",
+      "tags": [
+        "construction",
+        "hinge",
+        "plywood"
+      ]
+    },
+    "plywood-box": {
+      "src": "assets/gallery/photos/plywood-box.webp",
+      "thumb": "assets/gallery/photos/thumbs/plywood-box.webp",
+      "alt": "1/2-inch plywood cabinet box with adjustable shelf",
+      "caption": "1/2\" plywood box and adjustable shelf",
+      "tags": [
+        "construction",
+        "plywood"
+      ]
+    },
+    "base-open-gray": {
+      "src": "assets/gallery/photos/base-open-gray.webp",
+      "thumb": "assets/gallery/photos/thumbs/base-open-gray.webp",
+      "alt": "Gray shaker base cabinet open, showing plywood box and drawer",
+      "caption": "Plywood box and soft-close hardware, gray shaker",
+      "tags": [
+        "construction",
+        "base",
+        "gray",
+        "dovetail",
+        "hinge",
+        "plywood"
+      ]
+    },
+    "kitchen-white-gray": {
+      "src": "assets/gallery/photos/kitchen-white-gray.webp",
+      "thumb": "assets/gallery/photos/thumbs/kitchen-white-gray.webp",
+      "alt": "White shaker walls with a gray shaker island",
+      "caption": "White walls and a gray island",
+      "tags": [
+        "lifestyle",
+        "white",
+        "gray",
+        "wall",
+        "base"
+      ]
+    },
+    "bath-ashleaf": {
+      "src": "assets/gallery/photos/bath-ashleaf.webp",
+      "thumb": "assets/gallery/photos/thumbs/bath-ashleaf.webp",
+      "alt": "Bathroom vanity and tall cabinet in a natural wood shaker finish",
+      "caption": "Vanity in a natural wood shaker",
+      "tags": [
+        "lifestyle",
+        "ashleaf",
+        "timberwood",
+        "vanity",
+        "tall"
+      ]
+    },
+    "fireplace-ashleaf": {
+      "src": "assets/gallery/photos/fireplace-ashleaf.webp",
+      "thumb": "assets/gallery/photos/thumbs/fireplace-ashleaf.webp",
+      "alt": "Wood shaker cabinets beside a fireplace",
+      "caption": "Cabinets in a natural wood shaker",
+      "tags": [
+        "lifestyle",
+        "ashleaf",
+        "timberwood",
+        "base"
+      ]
+    },
+    "kitchen-showroom": {
+      "src": "assets/gallery/photos/kitchen-showroom.webp",
+      "thumb": "assets/gallery/photos/thumbs/kitchen-showroom.webp",
+      "alt": "Showroom kitchen with white shaker walls and gray shaker bases",
+      "caption": "White shaker walls and gray shaker bases",
+      "tags": [
+        "lifestyle",
+        "white",
+        "gray",
+        "wall",
+        "base",
+        "drawer-base",
+        "sink"
+      ]
+    },
+    "rollout-tray-photo": {
+      "src": "assets/gallery/photos/rollout-tray-photo.webp",
+      "thumb": "assets/gallery/photos/thumbs/rollout-tray-photo.webp",
+      "alt": "Dovetail roll-out tray",
+      "caption": "Dovetail roll-out tray",
+      "tags": [
+        "type",
+        "rollout",
+        "dovetail"
+      ]
+    }
+  },
+  "construction": [
+    "base-open-white",
+    "drawer-dovetail",
+    "hinge-softclose",
+    "plywood-box"
+  ],
+  "styleLifestyle": {
+    "liberty-beveled-white": [
+      "kitchen-white-island",
+      "kitchen-white-range",
+      "kitchen-white-gray",
+      "kitchen-showroom"
+    ],
+    "liberty-shaker-white": [
+      "kitchen-white-island",
+      "kitchen-white-range",
+      "kitchen-white-gray",
+      "kitchen-showroom"
+    ],
+    "liberty-beveled-light-gray": [
+      "kitchen-showroom",
+      "kitchen-white-gray"
+    ],
+    "liberty-shaker-light-gray": [
+      "kitchen-showroom",
+      "kitchen-white-gray"
+    ],
+    "liberty-shaker-gray": [
+      "kitchen-showroom",
+      "kitchen-white-gray"
+    ],
+    "legacy-shaker-ashleaf": [
+      "bath-ashleaf",
+      "fireplace-ashleaf"
+    ],
+    "legacy-slim-shaker-timberwood": [
+      "bath-ashleaf",
+      "fireplace-ashleaf"
+    ]
+  },
+  "typePhotos": {
+    "base": [
+      "base-closed-white",
+      "base-open-white"
+    ],
+    "base-fh": [
+      "base-closed-white"
+    ],
+    "sink": [
+      "kitchen-showroom"
+    ],
+    "farm": [
+      "kitchen-showroom"
+    ],
+    "drawer-base": [
+      "kitchen-showroom"
+    ],
+    "rollout": [
+      "rollout-tray-photo"
+    ],
+    "vanity-sd-l": [
+      "bath-ashleaf"
+    ],
+    "vanity-sd-r": [
+      "bath-ashleaf"
+    ],
+    "vanity-sd-c": [
+      "bath-ashleaf"
+    ]
+  },
+  "stats": {
+    "skus": 329,
+    "exactDiagram": 280,
+    "representativeDiagram": 46,
+    "noDiagram": [
+      "Putty",
+      "Spray",
+      "TUK"
+    ],
+    "representativeSkus": [
+      "B24FH",
+      "B27FH",
+      "B30FH",
+      "B33FH",
+      "B36FH",
+      "BDD2430",
+      "CORT",
+      "CUT-BASE",
+      "CUT-DBASE",
+      "CUT-TALL",
+      "CUT-WALL",
+      "FBM8",
+      "ICM",
+      "LBLG-TP2484",
+      "LBLG-TP2490",
+      "LBLG-TP2496",
+      "LBLG-W2130",
+      "LBMF",
+      "LBW-TP2484",
+      "LBW-TP2490",
+      "LBW-TP2496",
+      "LBW-W2130",
+      "LSG-TP2484",
+      "LSG-TP2490",
+      "LSG-TP2496",
+      "LSG-W2130",
+      "LSLG-TP2484",
+      "LSLG-TP2490",
+      "LSLG-TP2496",
+      "LSLG-W2130",
+      "LSW-TP2484",
+      "LSW-TP2490",
+      "LSW-TP2496",
+      "LSW-W2130",
+      "OBM8",
+      "SCW2412GD",
+      "SCW2415GD",
+      "ST-31/2",
+      "ST-5",
+      "VSBD30R",
+      "VSBD36R",
+      "VSD42",
+      "WAM",
+      "WDD1230",
+      "WDD1236",
+      "WDD1242"
+    ]
+  },
+  "notes": {}
+}
