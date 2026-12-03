@@ -97,13 +97,16 @@ window.FC = (function () {
   /* ---------- cart ---------- */
   function readCart() { try { return JSON.parse(localStorage.getItem(CART_KEY)) || []; } catch (e) { return []; } }
   function writeCart(c) { localStorage.setItem(CART_KEY, JSON.stringify(c)); updateBadge(); }
-  function lineKey(l) { return [l.sku, l.style, l.mode, l.kit || '', l.note || ''].join('|'); }
+  /* Hinge side: only single-door cabinets (Left / Right, chosen by the buyer). Side-door vanities already carry L/R in the SKU. */
+  function needsHinge(s) { return !!s && isCabinet(s) && s.doors === 1 && !/^vanity-sd/.test(s.kind || ''); }
+  function lineKey(l) { return [l.sku, l.style, l.mode, l.kit || '', l.note || '', l.hinge || ''].join('|'); }
   function addToCart(item) {
     var cart = readCart();
     item.mode = effectiveMode(SKU[item.sku], item.mode);
     item.qty = Math.max(1, parseInt(item.qty, 10) || 1);
+    item.hinge = (needsHinge(SKU[item.sku]) && (item.hinge === 'L' || item.hinge === 'R')) ? item.hinge : '';
     var k = lineKey(item), hit = cart.filter(function (l) { return lineKey(l) === k; })[0];
-    if (hit) hit.qty += item.qty; else cart.push({ sku: item.sku, style: item.style, mode: item.mode, qty: item.qty, kit: item.kit || null, note: item.note || '' });
+    if (hit) hit.qty += item.qty; else cart.push({ sku: item.sku, style: item.style, mode: item.mode, qty: item.qty, kit: item.kit || null, note: item.note || '', hinge: item.hinge });
     writeCart(cart);
   }
   function setQty(key, qty) {
@@ -122,6 +125,29 @@ window.FC = (function () {
     });
     writeCart(merged);
   }
+  function mergeCart(cart) {
+    var merged = [];
+    cart.forEach(function (l) {
+      var m = merged.filter(function (x) { return lineKey(x) === lineKey(l); })[0];
+      if (m) m.qty += l.qty; else merged.push(l);
+    });
+    return merged;
+  }
+  /* Set the hinge side for a whole line (L or R). */
+  function setLineHinge(key, hinge) {
+    var cart = readCart(), line = cart.filter(function (l) { return lineKey(l) === key; })[0];
+    if (!line || !needsHinge(SKU[line.sku]) || (hinge !== 'L' && hinge !== 'R')) return;
+    line.hinge = hinge; writeCart(mergeCart(cart));
+  }
+  /* Move one unit of a line to the opposite hinge side (to split e.g. 3 into 2L + 1R). */
+  function flipOneHinge(key) {
+    var cart = readCart(), line = cart.filter(function (l) { return lineKey(l) === key; })[0];
+    if (!line || (line.hinge !== 'L' && line.hinge !== 'R')) return;
+    var other = line.hinge === 'L' ? 'R' : 'L';
+    if (line.qty > 1) { line.qty -= 1; cart.push({ sku: line.sku, style: line.style, mode: line.mode, qty: 1, kit: line.kit || null, note: line.note || '', hinge: other }); }
+    else line.hinge = other;
+    writeCart(mergeCart(cart));
+  }
   function clearCart() { writeCart([]); }
   function cartCount() { return readCart().reduce(function (n, l) { return n + l.qty; }, 0); }
 
@@ -129,7 +155,7 @@ window.FC = (function () {
   function cartDetail(zip) {
     var lines = readCart().filter(function (l) { return SKU[l.sku] && STYLE[l.style]; }).map(function (l) {
       var up = unitPrice(l.sku, l.style, l.mode, l.kit), uw = unitWeight(l.sku, l.mode);
-      return { key: lineKey(l), sku: SKU[l.sku], style: STYLE[l.style], mode: l.mode, qty: l.qty, kit: l.kit, note: l.note || '',
+      return { key: lineKey(l), sku: SKU[l.sku], style: STYLE[l.style], mode: l.mode, qty: l.qty, kit: l.kit, note: l.note || '', hinge: l.hinge || '', needsHinge: needsHinge(SKU[l.sku]),
         unit: up, weightEach: uw, lineTotal: Math.round(up * l.qty * 100) / 100, lineWeight: uw * l.qty };
     });
     var subtotal = lines.reduce(function (n, l) { return n + l.lineTotal; }, 0);
@@ -139,7 +165,8 @@ window.FC = (function () {
     var hwFee = hwOn ? Math.round(hwBase * (CFG.pricing.hardwareUpgradePct || 0) * 100) / 100 : 0;
     var total = subtotal + hwFee + (freight.rate || 0);
     return { lines: lines, subtotal: Math.round(subtotal * 100) / 100, hwOn: hwOn, hwFee: hwFee, hwBase: hwBase, weight: weight, freight: freight,
-      total: Math.round(total * 100) / 100, units: lines.reduce(function (n, l) { return n + l.qty; }, 0) };
+      total: Math.round(total * 100) / 100, units: lines.reduce(function (n, l) { return n + l.qty; }, 0),
+      hingeMissing: lines.filter(function (l) { return l.needsHinge && !l.hinge; }).reduce(function (n, l) { return n + l.qty; }, 0) };
   }
 
   function updateBadge() {
@@ -206,7 +233,7 @@ window.FC = (function () {
       var s = (CFG && CFG.leadTimes && CFG.leadTimes[key]) || '';
       return String(s).replace(/\s*\(placeholder\)\s*/gi, '').replace(/\s+$/,'').replace(/\.$/, '');
     },
-    freightFor: freightFor, stylesFor: stylesFor, typeSkus: typeSkus, skinFor: skinFor, isCabinet: isCabinet, addToCart: addToCart, setQty: setQty, setLineMode: setLineMode, clearCart: clearCart,
+    freightFor: freightFor, stylesFor: stylesFor, typeSkus: typeSkus, skinFor: skinFor, isCabinet: isCabinet, needsHinge: needsHinge, setLineHinge: setLineHinge, flipOneHinge: flipOneHinge, addToCart: addToCart, setQty: setQty, setLineMode: setLineMode, clearCart: clearCart,
     cartCount: cartCount, cartDetail: cartDetail, readCart: readCart, updateBadge: updateBadge
   };
 })();

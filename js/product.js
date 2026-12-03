@@ -28,7 +28,7 @@ function bootProduct(cfg, gallery) {
     }).filter(function (ty) { return ty.skus.length; }) };
   }).filter(function (t) { return t.types.length; });
 
-  var sel = { side: 'none', tab: 'base', type: 0, h: null, sku: null, qty: 1, moreOpen: false, drawers: '' };
+  var sel = { hinge: '', hingeErr: false, side: 'none', tab: 'base', type: 0, h: null, sku: null, qty: 1, moreOpen: false, drawers: '' };
 
   function locate(code) {
     for (var a = 0; a < tabs.length; a++) for (var b = 0; b < tabs[a].types.length; b++)
@@ -82,6 +82,16 @@ function bootProduct(cfg, gallery) {
   function sizeLabel(s, group) {
     var dup = group.filter(function (x) { return x.w === s.w; }).length > 1;
     return (s.w % 1 ? s.w : s.w) + '"' + (dup ? ' <small>' + esc(s.sku.replace(/^[A-Z]+/, function (m) { return m; })) + '</small>' : '');
+  }
+
+  /* Required for single-door cabinets: which side the hinges go on. Carried through cart, checkout and the order sheet. */
+  function hingeBox(s) {
+    if (!FC.needsHinge(s)) return '';
+    return '<div class="hinge-box' + (sel.hingeErr && !sel.hinge ? ' err' : '') + '"><div class="skin-title">Hinge side <span class="req">required</span></div>' +
+      '<div class="seg" role="group" aria-label="Hinge side">' + [['L', 'Left'], ['R', 'Right']].map(function (x) {
+        return '<button type="button" data-hinge="' + x[0] + '" class="' + (sel.hinge === x[0] ? 'on' : '') + '" aria-pressed="' + (sel.hinge === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+      '<div class="small muted" style="margin-top:6px">Stand facing the cabinet. The hinges are on the side you pick.</div>' +
+      (sel.hingeErr && !sel.hinge ? '<div class="err-msg" style="display:block" role="alert">Choose Left or Right to add this cabinet.</div>' : '') + '</div>';
   }
 
   /* "Exposed end?" add-on: Left / Right / Both adds the matching skin (qty 1 or 2 per cabinet). */
@@ -154,6 +164,7 @@ function bootProduct(cfg, gallery) {
           '<div class="muted small">' + (m === 'assembled' ? 'Assembled' : 'RTA') + ' price' + (s.assembledAvailable ? ' &middot; ' + (m === 'rta' ? 'assembled ' : 'RTA ') + FC.money(alt) : ' &middot; ships as-is') + '</div>' +
           '<div class="sel-controls">' + FC.modeToggle(m, { disabledAssembled: !s.assembledAvailable }) +
             '<div class="qty"><button type="button" id="q-minus" aria-label="Less">&minus;</button><input type="number" id="qty" min="1" max="999" value="' + sel.qty + '" aria-label="Quantity"><button type="button" id="q-plus" aria-label="More">+</button></div></div>' +
+          hingeBox(s) +
           skinBox(s, sk, sideN) +
           '<button class="btn block" id="add" type="button">Add to cart' + (sideN && sk ? ' + skin' + (sideN > 1 ? 's' : '') : '') + '</button>' +
           '<details class="more-info"' + (open ? ' open' : '') + '><summary>Details</summary><table class="spec">' +
@@ -195,16 +206,18 @@ function bootProduct(cfg, gallery) {
     }
     if ((b = e.target.closest('[data-h]'))) { sel.h = +b.dataset.h; sel.sku = null; pickDefault(); render(); return; }
     if ((b = e.target.closest('[data-sku]'))) { sel.sku = b.dataset.sku; render(); return; }
+    if ((b = e.target.closest('[data-hinge]'))) { sel.hinge = b.dataset.hinge; sel.hingeErr = false; render(); return; }
     if ((b = e.target.closest('[data-side]'))) { sel.side = b.dataset.side; render(); return; }
     if ((b = e.target.closest('[data-mode]')) && !b.disabled) { mode = b.dataset.mode; FC.setMode(mode); render(); return; }
     if (e.target.id === 'q-minus') { sel.qty = Math.max(1, sel.qty - 1); $('#qty').value = sel.qty; return; }
     if (e.target.id === 'q-plus') { sel.qty = Math.min(999, sel.qty + 1); $('#qty').value = sel.qty; return; }
     if (e.target.id === 'add') {
       var q = Math.max(1, parseInt($('#qty').value, 10) || 1), s = FC.sku(sel.sku), m = FC.effectiveMode(s, mode);
-      FC.addToCart({ sku: s.sku, style: style.id, mode: m, qty: q });
+      if (FC.needsHinge(s) && !sel.hinge) { sel.hingeErr = true; render(); var hb = $('.hinge-box'); if (hb) hb.scrollIntoView({ block: 'center', behavior: 'smooth' }); return; }
+      FC.addToCart({ sku: s.sku, style: style.id, mode: m, qty: q, hinge: sel.hinge });
       var sk2 = FC.isCabinet(s) ? FC.skinFor(s.sku) : null, n2 = sel.side === 'both' ? 2 : sel.side === 'none' ? 0 : 1;
       if (sk2 && n2) FC.addToCart({ sku: sk2.skin.sku, style: style.id, mode: 'rta', qty: n2 * q, note: (sel.side === 'both' ? 'Both ends' : (sel.side === 'left' ? 'Left end' : 'Right end')) + ' of ' + s.sku });
-      FC.toast('Added ' + q + ' x ' + esc(s.sku) + (sk2 && n2 ? ' + ' + (n2 * q) + ' skin' + (n2 * q > 1 ? 's' : '') : '') + ' <a href="cart.html">View cart</a>');
+      FC.toast('Added ' + q + ' x ' + esc(s.sku) + (FC.needsHinge(s) ? ' (hinge ' + (sel.hinge === 'L' ? 'left' : 'right') + ')' : '') + (sk2 && n2 ? ' + ' + (n2 * q) + ' skin' + (n2 * q > 1 ? 's' : '') : '') + ' <a href="cart.html">View cart</a>');
     }
   });
   root.addEventListener('input', function (e) { if (e.target.id === 'qty') sel.qty = Math.max(1, parseInt(e.target.value, 10) || 1); });

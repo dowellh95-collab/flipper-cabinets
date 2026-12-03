@@ -7,6 +7,10 @@ FC.boot('cart.html', function (cfg) {
     return;
   }
   var f = c.freight;
+  if (c.hingeMissing) {
+    root.innerHTML = '<div class="card empty"><h2>One more step: hinge sides</h2><p>' + c.hingeMissing + ' single-door cabinet' + (c.hingeMissing > 1 ? 's need' : ' needs') + ' a hinge side (Left or Right). Pick it in your cart, then come back to check out.</p><a class="btn" href="cart.html">Back to cart</a></div>';
+    return;
+  }
   root.innerHTML =
     '<div class="notice" style="margin-bottom:20px"><strong>DEMO MODE.</strong> No payment is taken and nothing will ship. Fill in sample details to see the order confirmation.</div>' +
     '<div class="layout-2"><form id="co" novalidate><div id="co-err" class="notice error" style="display:none;margin-bottom:16px"></div>' +
@@ -25,7 +29,7 @@ FC.boot('cart.html', function (cfg) {
     '<fieldset><legend>Payment</legend><div id="pay"></div></fieldset>' +
     '<button class="btn block" id="place" type="submit">Place demo order</button></form>' +
     '<aside class="card summary"><h3>Order summary</h3>' +
-      c.lines.map(function (l) { return '<div class="sum-row small" style="align-items:flex-start"><span>' + l.qty + ' x ' + esc(l.sku.sku) + ' <span class="muted">' + esc(l.style.name) + (l.note ? ', ' + esc(l.note) : '') + ', ' + (l.mode === 'assembled' ? 'assembled' : 'RTA') + '</span></span><span>' + FC.money(l.lineTotal) + '</span></div>'; }).join('') +
+      c.lines.map(function (l) { return '<div class="sum-row small" style="align-items:flex-start"><span>' + l.qty + ' x ' + esc(l.sku.sku) + ' <span class="muted">' + esc(l.style.name) + (l.note ? ', ' + esc(l.note) : '') + (l.hinge ? ', hinge ' + (l.hinge === 'L' ? 'left' : 'right') : '') + ', ' + (l.mode === 'assembled' ? 'assembled' : 'RTA') + '</span></span><span>' + FC.money(l.lineTotal) + '</span></div>'; }).join('') +
       '<div class="sum-row" style="border-top:1px solid var(--line);margin-top:8px"><span>Subtotal</span><strong id="s-sub">' + FC.money(c.subtotal) + '</strong></div>' +
       (c.hwOn ? '<div class="sum-row"><span>Hardware upgrade</span><strong>' + FC.money(c.hwFee) + '</strong></div>' : '') +
       '<div class="sum-row"><span>Freight (' + c.weight.toLocaleString() + ' lb)</span><strong id="s-fr">' + (f.quote ? 'Quote' : FC.money(f.rate)) + '</strong></div>' +
@@ -61,7 +65,7 @@ FC.boot('cart.html', function (cfg) {
     return {
       customer: { name: form.elements.name.value.trim(), email: form.elements.email.value.trim(), phone: form.elements.phone.value.trim(), company: form.elements.company.value.trim() },
       shipTo: { street: form.elements.street.value.trim(), city: form.elements.city.value.trim(), state: form.elements.state.value.trim().toUpperCase(), zip: z, notes: form.elements.notes.value.trim() },
-      lines: cd.lines.map(function (l) { return { sku: l.sku.sku, description: l.sku.description, style: l.style.name, mode: l.mode, qty: l.qty, unit: l.unit, lineTotal: l.lineTotal, weightEach: l.weightEach, kit: l.kit || null, note: l.note || '' }; }),
+      lines: cd.lines.map(function (l) { return { sku: l.sku.sku, description: l.sku.description, style: l.style.name, styleId: l.style.id, hinge: l.hinge || '', mode: l.mode, qty: l.qty, unit: l.unit, lineTotal: l.lineTotal, weightEach: l.weightEach, kit: l.kit || null, note: l.note || '' }; }),
       hardwareUpgrade: cd.hwOn ? cd.hwFee : 0,
       subtotal: cd.subtotal, weight: cd.weight, freight: cd.freight.quote ? null : cd.freight.rate, freightQuote: cd.freight.quote, total: cd.total, currency: cfg.pricing.currency
     };

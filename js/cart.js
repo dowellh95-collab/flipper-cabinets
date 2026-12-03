@@ -102,6 +102,9 @@ FC.boot('cart.html', function (cfg) {
         return '<div class="line" data-key="' + esc(l.key) + '"><a class="thumb" href="' + FC.productURL(l.sku.sku, l.style.id) + '">' + thumb + '</a>' +
           '<div><div class="title"><a href="' + FC.productURL(l.sku.sku, l.style.id) + '" style="color:inherit;text-decoration:none">' + esc(l.sku.sku) + '</a> <span class="muted" style="font-weight:600">' + esc(skuName(l.sku)) + '</span></div>' +
           '<div class="muted small">' + esc(l.style.name) + (l.note ? ' &middot; ' + esc(l.note) : '') + (l.kit ? ' &middot; ' + esc(FC.kit(l.kit) ? FC.kit(l.kit).name : 'kit') : '') + '</div>' +
+          (l.needsHinge ? '<div class="hinge-row' + (l.hinge ? '' : ' missing') + '"><span class="small"><strong>Hinge side</strong></span>' +
+            '<div class="seg mini" role="group" aria-label="Hinge side">' + [['L', 'Left'], ['R', 'Right']].map(function (x) { return '<button type="button" data-hinge="' + x[0] + '" class="' + (l.hinge === x[0] ? 'on' : '') + '" aria-pressed="' + (l.hinge === x[0]) + '">' + x[1] + '</button>'; }).join('') + '</div>' +
+            (l.hinge ? (l.qty > 1 ? '<button type="button" class="link-btn small" data-flip="1">Move 1 to ' + (l.hinge === 'L' ? 'Right' : 'Left') + '</button>' : '') : '<span class="small err-text">Required: choose Left or Right</span>') + '</div>' : '') +
           '<div class="ctrl">' + FC.modeToggle(l.mode, { mini: true, disabledAssembled: !l.sku.assembledAvailable }) +
           '<div class="qty"><button type="button" data-act="dec" aria-label="Less">&minus;</button><input type="number" min="1" max="999" value="' + l.qty + '" data-act="qty" aria-label="Quantity"><button type="button" data-act="inc" aria-label="More">+</button></div>' +
           '<button type="button" class="link-btn" data-act="rm">Remove</button></div></div>' +
@@ -117,6 +120,7 @@ FC.boot('cart.html', function (cfg) {
         '<div class="sum-row"><span class="muted">Sales tax</span><span class="muted">Calculated at checkout</span></div>' +
         '<div class="sum-row total"><span>Total</span><span>' + FC.money(c.total) + (f.quote ? '+' : '') + '</span></div>' +
         reminder +
+        (c.hingeMissing ? '<p class="remind err">Choose a hinge side (Left or Right) for ' + c.hingeMissing + ' single-door cabinet' + (c.hingeMissing > 1 ? 's' : '') + ' before you check out.</p>' : '') +
         '<a class="btn block" href="checkout.html" style="margin-top:14px">Go to demo checkout</a>' +
         '<p class="small muted" style="margin:10px 0 0">Demo mode: no payment is taken. Freight rates and weights are placeholders.</p></aside></div>';
   }
@@ -125,6 +129,9 @@ FC.boot('cart.html', function (cfg) {
     var line = e.target.closest('.line');
     if (line) {
       var key = line.dataset.key, cur = FC.cartDetail().lines.filter(function (l) { return l.key === key; })[0];
+      var hb = e.target.closest('[data-hinge]');
+      if (hb) { FC.setLineHinge(key, hb.dataset.hinge); render(); return; }
+      if (e.target.closest('[data-flip]')) { FC.flipOneHinge(key); render(); return; }
       var mb = e.target.closest('.seg button');
       if (mb && !mb.disabled) { FC.setLineMode(key, mb.dataset.mode); render(); return; }
       var act = e.target.dataset.act;

@@ -403,3 +403,23 @@ body.filters-mini-on .filter-mini-slot{height:var(--mini-h,52px)}
   .why-door-row{grid-template-columns:repeat(6,1fr)}
   .why-block#quality{display:grid;grid-template-columns:1.2fr .8fr;gap:36px;align-items:start}
 }
+
+/* Hinge side (single-door cabinets) */
+.hinge-box{margin:14px 0 4px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px}
+.hinge-box.err{border-color:#d9534f;background:#fdecea}
+.hinge-box .req{font-weight:700;font-size:.75rem;color:#7a1c16;text-transform:uppercase;letter-spacing:.04em;margin-left:6px}
+.hinge-row{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin:8px 0 2px}
+.hinge-row.missing{background:#fdecea;border-radius:8px;padding:6px 8px}
+.err-text{color:#7a1c16;font-weight:600}
+.remind.err{background:#fdecea;border-color:#f3b7b2;color:#7a1c16}
+
+/* Printable order sheet */
+.order-sheet{border:1.5px dashed var(--line);border-radius:12px;padding:16px 18px;margin:24px 0;background:#fff}
+.order-sheet pre{white-space:pre-wrap;font:inherit;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:.88rem;margin:10px 0 0}
+.xml-files{display:flex;flex-wrap:wrap;gap:10px;margin:10px 0 0}
+@media print{
+  body *{visibility:hidden}
+  #order-sheet-print,#order-sheet-print *{visibility:visible}
+  #order-sheet-print{position:absolute;left:0;top:0;width:100%;border:0}
+  .no-print{display:none!important}
+}

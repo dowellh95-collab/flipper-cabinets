@@ -580,7 +580,8 @@
       "image": "assets/doors/liberty-beveled-white.png",
       "swatchImage": "assets/doors/swatch/liberty-beveled-white.jpg",
       "swatch": "#ededed",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": "LBW"
     },
     {
       "id": "liberty-beveled-light-gray",
@@ -591,7 +592,8 @@
       "image": "assets/doors/liberty-beveled-light-gray.png",
       "swatchImage": "assets/doors/swatch/liberty-beveled-light-gray.jpg",
       "swatch": "#dde2e6",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": "LBLG"
     },
     {
       "id": "legacy-shaker-ashleaf",
@@ -602,7 +604,8 @@
       "image": "assets/doors/legacy-shaker-ashleaf.png",
       "swatchImage": "assets/doors/swatch/legacy-shaker-ashleaf.jpg",
       "swatch": "#b5794d",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": ""
     },
     {
       "id": "liberty-shaker-white",
@@ -613,7 +616,8 @@
       "image": "assets/doors/liberty-shaker-white.png",
       "swatchImage": "assets/doors/swatch/liberty-shaker-white.jpg",
       "swatch": "#eeeeee",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": "LSW"
     },
     {
       "id": "liberty-shaker-light-gray",
@@ -624,7 +628,8 @@
       "image": "assets/doors/liberty-shaker-light-gray.png",
       "swatchImage": "assets/doors/swatch/liberty-shaker-light-gray.jpg",
       "swatch": "#d9e0e3",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": "LSLG"
     },
     {
       "id": "liberty-shaker-gray",
@@ -635,7 +640,8 @@
       "image": "assets/doors/liberty-shaker-gray.png",
       "swatchImage": "assets/doors/swatch/liberty-shaker-gray.jpg",
       "swatch": "#9098a2",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": "LSG"
     },
     {
       "id": "liberty-shaker-merino",
@@ -646,7 +652,8 @@
       "image": "assets/doors/liberty-shaker-merino.jpg",
       "swatchImage": "assets/doors/swatch/liberty-shaker-merino.jpg",
       "swatch": "#d2cbbb",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": ""
     },
     {
       "id": "legacy-slim-shaker-timberwood",
@@ -657,7 +664,8 @@
       "image": "assets/doors/legacy-slim-shaker-timberwood.jpg",
       "swatchImage": "assets/doors/swatch/legacy-slim-shaker-timberwood.jpg",
       "swatch": "#aa8a63",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": ""
     },
     {
       "id": "inset-shaker-charcoal",
@@ -668,7 +676,8 @@
       "image": "assets/doors/inset-shaker-charcoal.jpg",
       "swatchImage": "assets/doors/swatch/inset-shaker-charcoal.jpg",
       "swatch": "#3e3d3b",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": ""
     },
     {
       "id": "liberty-shaker-espresso",
@@ -679,7 +688,8 @@
       "image": "assets/doors/liberty-shaker-espresso.png",
       "swatchImage": "assets/doors/swatch/liberty-shaker-espresso.jpg",
       "swatch": "#2a1f1e",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": ""
     },
     {
       "id": "inset-shaker-dune",
@@ -690,7 +700,8 @@
       "image": "assets/doors/inset-shaker-dune.png",
       "swatchImage": "assets/doors/swatch/inset-shaker-dune.jpg",
       "swatch": "#c7c3bb",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": ""
     },
     {
       "id": "liberty-shaker-blue",
@@ -701,7 +712,8 @@
       "image": "assets/doors/liberty-shaker-blue.png",
       "swatchImage": "assets/doors/swatch/liberty-shaker-blue.jpg",
       "swatch": "#171c31",
-      "priceMultiplier": 1.0
+      "priceMultiplier": 1.0,
+      "pcCode": ""
     }
   ],
   "skus": [
@@ -6703,5 +6715,18 @@
         }
       ]
     }
-  ]
+  ],
+  "pcxml": {
+    "_note": "Premium Choice quote XML export (js/pcxml.js, tools/order_to_pcxml.py). Values copied from a ProKitchen export; RTA and Salice values are unconfirmed. pcCode on each style is the factory door style code; blank = not known yet.",
+    "source": "ProKitchen Online : 12.0.0, 12.0.300",
+    "catalogName": "Premium Choice Cabinetry",
+    "cabinetLine": "Framed",
+    "assembledValue": "Assembled",
+    "rtaValue": "RTA",
+    "delivery": "Pick up",
+    "jobSiteDelivery": "No",
+    "salice": "None",
+    "rush": "None",
+    "assemblyPct": 10.0
+  }
 }
